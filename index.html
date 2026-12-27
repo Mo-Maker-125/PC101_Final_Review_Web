@@ -25,9 +25,11 @@ button:hover{border-color:var(--accent)}
 button.active,.btn-primary{background:var(--accent2);color:#fff;border-color:var(--accent2);font-weight:700}
 .btn-ok{background:rgba(34,197,94,.2);border-color:var(--ok);color:#bbf7d0}
 .btn-bad{background:rgba(239,68,68,.2);border-color:var(--bad);color:#fecaca}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.btn-reset{background:rgba(239,68,68,.16);border-color:var(--bad);color:#fca5a5;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:1.15rem;color:var(--accent)}
+.home-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .lec-list{display:flex;flex-direction:column;gap:8px}
 .lec-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
 .lec-card:hover{border-color:var(--accent)}
@@ -98,7 +100,6 @@ pre.sum{white-space:pre-wrap;font-family:inherit;line-height:1.75;font-size:.94r
 .hw-box.amber h4{color:#b45309}
 .hw-box ul{padding-right:18px;direction:rtl}
 .hw-box li{margin-bottom:5px}
-.hw-en{direction:ltr;unicode-bidi:isolate;font-weight:700;color:#0f172a}
 .ltr-code{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:700;color:#0f172a}
 .opt-list{margin-top:8px;display:flex;flex-direction:column;gap:5px;direction:ltr;text-align:left}
 .opt-item{padding:6px 10px;border-radius:8px;background:var(--card2);border:1px solid var(--border);font-size:.9rem}
@@ -148,230 +149,300 @@ const LECTURES = [
 const HANDWRITTEN_PAGES = {
   1: [
     {
-      pageTitle: "صفحة 1/2 — تعريف المادة وحالاتها وتحولاتها",
-      tag: "أزرق + أحمر • عربي/إنجليزي",
+      pageTitle: "صفحة 1/3 — تعريف المادة وحالاتها وحركة الجسيمات",
+      tag: "عربي + إنجليزي • تفصيلي",
       boxes: [
-        {cls:"blue", title:"Matter Definition & States (تعريف وحالات المادة)", items:[
-          "Matter: لها كتلة وتشغل حيزًا — جسيمات في حركة مستمرة وبينها مسافات وقوى تجاذب.",
-          "Solid (صلبة): شكل وحجم ثابتان، اهتزاز في مواضع ثابتة (vibration in fixed positions).",
-          "Liquid (سائلة): حجم ثابت وشكل متغير، قوى تجاذب تحافظ على الحجم.",
-          "Gas (غازية): لا شكل ولا حجم ثابتان، قابلة للانضغاط (compressible) لكبر المسافات."
+        {cls:"blue", title:"Matter & Particle Motion (المادة وحركة الجسيمات)", items:[
+          "Matter: كل ما له كتلة ويشغل حيزًا من الفراغ وتتكون من جسيمات دقيقة بينها مسافات وقوى تجاذب وحركة مستمرة.",
+          "Solid (صلبة): شكل وحجم ثابتان، الجسيمات تهتز في مواضع ثابتة (vibration in fixed positions).",
+          "Liquid (سائلة): حجم ثابت وشكل متغير، قوى تجاذب كافية للحفاظ على الحجم ومقاومة الانضغاط.",
+          "Gas (غازية): لا شكل ولا حجم ثابتان، قابلة للانضغاط (compressible) وتمتزج بحرية وتملأ الإناء."
         ]},
         {cls:"red", title:"Plasma & Phase Changes (البلازما والتحولات)", items:[
-          "Plasma (بلازما): غاز مؤين؛ أمثلة: البرق (Lightning)، الشفق القطبي (Aurora)، الرياح الشمسية.",
-          "تنبيه مهم: الماء (Water) لا يتحول لبلازما مباشرة دون تكسير تركيبه الجزيئي.",
-          "Sublimation (تسامي): صلب ← غاز مباشر (الثلج الجاف، اليود).",
-          "Deposition (ترسيب): غاز ← صلب مباشر (تكون الصقيع Frost)."
+          "Plasma: الحالة الرابعة للمادة (غاز مؤين) — أمثلة: البرق (Lightning)، الشفق القطبي (Aurora)، الرياح الشمسية.",
+          "تنبيه: الماء (Water) لا يتحول لبلازما مباشرة دون تكسير تركيبه الجزيئي.",
+          "Melting / Freezing (انصهار / تجمد) | Boiling / Condensation (تبخر / تكاثف).",
+          "Sublimation (تسامي): صلب ← غاز مباشر | Deposition (ترسيب): غاز ← صلب مباشر (مثل الصقيع Frost)."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 2/2 — الخواص والوحدات الدولية SI",
-      tag: "أخضر + بنفسجي • تحويلات",
+      pageTitle: "صفحة 2/3 — الخواص الفيزيائية والكيميائية",
+      tag: "مقارنة شاملة",
       boxes: [
-        {cls:"green", title:"Physical vs Chemical Properties (الخواص)", items:[
-          "Extensive (ممتدة): تعتمد على الكمية — الكتلة (Mass)، الحجم (Volume).",
-          "Intensive (مركزة): لا تعتمد على الكمية — الكثافة (Density)، اللون، الغليان، الانصهار.",
-          "Chemical (كيميائية): حرارة الاحتراق، الثبات (أكسدة، تميؤ Hydrolysis، حساسية للضوء)، الصدأ (Corrosion)."
+        {cls:"green", title:"Physical Properties (الخواص الفيزيائية)", items:[
+          "Extensive properties (ممتدة): تعتمد على كمية المادة مثل الكتلة (Mass) والحجم (Volume).",
+          "Intensive properties (مركزة): لا تعتمد على الكمية مثل الكثافة (Density)، اللون (Color)، درجة الانصهار والغليان."
         ]},
-        {cls:"purple", title:"SI Units & Prefixes (الوحدات والبادئات)", items:[
-          "السبع الأساسية: m, kg, s, K, A, mol, cd.",
-          "k = 10³ | d = 10⁻¹ | c = 10⁻² | m = 10⁻³",
-          "μ = 10⁻⁶ | n = 10⁻⁹ | p = 10⁻¹² (من mg إلى ng نضرب في 10⁶)."
+        {cls:"amber", title:"Chemical Properties (الخواص الكيميائية)", items:[
+          "Heat of combustion (حرارة الاحتراق) و Flammability (القابلية للاشتعال).",
+          "Stability: مقاومة الأكسدة (Oxidation)، التميؤ (Hydrolysis)، والحساسية للضوء.",
+          "Corrosion (الصدأ/التآكل): أكسدة غير مرغوبة للفلزات تنتج أكاسيد فلزية."
+        ]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — الوحدات الدولية SI والبادئات والتحويلات",
+      tag: "تحويلات مباشرة",
+      boxes: [
+        {cls:"purple", title:"7 SI Base Units (الوحدات الأساسية)", items:[
+          "Length: meter (m) | Mass: kilogram (kg) | Time: second (s).",
+          "Temperature: Kelvin (K) | Electric current: Ampere (A).",
+          "Amount of substance: mole (mol) | Luminous intensity: candela (cd)."
+        ]},
+        {cls:"blue", title:"Prefixes & Conversion Rule (البادئات)", items:[
+          "k = 10³ | d = 10⁻¹ | c = 10⁻² | m = 10⁻³ | μ = 10⁻⁶ | n = 10⁻⁹ | p = 10⁻¹².",
+          "قاعدة سريعة: من mg (10⁻³) إلى ng (10⁻⁹) نضرب في 10⁶."
         ]}
       ]
     }
   ],
   2: [
     {
-      pageTitle: "صفحة 1/2 — الكثافة وشذوذ الماء والتركيب الذري",
-      tag: "أزرق + أخضر • أساسيات",
+      pageTitle: "صفحة 1/3 — الكثافة وشذوذ الماء والمول",
+      tag: "قوانين وحالات شاذة",
       boxes: [
-        {cls:"blue", title:"Density & Water Anomaly (الكثافة وشذوذ الماء)", items:[
-          "القانون: ρ = m / V (زيادة الضغط ترفع الكثافة؛ زيادة الحرارة تخفضها).",
-          "شذوذ الماء: يتمدد عند التجمد بنحو 9% فيكون شبكة أقل كثافة فيطفو الثلج."
+        {cls:"blue", title:"Density & Anomaly of Water (الكثافة وشذوذ الماء)", items:[
+          "ρ = m / V: زيادة الضغط ترفع الكثافة؛ زيادة الحرارة تزيد الحجم وتخفض الكثافة عادةً.",
+          "شذوذ الماء: عند التجمد يتمدد بنحو 9% فتقل كثافة الثلج عن الماء السائل ويطفو."
         ]},
-        {cls:"green", title:"Nucleus, Ions & Zwitterion (النواة والأيونات)", items:[
-          "Nucleons (النيوكليونات): بروتونات (+) ونيوترونات (0) داخل النواة.",
-          "أيون الصوديوم Na⁺: فقد إلكترونًا فعدد البروتونات > الإلكترونات.",
-          "Zwitterion: جزيء متعادل يحمل شحنتين موجبة وسالبة في موقعين مختلفين (مثل الأحماض الأمينية)."
+        {cls:"green", title:"Mole & Molar Mass (المول والكتلة المولية)", items:[
+          "Molar mass: كتلة 1 مول بالجرام (g/mol).",
+          "الكتلة بالجرام = عدد المولات × الكتلة المولية."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 2/2 — العناصر والمركبات والمخاليط والنظائر",
-      tag: "ذهبي + أحمر • مقارنات",
+      pageTitle: "صفحة 2/3 — التركيب الذري والأيونات والزويتريون",
+      tag: "ذرات وأيونات",
       boxes: [
-        {cls:"amber", title:"Element, Compound & Mixture (التصنيف)", items:[
-          "Element (عنصر): نوع واحد من الذرات ولا يُفصل كيميائيًا.",
-          "Compound (مركب): اتحاد كيميائي بنسب ثابتة (الماء H₂O، كربونات الصوديوم أيوني).",
-          "Mixture (مخلوط): اتحاد فيزيائي يُفصل فيزيائيًا (الهواء؛ الماء والكلوروفورم غير متجانس)."
+        {cls:"purple", title:"Nucleus & Atomic Properties", items:[
+          "Nucleons (النيوكليونات): بروتونات (+) + نيوترونات (0) داخل النواة.",
+          "الخواص الكيميائية للذرة ترتبط بالعدد الذري وتوزيع الإلكترونات.",
+          "أيون الصوديوم Na⁺: فقد إلكترونًا واحدًا فعدد البروتونات > الإلكترونات."
+        ]},
+        {cls:"amber", title:"Zwitterion (الأيون ثنائي القطب)", items:[
+          "جزيء متعادل كليًا يحمل شحنة موجبة وأخرى سالبة في موقعين مختلفين (مثل الأحماض الأمينية)."
+        ]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — العناصر والمركبات والمخاليط والنظائر",
+      tag: "تصنيف المادة",
+      boxes: [
+        {cls:"blue", title:"Element, Compound & Mixture", items:[
+          "Element: نوع واحد من الذرات ولا يتجزأ كيميائيًا.",
+          "Compound: اتحاد كيميائي بنسب ثابتة (الماء H₂O بنسبة 1:8؛ كربونات الصوديوم مركب أيوني).",
+          "Mixture: اتحاد فيزيائي يُفصل بطرق فيزيائية (الهواء؛ الماء والكلوروفورم مخلوط غير متجانس)."
         ]},
         {cls:"red", title:"Isotopes, Half-life & Isomers", items:[
-          "Isotopes (النظائر): نفس العدد الذري (البروتونات) واختلاف النيوترونات.",
-          "Half-life (عمر النصف): زمن تحلل نصف التركيز الأصلي للنظير.",
-          "Isomers (الأيزوميرات): نفس الصيغة الجزيئية واختلاف الترتيب الفراغي."
+          "Isotopes (النظائر): نفس البروتونات واختلاف النيوترونات.",
+          "Half-life (عمر النصف): الزمن اللازم لتحلل نصف التركيز الأصلي للنظير.",
+          "Isomers (الأيزوميرات): نفس الصيغة الجزيئية واختلاف الترتيب/التكوين."
         ]}
       ]
     }
   ],
   3: [
     {
-      pageTitle: "صفحة 1/3 — الرابطة الأيونية والتساهمية (Ionic & Covalent)",
-      tag: "ملف Lec 3 • دفتر تفصيلي",
+      pageTitle: "صفحة 1/4 — الرابطة الأيونية والتساهمية (Ionic & Covalent)",
+      tag: "ملف Lec 3 • نفس التفاصيل",
       boxes: [
         {cls:"blue", title:"(1) Ionic Bond (الرابطة الأيونية)", items:[
-          "تجاذب كهربي بين كاتيون موجب (فلز فقد e⁻) وأنيون سالب (لافلز اكتسب e⁻) في شبكة بلورية (Crystal Lattice) مثل NaCl.",
-          "الخواص: عالية الانصهار والغليان، صلبة لكن هشة (Hard but brittle)، تذوب غالبًا في الماء، توصل الكهرباء عند الذوبان أو الانصهار."
+          "Bonds can form between atoms of the same element or different elements; attractive force between opposite charges.",
+          "Ionic bond: attraction between positive ions (Cations - metals lose e⁻) and negative ions (Anions - non-metals gain e⁻) in a crystal lattice (NaCl).",
+          "Characteristics: 1. High melting & boiling point, 2. Hard but brittle, 3. Most dissolve in water, 4. Conductors of electricity (in melt/solution)."
         ]},
         {cls:"green", title:"(2) Covalent Bond (الرابطة التساهمية)", items:[
-          "مشاركة إلكترونات التكافؤ بين لافلزات (أقل من 8 إلكترونات في الغلاف الخارجي).",
-          "أحادية (Single): H₂, Cl₂, H₂O₂ | ثنائية (Double): O₂ (مشاركة 4e⁻) | ثلاثية (Triple): N₂ (مشاركة 6e⁻).",
-          "القوة: Triple > Double > Single | الطول: Single > Double > Triple."
+          "Sharing of valence electrons between two or more non-metals (outermost shells have fewer than 8e⁻).",
+          "Single covalent bond: simplest & most common (H₂, H₂O₂, Cl₂).",
+          "Double covalent bond: total share 4e⁻ (O₂, O=O) | Triple covalent bond: total share 6e⁻ (N₂, N≡N).",
+          "Strength: Triple > Double > Single | Length: Single > Double > Triple."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 2/3 — الفلزية والسبائك والتناسقية (Metallic & Coordinate)",
-      tag: "ملف Lec 3 • سبائك ومانح/مستقبل",
+      pageTitle: "صفحة 2/4 — الرابطة الفلزية والسبائك (Metallic & Alloys)",
+      tag: "ملف Lec 3 • سبائك",
       boxes: [
-        {cls:"amber", title:"(3) Metallic Bond & Alloys (الرابطة الفلزية والسبائك)", items:[
-          "إلكترونات غير متمركزة (Sea of electrons) حول الأيونات الموجبة → تفسر التوصيل والطرق والسحب (Ductility).",
-          "عوامل القوة: عدد الإلكترونات الحرة، الشحنة الموجبة، نصف القطر الأيوني.",
-          "Substitutional (استبدالية - نفس الحجم): Bronze (Cu+Sn)، Brass (Cu+Zn).",
-          "Interstitial (بينية - أحجام مختلفة): Steel (Fe+C)."
+        {cls:"amber", title:"(3) Metallic Bond (الرابطة الفلزية)", items:[
+          "Between metal atoms (same or different): s, p electrons become delocalized forming a sea of electrons surrounding positive metal ions.",
+          "Good conductors of electricity & very high melting/boiling points because of the sea of electrons.",
+          "Factors affecting strength: 1. Total delocalized e⁻, 2. Positive charge, 3. Ionic radius of cation.",
+          "Metals are malleable & ductile (طرق وسحب) because of the sea of electrons."
         ]},
-        {cls:"purple", title:"(4) Coordinate Bond (الرابطة التناسقية)", items:[
-          "رابطة من طرف واحد (One-way bond): زوج إلكترونات من مانح إلى مستقبل.",
-          "Lewis Base (مانح Donor): NH₃, H₂O (ذرات O, S, N).",
-          "Lewis Acid (مستقبل Acceptor): H⁺, AlCl₃, BF₃."
+        {cls:"purple", title:"Alloys (السبائك)", items:[
+          "Alloys: mixture of two or more metals.",
+          "Substitutional (استبدالية - نفس الحجم): Bronze (Cu + Sn), Brass (Cu + Zn).",
+          "Interstitial (بينية - أحجام مختلفة): Steel (Fe + C)."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 3/3 — الهيدروجينية والصيغ والحساب الكيميائي",
-      tag: "ملف Lec 3 • HB & Stoichiometry",
+      pageTitle: "صفحة 3/4 — الرابطة التناسقية والهيدروجينية (Coordinate & HB)",
+      tag: "ملف Lec 3 • HB",
       boxes: [
+        {cls:"blue", title:"(4) Coordinate Bond (الرابطة التناسقية)", items:[
+          "One-way bond: sharing of a lone pair of electrons from one atom (Donor) to another (Acceptor).",
+          "Lewis Base (donor): heteroatoms O, S, N (NH₃, H₂O).",
+          "Lewis Acid (acceptor): H⁺, AlCl₃, BF₃."
+        ]},
         {cls:"red", title:"(5) Hydrogen Bond (الرابطة الهيدروجينية ---)", items:[
-          "تجاذب ضعيف بين H مرتبط بذرة ذات سالبية عالية وصغيرة الحجم (F, O, N, S) وذرة سالبة أخرى.",
-          "الترتيب: Ionic > Covalent > Hydrogen Bond.",
-          "Intermolecular (بينية): بين جزيئات مختلفة/متشابهة (الماء، الأمونيا والماء).",
-          "Intramolecular (داخلية): داخل نفس الجزيء (o-nitrophenol) — أقوى وتعطي غليانًا/انصهارًا أعلى."
+          "Weak attachment (broken line) between H covalently bonded to a strongly electronegative atom and another electronegative atom (F, N, S, O).",
+          "Conditions: high electronegativity + small size | Strength: Ionic > Covalent > HB.",
+          "Intermolecular HB: between different molecules (water, ammonia + water, methanol + water).",
+          "Intramolecular HB: same molecule (o-nitrophenol) — stronger than intermolecular, higher b.p & m.p."
+        ]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 4/4 — الصيغ الكيميائية والحساب الكيميائي (Stoichiometry)",
+      tag: "ملف Lec 3 • Formulas",
+      boxes: [
+        {cls:"green", title:"Chemical Formulas (الصيغ)", items:[
+          "Molecular formula: shows number and types of atoms (C₆H₁₂O₆).",
+          "Empirical formula: simplest ratio of atoms (CH₂O).",
+          "Structural formula: shows position and connectivity of atoms."
         ]},
-        {cls:"blue", title:"Formulas & Stoichiometry (الصيغ والنسب المولية)", items:[
-          "Molecular (جزيئية): العدد والنوع الفعلي (C₆H₁₂O₆) | Empirical (أولية): أبسط نسبة (CH₂O).",
-          "Structural (بنائية): ترتيب واتصال الذرات.",
-          "Stoichiometric ratio: النسبة المولية لحساب كميات المتفاعلات والنواتج في معادلة موزونة."
+        {cls:"purple", title:"Stoichiometry (الحساب الكيميائي)", items:[
+          "Stoichiometric ratio (Molar ratio): ratio used to calculate amounts of reactants & products in a balanced chemical equation.",
+          "Stoichiometry: field of chemistry concerned with relative quantities in chemical reactions and how to calculate them."
         ]}
       ]
     }
   ],
   4: [
     {
-      pageTitle: "صفحة 1/3 — المتغيرات الأربعة وقوانين بويل وشارل وأمونتون وأفوجادرو",
-      tag: "ملف Lec 4 • قوانين الغازات",
+      pageTitle: "صفحة 1/4 — تصنيف الغازات والمتغيرات الأربعة والخواص",
+      tag: "ملف Lec 4 • أساسيات",
       boxes: [
-        {cls:"blue", title:"Four Variables & Units (المتغيرات الأربعة)", items:[
-          "Volume (V): L | Amount (n): mol (1 mol = 6.02×10²³).",
-          "Temperature (T): K = °C + 273.",
-          "Pressure (P): 1 atm = 760 torr = 760 mmHg = 101.325 kPa.",
-          "STP: T = 0°C (273 K), P = 1 atm, V = 22.4 L."
+        {cls:"blue", title:"Classification & 4 Variables", items:[
+          "Classification of gases: 1. Ideal, 2. Real (widely separated molecules in rapid motion striking walls).",
+          "Four variables: 1. Volume (L), 2. Pressure (1 atm = 760 torr = 760 mmHg = 101.325 kPa), 3. Temperature (K = 273 + °C), 4. Amount (mol)."
         ]},
-        {cls:"green", title:"Boyle, Charles, Amonton & Avogadro", items:[
-          "Boyle (ثبات n, T): P₁V₁ = P₂V₂ — علل: انفجار البالون عند عصره لزيادة الضغط.",
-          "Charles (ثبات n, P): V₁/T₁ = V₂/T₂ — علل: صعود المنطاد الساخن لقلة الكثافة.",
-          "Amonton (ثبات n, V): P₁/T₁ = P₂/T₂ — علل: انفجار عبوات الرش بالتسخين.",
-          "Avogadro (ثبات T, P): V ∝ n (عدد الجزيئات = n × 6.02×10²³)."
+        {cls:"green", title:"Properties of Gases & STP", items:[
+          "1. Compressible (large spaces), 2. Exert pressure (random motion), 3. Depends on confined amount, 4. Fill container, 5. Mix freely, 6. Pressure increases with T.",
+          "STP: T = 0°C = 273 K, P = 1 atm, V = 22.4 L."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 2/3 — القانون العام للغازات ودالتون والانحراف",
-      tag: "ملف Lec 4 • PV=nRT & Real Gas",
+      pageTitle: "صفحة 2/4 — قوانين بويل وشارل وأمونتون وأفوجادرو",
+      tag: "ملف Lec 4 • Laws",
       boxes: [
-        {cls:"purple", title:"Ideal Gas Law (القانون العام للغازات)", items:[
-          "PV = nRT | PV = (m / M.wt) RT | d = (P × M.wt) / (RT).",
-          "R = 0.0821 L·atm/K·mol (أو 8.314×10⁻³ L·MPa/K·mol حسب الوحدة).",
-          "حالتان: (P₁V₁)/T₁ = (P₂V₂)/T₂."
+        {cls:"amber", title:"Boyle & Charles Laws", items:[
+          "Boyle's law (n, T const, isothermal): V ∝ 1/P (inversely) → P₁V₁ = PFVF. Balloon explodes when squeezed.",
+          "Charles's law (n, P const, isobarically): V ∝ T (directly) → VF/TF = VI/TI. Hot air balloon rises (less dense)."
         ]},
-        {cls:"amber", title:"Dalton & Real Gas Deviation (دالتون والانحراف)", items:[
-          "Dalton: الضغط الكلي لمزيج غازات لا تتفاعل = مجموع الضغوط الجزئية؛ P₁ = Pₜ X₁ حيث X₁ = n₁/nₜ.",
-          "انحراف الغازات الحقيقية عند ضغط مرتفع (حجم الجسيمات غير مهمل) وحرارة منخفضة (ضعف الطاقة الحركية وزيادة التجاذب)."
+        {cls:"purple", title:"Amonton & Avogadro Laws", items:[
+          "Amonton's law (n, V const): P ∝ T (directly) → PF/TF = PI/TI. Aerosol cans explode if heated.",
+          "Avogadro's law (T, P const): V ∝ n | 1 mol = 6.02×10²³ | Molecules = n × 6.02×10²³."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 3/3 — الانتشار والتدفق وقانون جراهام",
-      tag: "ملف Lec 4 • Graham's Law",
+      pageTitle: "صفحة 3/4 — القانون العام ودالتون وانحراف الغازات الحقيقية",
+      tag: "ملف Lec 4 • Ideal & Real",
       boxes: [
-        {cls:"red", title:"Diffusion, Effusion & Graham", items:[
-          "Diffusion (الانتشار): حركة الجسيمات من تركيز أعلى إلى أقل.",
-          "Effusion (التدفق): مرور جزيئات الغاز عبر ثقوب دقيقة.",
-          "Graham's Law: سرعة الانتشار/التدفق تتناسب عكسيًا مع الجذر التربيعي للكتلة المولية (الغاز الأخف أسرع من الأثقل)."
+        {cls:"blue", title:"Ideal / General Gas Law", items:[
+          "PV = nRT | PV = (m / M.wt) RT | d = (P × M.wt) / RT.",
+          "R = 0.0821 L·atm/K·mol | 8.314×10⁻³ L·Pa/K·mol (حسب الوحدة).",
+          "Two states: (PI·VI)/TI = (PF·VF)/TF."
+        ]},
+        {cls:"red", title:"Dalton & Real Gas Deviation", items:[
+          "Dalton: P₁ = Pt X₁ where X₁ = n₁ / nt (mole fraction).",
+          "Real gas deviation at low T & high P: high P → volume not negligible; low T → lower kinetic energy & stronger attractions."
+        ]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 4/4 — الانتشار والتدفق وقانون جراهام",
+      tag: "ملف Lec 4 • Graham",
+      boxes: [
+        {cls:"green", title:"Effusion, Diffusion & Graham's Law", items:[
+          "Effusion: motion of gas particles through small holes.",
+          "Diffusion: motion from higher concentration to lower concentration.",
+          "Graham's law: rate of diffusion/effusion is inversely proportional to molecular weight (heavier diffuses slower)."
         ]}
       ]
     }
   ],
   5: [
     {
-      pageTitle: "صفحة 1/2 — الطيف الكهرومغناطيسي والقوانين والتأثير الكهروضوئي",
-      tag: "أزرق + بنفسجي • EMS",
+      pageTitle: "صفحة 1/3 — الطيف الكهرومغناطيسي والعلاقات الرياضية",
+      tag: "EMS & Equations",
       boxes: [
-        {cls:"blue", title:"EMS Order (ترتيب الطيف)", items:[
+        {cls:"blue", title:"Electromagnetic Spectrum (الطيف)", items:[
           "Radio → Microwave → IR → Visible (400–800 nm) → UV (200–400 nm) → X-ray → Gamma.",
-          "أشعة جاما: أقصر طول موجي وأعلى طاقة؛ موجات الراديو: الأطول والأقل طاقة."
+          "Gamma: shortest λ, highest E | Radio: longest λ, lowest E."
         ]},
-        {cls:"purple", title:"Equations & Photoelectric", items:[
+        {cls:"purple", title:"Key Formulas (القوانين)", items:[
           "c = λν (3×10⁸ m/s) | E = hν = hc/λ (h = 6.63×10⁻³⁴ J·s).",
-          "1 eV = 1.6×10⁻¹⁹ J | التردد بوحدة Hertz (Hz).",
-          "التأثير الكهروضوئي يتطلب ν > ν₀ أو λ < λ₀."
+          "1 eV = 1.6×10⁻¹⁹ J | Frequency unit: Hertz (Hz)."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 2/2 — الأشعة فوق البنفسجية وتحت الحمراء والمطيافية",
-      tag: "ذهبي + أخضر • UV & IR",
+      pageTitle: "صفحة 2/3 — التأثير الكهروضوئي والأشعة فوق البنفسجية",
+      tag: "Photoelectric & UV",
       boxes: [
-        {cls:"amber", title:"UV Bands (نطاقات UV)", items:[
-          "UV-A: طول موجي أطول وتخترق الأدمة أعمق من UV-B.",
-          "UV-B: تساعد في تكوين فيتامين D.",
-          "UV-C: الأقصر طولًا موجيًا."
+        {cls:"amber", title:"Photoelectric Effect", items:[
+          "Threshold frequency (ν₀): minimum frequency for emission.",
+          "Threshold wavelength (λ₀): maximum wavelength for emission."
         ]},
-        {cls:"green", title:"Spectroscopy & IR", items:[
-          "المطيافية نوعان: كيفية (Qualitative) وكمية (Quantitative).",
-          "IR تعطي معلومات عن الروابط والتركيب (اهتزاز الروابط).",
-          "Near-IR (14000–4000) | Mid-IR (4000–400) | Far-IR (400–10 cm⁻¹)."
+        {cls:"red", title:"UV Bands (UV-A, UV-B, UV-C)", items:[
+          "UV-A: longer λ, penetrates deeper into dermis than UV-B.",
+          "UV-B: helps produce vitamin D | UV-C: shortest λ."
+        ]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — أنواع المطيافية ومناطق الأشعة تحت الحمراء",
+      tag: "Spectroscopy & IR",
+      boxes: [
+        {cls:"green", title:"Spectroscopy & IR Regions", items:[
+          "Types: Qualitative (كيفية) & Quantitative (كمية).",
+          "IR gives bond/structure info | Near-IR (14000–4000), Mid-IR (4000–400), Far-IR (400–10 cm⁻¹)."
         ]}
       ]
     }
   ],
   6: [
     {
-      pageTitle: "صفحة 1/2 — الإلكتروليتات والتركيز والوزن المكافئ",
-      tag: "أزرق + أخضر • حسابات",
+      pageTitle: "صفحة 1/3 — الإلكتروليتات ووحدات التركيز",
+      tag: "Electrolytes & Conc.",
       boxes: [
-        {cls:"blue", title:"Electrolytes (الإلكتروليتات)", items:[
-          "قوية: HCl, H₂SO₄, HNO₃, NaOH والأملاح (تأين تام).",
-          "ضعيفة: CH₃COOH, HCN, NH₄OH (تأين جزئي).",
-          "غير إلكتروليتية: السكريات والجلسرين."
+        {cls:"blue", title:"Electrolytes Classification", items:[
+          "Strong: HCl, H₂SO₄, HNO₃, NaOH, salts (complete ionization).",
+          "Weak: CH₃COOH, HCN, NH₄OH (partial) | Non: sugars."
         ]},
-        {cls:"green", title:"Concentration & Eq.Wt", items:[
-          "فيزيائية: w/w%, v/v%, w/v%, ppm, ppb | كيميائية: M, N, F, m.",
-          "الوزن المكافئ: حمض/قاعدة (÷ H⁺ أو OH⁻)، ملح (÷ ذرات × تكافؤ)، Al₂(SO₄)₃ (÷ 6)."
+        {cls:"green", title:"Concentration Units", items:[
+          "Physical: w/w%, v/v%, w/v%, ppm, ppb.",
+          "Chemical: Molarity (M), Normality (N), Formality (F), Molality (m)."
         ]}
       ]
     },
     {
-      pageTitle: "صفحة 2/2 — تفاعلات الأيونات والأكسدة والاختزال",
-      tag: "ذهبي + أحمر • Redox",
+      pageTitle: "صفحة 2/3 — الوزن المكافئ وتفاعلات الأيونات",
+      tag: "Eq.Wt & Ionic Rxns",
       boxes: [
-        {cls:"amber", title:"Ionic Reactions & Complexes", items:[
-          "تحدث لتكوين ماء أو إلكتروليت ضعيف أو راسب أو غاز أو معقد.",
-          "أيونات Na⁺, K⁺, NH₄⁺ لا تكوّن معقدات عادةً."
+        {cls:"amber", title:"Equivalent Weight", items:[
+          "Acid/Base: M.wt / (H⁺ or OH⁻) | Salt: M.wt / (n × valence).",
+          "Al₂(SO₄)₃: M.wt / 6 | Redox: M.wt / electrons transferred."
         ]},
+        {cls:"purple", title:"Ionic Reactions & Complexes", items:[
+          "Driven by H₂O, weak electrolyte, precipitate, gas, or complex.",
+          "Na⁺, K⁺, NH₄⁺ do not commonly form complexes."
+        ]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — أعداد التأكسد وموازنة المعادلات",
+      tag: "Redox & Balancing",
+      boxes: [
         {cls:"red", title:"Oxidation Numbers & Balancing", items:[
-          "الأكسجين في البيروكسيدات (H₂O₂) = -1 | الهيدروجين في الهيدريدات (LiH) = -1.",
-          "المعادلة الجزيئية تُوزن بالذرات؛ الأيونية تُوزن بالذرات والشحنة."
+          "O in peroxides (H₂O₂) = -1 | H in hydrides (LiH) = -1.",
+          "Molecular equations balanced by atoms; ionic by atoms & charge."
         ]}
       ]
     }
@@ -379,56 +450,55 @@ const HANDWRITTEN_PAGES = {
   7: [
     {
       pageTitle: "صفحة 1/2 — سرعة التفاعل والعوامل المؤثرة",
-      tag: "أزرق + أخضر • حركية",
+      tag: "Kinetics",
       boxes: [
-        {cls:"blue", title:"Reaction Speed (سرعة التفاعل)", items:[
-          "التفاعلات الأيونية (بلا تغير تكافؤ) أسرع من الجزيئية.",
-          "تغير التكافؤ يبطئ التفاعل عمومًا."
+        {cls:"blue", title:"Speed & Valence Changes", items:[
+          "Ionic reactions (no valence change) are faster than molecular.",
+          "Valence changes generally slow down reactions."
         ]},
-        {cls:"green", title:"Factors (العوامل المؤثرة)", items:[
-          "الحرارة: رفعها 10°C يضاعف السرعة تقريبًا.",
-          "العامل الحفاز (Catalyst): يخفض طاقة التنشيط (Ea) دون أن يُستهلك.",
-          "التركيز، الضغط (زيادة التصادمات للغازات)، ومساحة السطح."
+        {cls:"green", title:"Factors Affecting Rate", items:[
+          "+10°C roughly doubles rate | Catalyst lowers Ea without being consumed.",
+          "Higher pressure increases collisions in gases | Larger surface area speeds up reaction."
         ]}
       ]
     },
     {
       pageTitle: "صفحة 2/2 — قانون السرعة وثابت الاتزان K",
-      tag: "بنفسجي + ذهبي • K",
+      tag: "Rate Law & K",
       boxes: [
-        {cls:"purple", title:"Rate Law (قانون السرعة)", items:[
-          "لتفاعل 2A + 3B → X: Rate = K [A]² [B]³ (الرتب تُحدد عمليًا)."
+        {cls:"purple", title:"Rate Equation", items:[
+          "For 2A + 3B → X: Rate = K [A]² [B]³ (orders determined experimentally)."
         ]},
-        {cls:"amber", title:"Equilibrium Constant (ثابت الاتزان)", items:[
-          "K = Kf / Kr | كلما كبر K زاد اكتمال التفاعل.",
-          "يتغير بتغير الحرارة فقط، ولا يتأثر بالحفاز أو التركيز الابتدائي."
+        {cls:"amber", title:"Equilibrium Constant (K)", items:[
+          "K = Kf / Kr | Larger K → more complete reaction.",
+          "Depends on T only; unaffected by catalyst or initial concentration."
         ]}
       ]
     }
   ],
   8: [
     {
-      pageTitle: "صفحة 1/2 — الخلايا الكهروكيميائية والقنطرة الملحية وSHE",
-      tag: "أزرق + أخضر • خلايا",
+      pageTitle: "صفحة 1/2 — الخلايا الجلفانية والإلكتروليتية والقنطرة وSHE",
+      tag: "Cells & SHE",
       boxes: [
         {cls:"blue", title:"Galvanic vs Electrolytic", items:[
-          "جلفانية: كيميائية ← كهربية (الأنود - أكسدة، الكاثود + اختزال).",
-          "إلكتروليتية: كهربية ← كيميائية (الكاثود -).",
-          "Ecell = Ecathode - Eanode | أولية (غير عكسية) وثانوية (عكسية)."
+          "Galvanic: chemical → electrical (Anode - oxidation, Cathode + reduction).",
+          "Electrolytic: electrical → chemical (Cathode -).",
+          "Ecell = Ecathode - Eanode | Primary (irreversible) vs Secondary (reversible)."
         ]},
         {cls:"green", title:"Salt Bridge & SHE", items:[
-          "القنطرة الملحية: تكمل الدائرة وتمنع تراكم الشحنات (غيابها يوقف الخلية).",
-          "قطب الهيدروجين القياسي (SHE): E° = 0.00 V عند 1 atm, 298 K, 1 M H⁺."
+          "Salt bridge completes circuit & prevents charge accumulation.",
+          "SHE: E° = 0.00 V (1 atm, 298 K, 1 M H⁺)."
         ]}
       ]
     },
     {
       pageTitle: "صفحة 2/2 — السلسلة الكهروكيميائية ومعادلة نيرنست",
-      tag: "أحمر + بنفسجي • Nernst",
+      tag: "Series & Nernst",
       boxes: [
         {cls:"red", title:"Electrochemical Series", items:[
-          "الأكبر إيجابية في E°: أقوى مؤكسد وتوضع على اليمين (كاثود).",
-          "إزاحة الاختزال للأمام تجعل جهد القطب أكثر إيجابية."
+          "More positive E° → stronger oxidant (placed on right-hand side as cathode).",
+          "Forward reduction shift makes potential more positive."
         ]},
         {cls:"purple", title:"Nernst Equation", items:[
           "E = E° + (0.0591 / n) log([ox] / [red])."
@@ -438,31 +508,30 @@ const HANDWRITTEN_PAGES = {
   ],
   9: [
     {
-      pageTitle: "صفحة 1/2 — لو شاتلييه والنظريات وpH",
-      tag: "أزرق + أحمر • اتزان",
+      pageTitle: "صفحة 1/2 — لو شاتلييه والنظريات وKw وpH",
+      tag: "Equilibrium",
       boxes: [
         {cls:"blue", title:"Le Chatelier & Kw", items:[
-          "رفع الحرارة يفضل الماص؛ رفع الضغط يفضل المولات الغازية الأقل؛ الحفاز لا يزيح الاتزان.",
-          "Kw = 10⁻¹⁴ عند 25°C | pH = -log[H⁺]."
+          "↑T favors endothermic | ↑P favors fewer gas moles | Catalyst does not shift equilibrium.",
+          "Kw = 10⁻¹⁴ (25°C) | pH = -log[H⁺]."
         ]},
         {cls:"red", title:"Acid-Base Theories", items:[
-          "أرهينيوس: H⁺ / OH⁻ | برونستد-لوري: مانح ومستقبل للبروتون."
+          "Arrhenius: H⁺ / OH⁻ | Brønsted-Lowry: H⁺ donor / acceptor."
         ]}
       ]
     },
     {
       pageTitle: "صفحة 2/2 — المحاليل المنظمة والأيون المشترك وتأثير الملح",
-      tag: "أخضر + ذهبي • Buffers",
+      tag: "Buffers & Effects",
       boxes: [
-        {cls:"green", title:"Buffers (المحاليل المنظمة)", items:[
-          "حمضي: حمض ضعيف + ملحه | قاعدي: قاعدة ضعيفة + ملحها.",
-          "هندرسون-هاسلباخ: pH = pKa + log([salt]/[acid]).",
-          "الدم: 7.35–7.45 | الدموع: سعة تنظيمية عالية | الكريات الحمراء: منظم ثانوي."
+        {cls:"green", title:"Buffers", items:[
+          "Acidic: weak acid + salt | Basic: weak base + salt.",
+          "Henderson-Hasselbalch: pH = pKa + log([salt]/[acid]).",
+          "Blood pH: 7.35–7.45 | Tears: high buffer capacity | Erythrocytes: secondary buffer."
         ]},
         {cls:"amber", title:"Common Ion & Salt Effect", items:[
-          "الأيون المشترك: يقلل تأين الإلكتروليت الضعيف.",
-          "تأثير الملح (Salt effect): يزيد تأين الإلكتروليت الضعيف.",
-          "التعادل: يزيح الاتزان لليمين."
+          "Common ion decreases ionization | Salt effect increases ionization.",
+          "Neutralization shifts equilibrium to the right."
         ]}
       ]
     }
@@ -470,31 +539,30 @@ const HANDWRITTEN_PAGES = {
   10: [
     {
       pageTitle: "صفحة 1/2 — الذوبانية والأملاح والحرارة والضغط",
-      tag: "أزرق + أخضر • ذوبانية",
+      tag: "Solubility & Henry",
       boxes: [
-        {cls:"blue", title:"Solubility & Salt Hydrolysis", items:[
-          "الذوبانية: تركيز المحلول المشبع عند حرارة ثابتة.",
-          "قوي+قوي → متعادل | حمض قوي+قاعدة ضعيفة → حمضي | قاعدة قوية+حمض ضعيف → قاعدي.",
-          "راسب AgCl يذوب بزيادة أيون الأمونيوم لتكوين معقد ذائب."
+        {cls:"blue", title:"Solubility & Salts", items:[
+          "Solubility: concentration of saturated solution at constant T.",
+          "Strong+Strong → neutral | Strong acid+Weak base → acidic | Strong base+Weak acid → basic.",
+          "AgCl ppt dissolves in excess NH₄⁺ due to complex formation."
         ]},
         {cls:"green", title:"T, P & Henry's Law", items:[
-          "الصلب الماص: رفع الحرارة يزيد الذوبانية.",
-          "الغازات: رفع الحرارة يقلل الذوبانية (إذابة طاردة) | قانون هنري: P = Kh · C."
+          "Endothermic solid: ↑T → ↑solubility.",
+          "Gas: ↑T → ↓solubility | Henry's law: P = Kh · C."
         ]}
       ]
     },
     {
       pageTitle: "صفحة 2/2 — الانتشار والأسموزية والتوترية والمحتوى الحراري",
-      tag: "أحمر + بنفسجي • Osmosis",
+      tag: "Osmosis & ΔH",
       boxes: [
-        {cls:"red", title:"Diffusion vs Osmosis & Tonicity", items:[
-          "الانتشار (Diffusion): حركة المذاب من تركيز أعلى لأقل.",
-          "الأسموزية (Osmosis): حركة المذيب عبر غشاء شبه منفذ.",
-          "Hypertonic: انكماش الخلية | Hypotonic: انتفاخ الخلية | Isotonic: ثبات."
+        {cls:"red", title:"Diffusion, Osmosis & Tonicity", items:[
+          "Diffusion: solute from higher to lower concentration.",
+          "Osmosis: solvent across semipermeable membrane.",
+          "Hypertonic: shrinks | Hypotonic: swells | Isotonic: unchanged."
         ]},
         {cls:"purple", title:"Enthalpy Change (ΔH)", items:[
-          "ماص (Endothermic): ΔH موجب (المتفاعلات < النواتج).",
-          "طارد (Exothermic): ΔH سالب (المتفاعلات > النواتج)."
+          "Endothermic: ΔH +ve (reactants < products) | Exothermic: ΔH -ve (reactants > products)."
         ]}
       ]
     }
@@ -724,6 +792,13 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {}
 }
 
+function resetProgress() {
+  S = { hits: {}, wrongs: {} };
+  save();
+  showHome();
+  setBanner('تم تصفير التقدم وأصبحت الأخطاء 0.');
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -782,6 +857,9 @@ function showHome() {
       <div class="stat"><b>${mastered} / ${QUESTIONS.length}</b><span>متقن (×2)</span></div>
       <div class="stat"><b>${wrongCnt}</b><span>أغلاطي</span></div>
       <div class="stat"><b>10</b><span>محاضرات كاملة</span></div>
+    </div>
+    <div class="home-actions">
+      <button type="button" class="btn-reset" onclick="resetProgress()">تصفير التقدم</button>
     </div>
     <div class="lec-list">
       ${LECTURES.map(l => {
