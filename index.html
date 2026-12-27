@@ -2,1754 +2,1488 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>تدريب فاينال التحليلية (PC 101) — النسخة الشاملة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>التحليلية PC 101 — مراجعة الفاينال</title>
 <style>
-  :root {
-    --bg: #0f1419;
-    --card: #1a2129;
-    --card-hover: #222b36;
-    --border: #2c3744;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --accent: #93c5fd;
-    --accent-bg: rgba(147, 197, 253, 0.14);
-    --green: #10b981;
-    --green-bg: rgba(16, 185, 129, 0.16);
-    --red: #ef4444;
-    --red-bg: rgba(239, 68, 68, 0.16);
-    --amber: #f59e0b;
-    --amber-bg: rgba(245, 158, 11, 0.14);
-    --purple: #c084fc;
-    --purple-bg: rgba(192, 132, 252, 0.14);
-    --radius: 14px;
-    --radius-sm: 10px;
-    --fs: 16px;
-  }
+:root {
+  --bg:#0b1220; --card:#131d33; --card2:#1b2946; --text:#f8fafc; --muted:#94a3b8;
+  --accent:#60a5fa; --accent2:#2563eb; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+  --border:#2a3c5e; --fs:16px;
+}
+.light {
+  --bg:#f1f5f9; --card:#ffffff; --card2:#e2e8f0; --text:#0f172a; --muted:#475569;
+  --accent:#2563eb; --accent2:#1d4ed8; --border:#cbd5e1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:var(--fs);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 70px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.brand{font-size:1.2rem;font-weight:800;color:var(--accent)}
+.nav-strip{display:flex;gap:6px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px;margin-bottom:14px;position:sticky;top:8px;z-index:20}
+button{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.88rem;cursor:pointer;font-family:inherit}
+button:hover{border-color:var(--accent)}
+button.active,.btn-primary{background:var(--accent2);color:#fff;border-color:var(--accent2);font-weight:700}
+.btn-ok{background:rgba(34,197,94,.2);border-color:var(--ok);color:#bbf7d0}
+.btn-bad{background:rgba(239,68,68,.2);border-color:var(--bad);color:#fecaca}
+.btn-reset{background:rgba(239,68,68,.16);border-color:var(--bad);color:#fca5a5;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--accent)}
+.home-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.lec-list{display:flex;flex-direction:column;gap:8px}
+.lec-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.lec-card:hover{border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.badge{padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--border);font-size:.74rem}
+.badge-end{background:rgba(34,197,94,.15);border-color:var(--ok);color:#86efac}
+.badge-lec{background:rgba(245,158,11,.15);border-color:var(--warn);color:#fcd34d}
+.q-text{direction:ltr;text-align:left;font-size:1.06rem;font-weight:700;margin:8px 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px;direction:ltr}
+.opt{text-align:left;padding:11px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--border)}
+.opt.correct{background:rgba(34,197,94,.22);border-color:var(--ok);color:#bbf7d0;font-weight:700}
+.opt.wrong{background:rgba(239,68,68,.22);border-color:var(--bad);color:#fecaca}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.4);font-size:.9rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+pre.sum{white-space:pre-wrap;font-family:inherit;line-height:1.75;font-size:.94rem}
+.mm-svg{width:100%;max-width:820px;background:var(--card2);border-radius:12px;border:1px solid var(--border);margin:8px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.timer{color:var(--warn);font-weight:800}
+.msg-banner{padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.16);border:1px solid var(--warn);color:#fde68a;margin-bottom:10px;font-size:.9rem}
 
-  body.light {
-    --bg: #f3f6fa;
-    --card: #ffffff;
-    --card-hover: #f8fafc;
-    --border: #d8e1eb;
-    --text: #14202b;
-    --muted: #5a6978;
-    --accent: #2563eb;
-    --accent-bg: rgba(37, 99, 235, 0.10);
-    --green: #059669;
-    --green-bg: rgba(5, 150, 105, 0.12);
-    --red: #dc2626;
-    --red-bg: rgba(220, 38, 38, 0.12);
-    --amber: #d97706;
-    --amber-bg: rgba(217, 119, 6, 0.12);
-    --purple: #7c3aed;
-    --purple-bg: rgba(124, 58, 237, 0.10);
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html { font-size: var(--fs); }
-
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    min-height: 100vh;
-    padding-bottom: 48px;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  .app {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 12px;
-  }
-
-  .ltr {
-    direction: ltr;
-    text-align: left;
-    unicode-bidi: isolate;
-  }
-
-  button {
-    font-family: inherit;
-    color: inherit;
-    background: none;
-    border: none;
-    cursor: pointer;
-  }
-
-  /* Toolbar */
-  .toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-
-  .tool-group {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .tool-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .tool-btn:hover { border-color: var(--accent); }
-  .tool-btn.danger { color: var(--red); border-color: rgba(239,68,68,0.35); }
-
-  /* Header */
-  .header {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-
-  .header h1 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-
-  .header-sub {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  @media (max-width: 480px) {
-    .stats-row { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  .stat-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 8px;
-    text-align: center;
-  }
-
-  .stat-val {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--accent);
-  }
-  .stat-val.green { color: var(--green); }
-  .stat-val.red { color: var(--red); }
-  .stat-val.amber { color: var(--amber); }
-
-  .stat-lbl {
-    font-size: 0.7rem;
-    color: var(--muted);
-  }
-
-  .progress-track {
-    height: 7px;
-    background: var(--bg);
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    margin-top: 10px;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--green));
-    width: 0%;
-    transition: width 0.3s ease;
-  }
-
-  /* Quick Nav Tabs */
-  .nav-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  @media (min-width: 600px) {
-    .nav-grid { grid-template-columns: repeat(6, 1fr); }
-  }
-
-  .nav-pill {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 6px;
-    text-align: center;
-    font-size: 0.76rem;
-    font-weight: 700;
-    transition: border-color 0.15s, background 0.15s;
-  }
-
-  .nav-pill:hover, .nav-pill.active {
-    border-color: var(--accent);
-    background: var(--accent-bg);
-    color: var(--accent);
-  }
-
-  /* Section Title */
-  .section-title {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--muted);
-    margin: 16px 4px 9px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  /* Cards */
-  .list { display: flex; flex-direction: column; gap: 9px; }
-
-  .lec-card {
-    width: 100%;
-    text-align: right;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 13px 14px;
-    transition: background 0.15s, border-color 0.15s;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .lec-card:hover { background: var(--card-hover); border-color: var(--accent); }
-  .lec-card.highlight { border-color: rgba(147,197,253,0.55); background: linear-gradient(135deg, var(--accent-bg), var(--card)); }
-  .lec-card.danger { border-color: rgba(239,68,68,0.45); }
-  .lec-card.amber { border-color: rgba(245,158,11,0.45); }
-
-  .lec-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .lec-title { font-size: 0.94rem; font-weight: 700; }
-  .lec-sub { font-size: 0.76rem; color: var(--muted); direction: ltr; text-align: right; }
-
-  .lec-count {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-bg);
-    padding: 4px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-    direction: ltr;
-  }
-  .lec-count.done { color: var(--green); background: var(--green-bg); }
-  .lec-count.red { color: var(--red); background: var(--red-bg); }
-  .lec-count.amber { color: var(--amber); background: var(--amber-bg); }
-
-  .mini-track { height: 5px; background: var(--bg); border-radius: 999px; overflow: hidden; }
-  .mini-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
-  .mini-fill.done { background: var(--green); }
-
-  /* Exam Grid */
-  .exam-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  @media (min-width: 560px) {
-    .exam-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  .exam-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 10px;
-    text-align: center;
-  }
-  .exam-btn:hover { border-color: var(--accent); background: var(--card-hover); }
-  .exam-btn strong { display: block; font-size: 0.88rem; margin-bottom: 3px; }
-  .exam-btn span { font-size: 0.7rem; color: var(--muted); }
-
-  /* Heatmap */
-  .heatmap {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  @media (max-width: 480px) {
-    .heatmap { grid-template-columns: repeat(2, 1fr); }
-  }
-  .heat-cell {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px;
-    text-align: center;
-    font-size: 0.75rem;
-  }
-  .heat-cell strong { display: block; font-size: 0.9rem; margin-top: 2px; }
-
-  /* Topbar */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .btn-back {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 8px 14px;
-    font-size: 0.84rem;
-    font-weight: 700;
-  }
-
-  .timer-badge {
-    background: var(--amber-bg);
-    color: var(--amber);
-    border: 1px solid rgba(245,158,11,0.35);
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-weight: 800;
-    direction: ltr;
-    font-variant-numeric: tabular-nums;
-    font-size: 0.82rem;
-  }
-
-  /* Question Card */
-  .q-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 15px;
-    margin-bottom: 11px;
-  }
-
-  .q-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .badge-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-
-  .badge {
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-  .badge.accent { color: var(--accent); background: var(--accent-bg); border-color: rgba(147,197,253,0.3); }
-  .badge.retry { color: var(--amber); background: var(--amber-bg); border-color: rgba(245,158,11,0.35); }
-  .badge.purple { color: var(--purple); background: var(--purple-bg); border-color: rgba(192,132,252,0.35); }
-  .badge.green { color: var(--green); background: var(--green-bg); border-color: rgba(16,185,129,0.35); }
-
-  .star-btn {
-    font-size: 1.05rem;
-    padding: 2px 6px;
-    border-radius: 6px;
-    color: var(--muted);
-  }
-  .star-btn.active { color: #facc15; }
-
-  .q-text {
-    font-size: 1.02rem;
-    font-weight: 700;
-    margin-bottom: 13px;
-    line-height: 1.5;
-  }
-
-  .options { display: flex; flex-direction: column; gap: 8px; }
-
-  .opt-btn {
-    width: 100%;
-    text-align: left;
-    direction: ltr;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 11px 12px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.92rem;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
-  .opt-btn.selected { border-color: var(--accent); background: var(--accent-bg); }
-  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); }
-  .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); }
-
-  .opt-key {
-    min-width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-
-  /* Feedback */
-  .feedback {
-    margin-top: 12px;
-    border-radius: var(--radius-sm);
-    padding: 11px 13px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    font-size: 0.86rem;
-  }
-  .feedback.ok { border-color: rgba(16,185,129,0.45); background: var(--green-bg); }
-  .feedback.bad { border-color: rgba(239,68,68,0.45); background: var(--red-bg); }
-  .feedback-title { font-weight: 800; margin-bottom: 5px; }
-  .feedback.ok .feedback-title { color: var(--green); }
-  .feedback.bad .feedback-title { color: var(--red); }
-
-  .source-badge {
-    margin-top: 8px;
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--amber);
-    background: var(--amber-bg);
-    border: 1px solid rgba(245,158,11,0.35);
-    padding: 4px 9px;
-    border-radius: 7px;
-  }
-
-  .actions-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-
-  .btn-primary {
-    flex: 1;
-    min-width: 140px;
-    background: var(--accent);
-    color: #0b1522;
-    font-weight: 800;
-    font-size: 0.9rem;
-    padding: 11px 14px;
-    border-radius: var(--radius-sm);
-    text-align: center;
-  }
-  body.light .btn-primary { color: #fff; }
-
-  .btn-secondary {
-    flex: 1;
-    min-width: 120px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 0.86rem;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    text-align: center;
-  }
-
-  /* Search & Filter */
-  .input, .select {
-    width: 100%;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.88rem;
-    outline: none;
-    margin-bottom: 8px;
-  }
-  .input:focus, .select:focus { border-color: var(--accent); }
-
-  .filter-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  .fpill {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-  .fpill.active {
-    background: var(--accent);
-    color: #0b1522;
-    border-color: var(--accent);
-  }
-  body.light .fpill.active { color: #fff; }
-
-  /* Mind Map Styles */
-  .mm-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-  .mm-title {
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 10px;
-    text-align: center;
-  }
-  .mm-tree {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .mm-root {
-    background: var(--accent-bg);
-    border: 2px solid var(--accent);
-    border-radius: 12px;
-    padding: 8px 16px;
-    font-weight: 800;
-    text-align: center;
-    font-size: 0.92rem;
-  }
-  .mm-branches {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
-    width: 100%;
-  }
-  .mm-node {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--green);
-    border-radius: 10px;
-    padding: 10px;
-    font-size: 0.82rem;
-  }
-  .mm-node h4 {
-    color: var(--green);
-    font-size: 0.85rem;
-    margin-bottom: 5px;
-  }
-  .mm-node ul { padding-right: 16px; color: var(--muted); }
-  .mm-node li { margin-bottom: 3px; }
-
-  /* Summary Cards */
-  .sum-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    margin-bottom: 12px;
-  }
-  .sum-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    flex-wrap: wrap;
-  }
-  .sum-head h3 { font-size: 0.98rem; color: var(--accent); }
-  .sum-body { font-size: 0.86rem; }
-  .sum-body p { margin-bottom: 6px; }
-  .sum-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 9px;
-    margin-top: 8px;
-    font-size: 0.82rem;
-  }
-  .sum-box strong { color: var(--amber); }
-
-  /* Essay Card */
-  .essay-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin-bottom: 9px;
-    font-size: 0.9rem;
-  }
-  .essay-ans {
-    margin-top: 8px;
-    padding: 9px;
-    background: var(--green-bg);
-    border: 1px solid rgba(16,185,129,0.35);
-    border-radius: 8px;
-    font-size: 0.85rem;
-    display: none;
-  }
-  .essay-ans.show { display: block; }
-
-  /* Formula Sheet */
-  .formula-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px;
-  }
-  .formula-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-  }
-  .formula-card .eq {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px;
-    margin: 6px 0;
-    text-align: center;
-    font-weight: 800;
-    color: var(--accent);
-    direction: ltr;
-    font-size: 0.92rem;
-  }
-
-  .hidden { display: none !important; }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 100;
-  }
-  .modal {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    max-width: 360px;
-    width: 100%;
-    text-align: center;
-  }
-  .modal p { font-size: 0.84rem; color: var(--muted); margin: 8px 0 14px; }
-
-  .toast {
-    position: fixed;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--card);
-    border: 1px solid var(--accent);
-    color: var(--text);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    z-index: 200;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-  }
-
-  .footer-note {
-    text-align: center;
-    font-size: 0.74rem;
-    color: var(--muted);
-    margin-top: 22px;
-  }
+/* Handwritten Multi-Page Notebook Style */
+.hw-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.hw-lang-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.hw-sheet{
+  background:#fffdf7;
+  color:#1e293b;
+  border:2px solid #cbd5e1;
+  border-right:6px solid #ef4444;
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:14px;
+  background-image:repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(59,130,246,.14) 32px);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.hw-title{
+  font-family:'Segoe Print','Comic Sans MS',cursive,sans-serif;
+  font-size:1.12rem;
+  font-weight:800;
+  color:#1d4ed8;
+  border-bottom:2px dashed #93c5fd;
+  padding-bottom:6px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.hw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.hw-box{
+  background:rgba(255,255,255,.95);
+  border:1.5px solid #94a3b8;
+  border-radius:12px;
+  padding:11px 13px;
+  font-family:'Segoe Print','Comic Sans MS',cursive,sans-serif;
+  font-size:.91rem;
+}
+.hw-box.blue{border-color:#2563eb;border-top:4px solid #2563eb}
+.hw-box.red{border-color:#dc2626;border-top:4px solid #dc2626}
+.hw-box.green{border-color:#16a34a;border-top:4px solid #16a34a}
+.hw-box.purple{border-color:#7c3aed;border-top:4px solid #7c3aed}
+.hw-box.amber{border-color:#d97706;border-top:4px solid #d97706}
+.hw-box h4{margin-bottom:6px;font-size:.97rem}
+.hw-box.blue h4{color:#1d4ed8}
+.hw-box.red h4{color:#b91c1c}
+.hw-box.green h4{color:#15803d}
+.hw-box.purple h4{color:#6d28d9}
+.hw-box.amber h4{color:#b45309}
+.hw-box ul{padding-right:18px;direction:rtl}
+.hw-box li{margin-bottom:5px}
+.hw-sheet.en-mode .hw-box ul{direction:ltr;text-align:left;padding-right:0;padding-left:18px}
+.opt-list{margin-top:8px;display:flex;flex-direction:column;gap:5px;direction:ltr;text-align:left}
+.opt-item{padding:6px 10px;border-radius:8px;background:var(--card2);border:1px solid var(--border);font-size:.9rem}
+.opt-item.ok-item{background:rgba(34,197,94,.2);border-color:var(--ok);color:#bbf7d0;font-weight:700}
 </style>
 </head>
 <body>
-
-<div class="app">
-  <!-- TOP UTILITY TOOLBAR -->
-  <div class="toolbar">
-    <div class="tool-group">
-      <button class="tool-btn" id="btn-theme">الوضع النهاري</button>
-      <button class="tool-btn" id="btn-font-dec">A-</button>
-      <button class="tool-btn" id="btn-font-inc">A+</button>
-    </div>
-    <div class="tool-group">
-      <button class="tool-btn" id="btn-export">تصدير</button>
-      <button class="tool-btn" id="btn-import">استيراد</button>
-      <button class="tool-btn danger" id="btn-reset-open">تصفير</button>
-      <input type="file" id="import-file" accept=".json" class="hidden">
+<div class="wrap">
+  <div class="header">
+    <div class="brand">🧪 التحليلية PC 101 — مراجعة الفاينال</div>
+    <div style="display:flex;gap:6px">
+      <button type="button" onclick="document.body.classList.toggle('light')">🌗</button>
+      <button type="button" onclick="window.print()">🖨️</button>
     </div>
   </div>
 
-  <!-- HOME VIEW -->
-  <div id="view-home">
-    <div class="header">
-      <h1>تدريب فاينال التحليلية (PC 101) — النسخة الشاملة</h1>
-      <div class="header-sub">Prof. Marwa Rifat El-Zahry • كلية الصيدلة — جامعة بدر بأسيوط (BUA) • أوفلاين 100%</div>
-      <div class="stats-row">
-        <div class="stat-box"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">إجمالي الأسئلة</div></div>
-        <div class="stat-box"><div class="stat-val green" id="stat-mastered">0%</div><div class="stat-lbl">نسبة الإتقان</div></div>
-        <div class="stat-box"><div class="stat-val red" id="stat-mistakes">0</div><div class="stat-lbl">أخطائي الحالية</div></div>
-        <div class="stat-box"><div class="stat-val amber" id="stat-favs">0</div><div class="stat-lbl">المفضلة ⭐</div></div>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="overall-progress"></div></div>
-    </div>
-
-    <!-- QUICK NAV -->
-    <div class="nav-grid">
-      <button class="nav-pill active" id="nav-home">الرئيسية</button>
-      <button class="nav-pill" id="nav-mindmaps">الخرائط الذهنية</button>
-      <button class="nav-pill" id="nav-summaries">ملخصات الشرح</button>
-      <button class="nav-pill" id="nav-bytype">الأسئلة بالنوع</button>
-      <button class="nav-pill" id="nav-formulas">القوانين</button>
-      <button class="nav-pill" id="nav-review">بحث ومراجعة</button>
-    </div>
-
-    <!-- GLOBAL SEARCH -->
-    <input type="text" class="input" id="home-search" placeholder="ابحث فوراً عن أي سؤال، مصطلح، أو قانون واضغط Enter...">
-
-    <!-- WEAKNESS HEATMAP -->
-    <div class="section-title"><span>خريطة الإتقان السريعة (Heatmap)</span></div>
-    <div class="heatmap" id="heatmap-grid"></div>
-
-    <div class="section-title"><span>المحاضرات الـ 10 (كل سؤال تغلط فيه يتكرر مرتين للتثبيت)</span></div>
-    <div class="list" id="lectures-list"></div>
-
-    <div class="section-title"><span>قرب الامتحان</span></div>
-    <div class="list">
-      <button class="lec-card amber" id="btn-oral-sheet">
-        <div class="lec-top">
-          <div>
-            <div class="lec-title">Oral Sheet (10 أسئلة اختياري — 10 درجات)</div>
-            <div class="lec-sub">10 MCQ • Timer: 10 min • Auto-Graded</div>
-          </div>
-          <span class="lec-count amber">10 min</span>
-        </div>
-      </button>
-
-      <div class="section-title" style="margin:6px 4px 2px;">
-        <span>5 نماذج فاينال مقترحة (50 درجة: 20 MCQ + 15 T/F + 15 مقالي)</span>
-      </div>
-      <div class="exam-grid" id="final-exams-grid"></div>
-
-      <button class="lec-card danger" id="btn-mistakes">
-        <div class="lec-top">
-          <div>
-            <div class="lec-title">أغلاطي بس (My Mistakes)</div>
-            <div class="lec-sub">حل الأسئلة اللي غلطت فيها فقط لحد ما تتقنها مرتين</div>
-          </div>
-          <span class="lec-count red" id="mistakes-badge">0</span>
-        </div>
-      </button>
-
-      <button class="lec-card" id="btn-favs">
-        <div class="lec-top">
-          <div>
-            <div class="lec-title">الأسئلة المفضلة ⭐ (Bookmarks)</div>
-            <div class="lec-sub">راجع الأسئلة اللي علمت عليها بالنجمة</div>
-          </div>
-          <span class="lec-count amber" id="favs-badge">0</span>
-        </div>
-      </button>
-    </div>
-
-    <div class="footer-note">يعمل أوفلاين 100% بدون إنترنت • اختصارات الكيبورد: الأرقام 1–4 للاختيار، Enter للتالي</div>
+  <div class="nav-strip" id="nav">
+    <button type="button" id="nav-home" class="active" onclick="showHome()">المحاضرات</button>
+    <button type="button" id="nav-hw" onclick="showHandwritten(1,0,false)">مذكرات خط اليد</button>
+    <button type="button" id="nav-sum" onclick="showSummaries('short')">ملخص إجمالي</button>
+    <button type="button" id="nav-det" onclick="showSummaries('detailed')">ملخص تفصيلي</button>
+    <button type="button" id="nav-mm" onclick="showMindmaps()">الخرائط الذهنية</button>
+    <button type="button" id="nav-types" onclick="showByType('all','all')">الأسئلة بالنوع</button>
+    <button type="button" id="nav-oral" onclick="startOral()">Oral Sheet</button>
+    <button type="button" id="nav-finals" onclick="showFinals()">نماذج الفاينال (5)</button>
+    <button type="button" id="nav-mistakes" onclick="startMistakes()">أغلاطي</button>
   </div>
 
-  <!-- QUIZ VIEW -->
-  <div id="view-quiz" class="hidden">
-    <div class="topbar">
-      <button class="btn-back" id="quiz-back">رجوع</button>
-      <div style="font-size:0.84rem;color:var(--muted);">
-        <span id="quiz-title" style="font-weight:700;color:var(--text);"></span> •
-        <span id="quiz-counter" dir="ltr">0 / 0</span>
-      </div>
-    </div>
-    <div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" id="quiz-progress"></div></div>
-    <div id="quiz-container"></div>
-  </div>
-
-  <!-- EXAM VIEW -->
-  <div id="view-exam" class="hidden">
-    <div class="topbar">
-      <button class="btn-back" id="exam-back">رجوع</button>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span id="exam-title" style="font-weight:700;font-size:0.86rem;"></span>
-        <span class="timer-badge" id="exam-timer">90:00</span>
-      </div>
-    </div>
-    <div id="exam-body"></div>
-  </div>
-
-  <!-- MIND MAPS VIEW -->
-  <div id="view-mindmaps" class="hidden">
-    <div class="topbar">
-      <button class="btn-back" id="mm-back">رجوع</button>
-      <span style="font-weight:800;">الخرائط الذهنية للمنهج (Mind Maps)</span>
-    </div>
-    <div id="mindmaps-body"></div>
-  </div>
-
-  <!-- SUMMARIES VIEW -->
-  <div id="view-summaries" class="hidden">
-    <div class="topbar">
-      <button class="btn-back" id="sum-back">رجوع</button>
-      <span style="font-weight:800;">ملخصات الشرح (مع القراءة الصوتية TTS)</span>
-    </div>
-    <div id="summaries-body"></div>
-  </div>
-
-  <!-- BY TYPE VIEW -->
-  <div id="view-bytype" class="hidden">
-    <div class="topbar">
-      <button class="btn-back" id="bytype-back">رجوع</button>
-      <span style="font-weight:800;">بنك الأسئلة حسب النوع</span>
-    </div>
-    <div class="filter-pills" id="type-pills"></div>
-    <select class="select" id="bytype-lec-filter"></select>
-    <div id="bytype-list"></div>
-  </div>
-
-  <!-- FORMULAS VIEW -->
-  <div id="view-formulas" class="hidden">
-    <div class="topbar">
-      <button class="btn-back" id="form-back">رجوع</button>
-      <span style="font-weight:800;">ورقة القوانين والثوابت (Formula Sheet)</span>
-    </div>
-    <div class="formula-grid" id="formulas-body"></div>
-  </div>
-
-  <!-- REVIEW VIEW -->
-  <div id="view-review" class="hidden">
-    <div class="topbar">
-      <button class="btn-back" id="rev-back">رجوع</button>
-      <span style="font-weight:800;">بحث ومراجعة سريعة بالإجابات</span>
-    </div>
-    <input type="text" class="input" id="review-search" placeholder="ابحث عن سؤال، مصطلح، أو إجابة...">
-    <select class="select" id="review-lec-filter"></select>
-    <div id="review-list"></div>
-  </div>
+  <div id="banner"></div>
+  <div id="view"></div>
 </div>
-
-<!-- RESET MODAL -->
-<div class="modal-backdrop hidden" id="reset-modal">
-  <div class="modal">
-    <h3>تصفير كل التقدم؟</h3>
-    <p>سيتم مسح نسبة الإتقان وسجل الأخطاء والمفضلة من هذا الجهاز. هل أنت متأكد؟</p>
-    <div class="actions-row">
-      <button class="btn-secondary" id="btn-reset-cancel">إلغاء</button>
-      <button class="btn-primary" style="background:var(--red);color:#fff;" id="btn-reset-confirm">تصفير</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast hidden" id="toast"></div>
 
 <script>
-// =========================================================================
-// LECTURES METADATA
-// =========================================================================
 const LECTURES = [
-  { id: 1, ar: "محاضرة 1: المادة وخواصها والوحدات", en: "Matter: Properties & Measurements" },
-  { id: 2, ar: "محاضرة 2: التركيب الذري والمول", en: "Atomic Structure & Mole Concept" },
-  { id: 3, ar: "محاضرة 3: الروابط الكيميائية", en: "Chemical Bonding & Intermolecular Bonds" },
-  { id: 4, ar: "محاضرة 4: الغازات وقوانينها", en: "Gases: Properties & Laws" },
-  { id: 5, ar: "محاضرة 5: الطيف والإشعاعات", en: "Spectroscopy & Radiations" },
-  { id: 6, ar: "محاضرة 6: التفاعلات والتركيزات", en: "Aqueous Reactions & Concentration" },
-  { id: 7, ar: "محاضرة 7: حركية التفاعلات", en: "Chemical Kinetics" },
-  { id: 8, ar: "محاضرة 8: الخلايا الكهروكيميائية", en: "Electrochemical Cells" },
-  { id: 9, ar: "محاضرة 9: الاتزان الكيميائي", en: "Chemical Equilibrium & Buffers" },
-  { id: 10, ar: "محاضرة 10: الذوبانية والأسموزية", en: "Solubility & Osmosis" }
+  {id:1, title:"Matter: Properties and Measurements", ar:"المادة: الخواص والقياسات"},
+  {id:2, title:"Atomic Structure", ar:"التركيب الذري والمول والنظائر"},
+  {id:3, title:"Chemical Bonding & Intermolecular Bonds", ar:"الروابط الكيميائية والهيدروجينية"},
+  {id:4, title:"Gases: Properties & Laws", ar:"الغازات: الخواص والقوانين"},
+  {id:5, title:"Spectroscopy & Types of Radiations", ar:"المطيافية وأنواع الإشعاعات"},
+  {id:6, title:"Reactions in Aqueous Solutions & Concentration", ar:"التفاعلات في المحاليل المائية والتركيز"},
+  {id:7, title:"Kinetics of Chemical Reactions", ar:"حركية التفاعلات الكيميائية"},
+  {id:8, title:"Electrochemical Cells", ar:"الخلايا الكهروكيميائية"},
+  {id:9, title:"Chemical Equilibrium in Aqueous Solutions", ar:"الاتزان الكيميائي في المحاليل المائية"},
+  {id:10, title:"Solubility & Osmosis", ar:"الذوبانية والأسموزية"}
 ];
 
-// =========================================================================
-// OBJECTIVE QUESTION BANK (MCQ + TRUE/FALSE)
-// srcType: "eol" (أسئلة آخر المحاضرة) | "slide" (مستنبط من الشرح)
-// =========================================================================
+let HW_LANG = 'bi'; // 'bi' = عربي + إنجليزي (الوضع الحالي), 'en' = أغلبه إنجليزي
+
+const HANDWRITTEN_PAGES = {
+  1: [
+    {
+      pageTitle: "صفحة 1/3 — تعريف المادة وحالاتها وحركة الجسيمات",
+      pageTitleEn: "Page 1/3 — Matter Definition, States & Particle Motion",
+      tag: "عربي + إنجليزي • ترتيب المحاضرة",
+      tagEn: "Mostly EN • Lecture Order",
+      boxes: [
+        {
+          cls:"blue",
+          title:"Matter & Particle Motion (المادة وحركة الجسيمات)",
+          titleEn:"Matter & Particle Motion",
+          items:[
+            "Matter: كل ما له كتلة ويشغل حيزًا من الفراغ وتتكون من جسيمات دقيقة بينها مسافات وقوى تجاذب وحركة مستمرة.",
+            "Solid (صلبة): شكل وحجم ثابتان، الجسيمات تهتز في مواضع ثابتة (vibration in fixed positions).",
+            "Liquid (سائلة): حجم ثابت وشكل متغير، قوى تجاذب تحافظ على الحجم وتقاوم الانضغاط.",
+            "Gas (غازية): لا شكل ولا حجم ثابتان، قابلة للانضغاط (compressible) وتمتزج بحرية وتملأ الإناء."
+          ],
+          itemsEn:[
+            "Matter has mass and occupies space; composed of fine particles with interparticle spaces, attractions, and continuous motion.",
+            "Solid: fixed shape & volume; particles undergo vibration in fixed positions (صلبة).",
+            "Liquid: fixed volume, variable shape; attractions maintain volume and resist compression.",
+            "Gas: no fixed shape or volume; compressible, mixes freely, and fills container completely."
+          ]
+        },
+        {
+          cls:"red",
+          title:"Plasma & Phase Changes (البلازما والتحولات)",
+          titleEn:"Plasma & Phase Changes",
+          items:[
+            "Plasma: الحالة الرابعة للمادة (غاز مؤين) — أمثلة: البرق (Lightning)، الشفق القطبي (Aurora)، الرياح الشمسية.",
+            "تنبيه: الماء (Water) لا يتحول لبلازما مباشرة دون تكسير تركيبه الجزيئي.",
+            "Melting / Freezing (انصهار / تجمد) | Boiling / Condensation (تبخر / تكاثف).",
+            "Sublimation (تسامي): صلب ← غاز مباشر | Deposition (ترسيب): غاز ← صلب مباشر (مثل الصقيع Frost)."
+          ],
+          itemsEn:[
+            "Plasma: 4th state (ionized gas) — Lightning, Aurora, Solar wind, fluorescent discharge.",
+            "Note: Water cannot convert directly to plasma without breaking its molecular structure (ماء).",
+            "Melting/Freezing & Boiling/Condensation are reversible physical phase transitions.",
+            "Sublimation: solid → gas directly | Deposition: gas → solid directly (e.g. Frost)."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/3 — الخواص الفيزيائية والكيميائية",
+      pageTitleEn: "Page 2/3 — Physical vs Chemical Properties",
+      tag: "مقارنة شاملة",
+      tagEn: "Comprehensive Comparison",
+      boxes: [
+        {
+          cls:"green",
+          title:"Physical Properties (الخواص الفيزيائية)",
+          titleEn:"Physical Properties",
+          items:[
+            "Extensive properties (ممتدة): تعتمد على كمية المادة مثل الكتلة (Mass) والحجم (Volume).",
+            "Intensive properties (مركزة): لا تعتمد على الكمية مثل الكثافة (Density)، اللون (Color)، درجة الانصهار والغليان."
+          ],
+          itemsEn:[
+            "Extensive properties depend on amount of matter: Mass, Volume, total energy.",
+            "Intensive properties are independent of amount: Density, Color, m.p., b.p., refractive index."
+          ]
+        },
+        {
+          cls:"amber",
+          title:"Chemical Properties (الخواص الكيميائية)",
+          titleEn:"Chemical Properties",
+          items:[
+            "Heat of combustion (حرارة الاحتراق) و Flammability (القابلية للاشتعال).",
+            "Stability: مقاومة الأكسدة (Oxidation)، التميؤ (Hydrolysis)، والحساسية للضوء.",
+            "Corrosion (الصدأ/التآكل): أكسدة غير مرغوبة للفلزات تنتج أكاسيد فلزية."
+          ],
+          itemsEn:[
+            "Heat of combustion & Flammability describe reactivity with oxygen.",
+            "Stability: resistance to oxidation, hydrolysis, and photolysis/light sensitivity.",
+            "Corrosion: unwanted oxidation of metals forming metal oxides (صدأ)."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — الوحدات الدولية SI والبادئات والتحويلات",
+      pageTitleEn: "Page 3/3 — SI Base Units, Prefixes & Conversions",
+      tag: "تحويلات مباشرة",
+      tagEn: "Direct Conversions",
+      boxes: [
+        {
+          cls:"purple",
+          title:"7 SI Base Units (الوحدات الأساسية)",
+          titleEn:"7 SI Base Units",
+          items:[
+            "Length: meter (m) | Mass: kilogram (kg) | Time: second (s).",
+            "Temperature: Kelvin (K) | Electric current: Ampere (A).",
+            "Amount of substance: mole (mol) | Luminous intensity: candela (cd)."
+          ],
+          itemsEn:[
+            "Length: m | Mass: kg | Time: s | Temperature: K.",
+            "Electric current: A | Amount: mol | Luminous intensity: cd."
+          ]
+        },
+        {
+          cls:"blue",
+          title:"Prefixes & Conversion Rule (البادئات)",
+          titleEn:"Prefixes & Conversion Rule",
+          items:[
+            "k = 10³ | d = 10⁻¹ | c = 10⁻² | m = 10⁻³ | μ = 10⁻⁶ | n = 10⁻⁹ | p = 10⁻¹².",
+            "قاعدة سريعة: من mg (10⁻³) إلى ng (10⁻⁹) نضرب في 10⁶."
+          ],
+          itemsEn:[
+            "k = 10³ | d = 10⁻¹ | c = 10⁻² | m = 10⁻³ | μ = 10⁻⁶ | n = 10⁻⁹ | p = 10⁻¹².",
+            "Rule: mg (10⁻³) to ng (10⁻⁹) → multiply by 10⁶."
+          ]
+        }
+      ]
+    }
+  ],
+  2: [
+    {
+      pageTitle: "صفحة 1/3 — الكثافة وشذوذ الماء والمول",
+      pageTitleEn: "Page 1/3 — Density, Water Anomaly & Mole",
+      tag: "قوانين وحالات شاذة",
+      tagEn: "Laws & Anomalies",
+      boxes: [
+        {
+          cls:"blue",
+          title:"Density & Anomaly of Water (الكثافة وشذوذ الماء)",
+          titleEn:"Density & Water Anomaly",
+          items:[
+            "ρ = m / V: زيادة الضغط ترفع الكثافة؛ زيادة الحرارة تزيد الحجم وتخفض الكثافة عادةً.",
+            "شذوذ الماء: عند التجمد يتمدد بنحو 9% فتقل كثافة الثلج عن الماء السائل ويطفو."
+          ],
+          itemsEn:[
+            "ρ = m / V: ↑P increases density; ↑T generally expands volume and lowers density.",
+            "Water anomaly: expands ~9% on freezing → lower-density ice lattice floats on liquid water."
+          ]
+        },
+        {
+          cls:"green",
+          title:"Mole & Molar Mass (المول والكتلة المولية)",
+          titleEn:"Mole & Molar Mass",
+          items:[
+            "Molar mass: كتلة 1 مول بالجرام (g/mol).",
+            "الكتلة بالجرام = عدد المولات × الكتلة المولية."
+          ],
+          itemsEn:[
+            "Molar mass: mass in grams of 1 mole of substance (g/mol).",
+            "Mass (g) = moles (n) × molar mass (M.wt)."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/3 — التركيب الذري والأيونات والزويتريون",
+      pageTitleEn: "Page 2/3 — Atomic Structure, Ions & Zwitterion",
+      tag: "ذرات وأيونات",
+      tagEn: "Atoms & Ions",
+      boxes: [
+        {
+          cls:"purple",
+          title:"Nucleus & Atomic Properties",
+          titleEn:"Nucleus & Atomic Properties",
+          items:[
+            "Nucleons (النيوكليونات): بروتونات (+) + نيوترونات (0) داخل النواة.",
+            "الخواص الكيميائية للذرة ترتبط بالعدد الذري وتوزيع الإلكترونات.",
+            "أيون الصوديوم Na⁺: فقد إلكترونًا واحدًا فعدد البروتونات > الإلكترونات."
+          ],
+          itemsEn:[
+            "Nucleons: protons (+) + neutrons (0) inside the nucleus.",
+            "Chemical properties depend on atomic number & electronic configuration.",
+            "Na⁺ ion: lost 1 e⁻ → protons > electrons."
+          ]
+        },
+        {
+          cls:"amber",
+          title:"Zwitterion (الأيون ثنائي القطب)",
+          titleEn:"Zwitterion",
+          items:[
+            "جزيء متعادل كليًا يحمل شحنة موجبة وأخرى سالبة في موقعين مختلفين (مثل الأحماض الأمينية)."
+          ],
+          itemsEn:[
+            "Electrically neutral molecule carrying both + and − charges at different positions (e.g., amino acids)."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — العناصر والمركبات والمخاليط والنظائر",
+      pageTitleEn: "Page 3/3 — Elements, Compounds, Mixtures & Isotopes",
+      tag: "تصنيف المادة",
+      tagEn: "Matter Classification",
+      boxes: [
+        {
+          cls:"blue",
+          title:"Element, Compound & Mixture",
+          titleEn:"Element, Compound & Mixture",
+          items:[
+            "Element: نوع واحد من الذرات ولا يتجزأ كيميائيًا.",
+            "Compound: اتحاد كيميائي بنسب ثابتة (الماء H₂O بنسبة 1:8؛ كربونات الصوديوم مركب أيوني).",
+            "Mixture: اتحاد فيزيائي يُفصل بطرق فيزيائية (الهواء؛ الماء والكلوروفورم مخلوط غير متجانس)."
+          ],
+          itemsEn:[
+            "Element: one type of atom; cannot be chemically broken down.",
+            "Compound: chemical combination in fixed ratios (H₂O 1:8; Na₂CO₃ is ionic).",
+            "Mixture: physical combination separable physically (air; H₂O + CHCl₃ is heterogeneous)."
+          ]
+        },
+        {
+          cls:"red",
+          title:"Isotopes, Half-life & Isomers",
+          titleEn:"Isotopes, Half-life & Isomers",
+          items:[
+            "Isotopes (النظائر): نفس البروتونات واختلاف النيوترونات.",
+            "Half-life (عمر النصف): الزمن اللازم لتحلل نصف التركيز الأصلي للنظير.",
+            "Isomers (الأيزوميرات): نفس الصيغة الجزيئية واختلاف الترتيب/التكوين."
+          ],
+          itemsEn:[
+            "Isotopes: same protons (Z), different neutrons (N).",
+            "Half-life (t₁/₂): time for half of original isotope concentration to decay.",
+            "Isomers: same molecular formula, different spatial arrangement/configuration."
+          ]
+        }
+      ]
+    }
+  ],
+  3: [
+    {
+      pageTitle: "صفحة 1/4 — الرابطة الأيونية والتساهمية (حسب ترتيب المحاضرة 3)",
+      pageTitleEn: "Page 1/4 — Ionic & Covalent Bonds (Lecture 3 Order)",
+      tag: "Lec 3 • تفصيل كامل",
+      tagEn: "Lec 3 • Full Detail",
+      boxes: [
+        {
+          cls:"blue",
+          title:"(1) Ionic Bond (الرابطة الأيونية)",
+          titleEn:"(1) Ionic Bond",
+          items:[
+            "Bonds form between atoms of same or different elements; attractive force between opposite charges.",
+            "Ionic bond: attraction between positive ions (Cations - metals lose e⁻) and negative ions (Anions - non-metals gain e⁻) in a crystal lattice (NaCl).",
+            "Characteristics: 1. High melting & boiling point, 2. Hard but brittle (صلبة لكن هشة), 3. Most dissolve in water, 4. Conductors of electricity (in melt/solution)."
+          ],
+          itemsEn:[
+            "Bonds form between same or different elements; electrostatic attraction between opposite charges.",
+            "Ionic bond: attraction between Cations (metals lose e⁻) and Anions (non-metals gain e⁻) in a crystal lattice (NaCl).",
+            "Characteristics: 1. High m.p. & b.p., 2. Hard but brittle, 3. Most soluble in water, 4. Conductors when molten/dissolved."
+          ]
+        },
+        {
+          cls:"green",
+          title:"(2) Covalent Bond (الرابطة التساهمية)",
+          titleEn:"(2) Covalent Bond",
+          items:[
+            "Sharing of valence electrons between two or more non-metals (outermost shells have fewer than 8e⁻).",
+            "Single covalent bond: simplest & most common (H₂, H₂O₂, Cl₂).",
+            "Double covalent bond: total share 4e⁻ (O₂, O=O) | Triple covalent bond: total share 6e⁻ (N₂, N≡N).",
+            "Strength: Triple > Double > Single | Length: Single > Double > Triple."
+          ],
+          itemsEn:[
+            "Sharing of valence electrons between non-metals (outer shell < 8e⁻).",
+            "Single: simplest & most common (H₂, H₂O₂, Cl₂).",
+            "Double: 4 shared e⁻ (O₂, O=O) | Triple: 6 shared e⁻ (N₂, N≡N).",
+            "Strength: Triple > Double > Single | Bond length: Single > Double > Triple."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/4 — الرابطة الفلزية والسبائك (Metallic & Alloys)",
+      pageTitleEn: "Page 2/4 — Metallic Bond & Alloys",
+      tag: "Lec 3 • سبائك",
+      tagEn: "Lec 3 • Alloys",
+      boxes: [
+        {
+          cls:"amber",
+          title:"(3) Metallic Bond (الرابطة الفلزية)",
+          titleEn:"(3) Metallic Bond",
+          items:[
+            "Between metal atoms (same or different): s, p electrons become delocalized forming a sea of electrons surrounding positive metal ions.",
+            "Good conductors of electricity & very high melting/boiling points because of the sea of electrons.",
+            "Factors affecting strength: 1. Total delocalized e⁻, 2. Positive charge, 3. Ionic radius of cation.",
+            "Metals are malleable & ductile (طرق وسحب) because of the sea of electrons."
+          ],
+          itemsEn:[
+            "Between metal atoms: delocalized s, p electrons form a sea of electrons around cations.",
+            "High conductivity & high m.p./b.p. arise from mobile delocalized electrons.",
+            "Strength factors: 1. Total delocalized e⁻, 2. Positive charge, 3. Cationic radius.",
+            "Malleable & ductile because layers slip without fracturing."
+          ]
+        },
+        {
+          cls:"purple",
+          title:"Alloys (السبائك)",
+          titleEn:"Alloys",
+          items:[
+            "Alloys: mixture of two or more metals.",
+            "Substitutional (استبدالية - نفس الحجم): Bronze (Cu + Sn), Brass (Cu + Zn).",
+            "Interstitial (بينية - أحجام مختلفة): Steel (Fe + C)."
+          ],
+          itemsEn:[
+            "Alloys: homogeneous/metallic mixtures of two or more metals.",
+            "Substitutional (similar radii): Bronze (Cu + Sn), Brass (Cu + Zn).",
+            "Interstitial (smaller atoms in gaps): Steel (Fe + C)."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/4 — الرابطة التناسقية والهيدروجينية (Coordinate & HB)",
+      pageTitleEn: "Page 3/4 — Coordinate & Hydrogen Bonds",
+      tag: "Lec 3 • HB",
+      tagEn: "Lec 3 • HB",
+      boxes: [
+        {
+          cls:"blue",
+          title:"(4) Coordinate Bond (الرابطة التناسقية)",
+          titleEn:"(4) Coordinate Bond",
+          items:[
+            "One-way bond: sharing of a lone pair of electrons from one atom (Donor) to another (Acceptor).",
+            "Lewis Base (donor): heteroatoms O, S, N (NH₃, H₂O).",
+            "Lewis Acid (acceptor): H⁺, AlCl₃, BF₃."
+          ],
+          itemsEn:[
+            "One-way dative bond: lone pair donated from Donor to Acceptor.",
+            "Lewis Base (donor): O, S, N lone pairs (NH₃, H₂O).",
+            "Lewis Acid (acceptor): H⁺, AlCl₃, BF₃."
+          ]
+        },
+        {
+          cls:"red",
+          title:"(5) Hydrogen Bond (الرابطة الهيدروجينية ---)",
+          titleEn:"(5) Hydrogen Bond (---)",
+          items:[
+            "Weak attachment (broken line) between H covalently bonded to a strongly electronegative atom and another electronegative atom (F, N, S, O).",
+            "Conditions: high electronegativity + small size | Strength: Ionic > Covalent > HB.",
+            "Intermolecular HB: between different molecules (water, ammonia + water, methanol + water).",
+            "Intramolecular HB: same molecule (o-nitrophenol) — stronger than intermolecular, higher b.p & m.p."
+          ],
+          itemsEn:[
+            "Weak dashed attraction between H on electronegative atom and another electronegative atom (F, O, N, S).",
+            "Requires high electronegativity & small size | Strength: Ionic > Covalent > HB.",
+            "Intermolecular HB: between molecules (H₂O, NH₃–H₂O, CH₃OH–H₂O).",
+            "Intramolecular HB: within one molecule (o-nitrophenol) — stronger, higher b.p./m.p."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 4/4 — الصيغ الكيميائية والحساب الكيميائي (Stoichiometry)",
+      pageTitleEn: "Page 4/4 — Formulas & Stoichiometry",
+      tag: "Lec 3 • Formulas",
+      tagEn: "Lec 3 • Formulas",
+      boxes: [
+        {
+          cls:"green",
+          title:"Chemical Formulas (الصيغ)",
+          titleEn:"Chemical Formulas",
+          items:[
+            "Molecular formula: shows number and types of atoms (C₆H₁₂O₆).",
+            "Empirical formula: simplest ratio of atoms (CH₂O).",
+            "Structural formula: shows position and connectivity of atoms."
+          ],
+          itemsEn:[
+            "Molecular formula: exact atom counts & types (C₆H₁₂O₆).",
+            "Empirical formula: simplest whole-number ratio (CH₂O).",
+            "Structural formula: spatial connectivity of atoms."
+          ]
+        },
+        {
+          cls:"purple",
+          title:"Stoichiometry (الحساب الكيميائي)",
+          titleEn:"Stoichiometry",
+          items:[
+            "Stoichiometric ratio (Molar ratio): ratio used to calculate amounts of reactants & products in a balanced chemical equation.",
+            "Stoichiometry: field of chemistry concerned with relative quantities in chemical reactions and how to calculate them."
+          ],
+          itemsEn:[
+            "Stoichiometric (molar) ratio: balanced-equation ratio for reactant/product calculations.",
+            "Stoichiometry: quantitative study of relative amounts in chemical reactions."
+          ]
+        }
+      ]
+    }
+  ],
+  4: [
+    {
+      pageTitle: "صفحة 1/4 — تصنيف الغازات والمتغيرات الأربعة والخواص (ترتيب المحاضرة 4)",
+      pageTitleEn: "Page 1/4 — Classification, 4 Variables & Properties (Lec 4 Order)",
+      tag: "Lec 4 • أساسيات",
+      tagEn: "Lec 4 • Basics",
+      boxes: [
+        {
+          cls:"blue",
+          title:"Classification & 4 Variables",
+          titleEn:"Classification & 4 Variables",
+          items:[
+            "Classification of gases: 1. Ideal, 2. Real (widely separated molecules in rapid motion striking walls).",
+            "Four variables: 1. Volume (L), 2. Pressure (1 atm = 760 torr = 760 mmHg = 101.325 kPa), 3. Temperature (K = 273 + °C), 4. Amount (mol)."
+          ],
+          itemsEn:[
+            "Classification: 1. Ideal, 2. Real (widely separated molecules in rapid motion).",
+            "4 variables: V (L), P (1 atm = 760 torr = 760 mmHg = 101.325 kPa), T (K = 273 + °C), n (mol)."
+          ]
+        },
+        {
+          cls:"green",
+          title:"Properties of Gases & STP",
+          titleEn:"Properties of Gases & STP",
+          items:[
+            "1. Compressible (large spaces), 2. Exert pressure (random motion), 3. Depends on confined amount, 4. Fill container, 5. Mix freely, 6. Pressure increases with T.",
+            "STP: T = 0°C = 273 K, P = 1 atm, V = 22.4 L."
+          ],
+          itemsEn:[
+            "Properties: compressible, exert pressure, depend on n, fill container, mix freely, P ↑ with T.",
+            "STP: T = 0°C (273 K), P = 1 atm, V = 22.4 L/mol."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/4 — قوانين بويل وشارل وأمونتون وأفوجادرو",
+      pageTitleEn: "Page 2/4 — Boyle, Charles, Amonton & Avogadro Laws",
+      tag: "Lec 4 • Laws",
+      tagEn: "Lec 4 • Laws",
+      boxes: [
+        {
+          cls:"amber",
+          title:"Boyle & Charles Laws",
+          titleEn:"Boyle & Charles Laws",
+          items:[
+            "Boyle's law (n, T const, isothermal): V ∝ 1/P (inversely) → P₁V₁ = PFVF. Balloon explodes when squeezed.",
+            "Charles's law (n, P const, isobarically): V ∝ T (directly) → VF/TF = VI/TI. Hot air balloon rises (less dense)."
+          ],
+          itemsEn:[
+            "Boyle (n, T const, isothermal): V ∝ 1/P → P₁V₁ = PFVF. Squeezing bursts balloon.",
+            "Charles (n, P const, isobaric): V ∝ T → VF/TF = VI/TI. Hot air balloon rises."
+          ]
+        },
+        {
+          cls:"purple",
+          title:"Amonton & Avogadro Laws",
+          titleEn:"Amonton & Avogadro Laws",
+          items:[
+            "Amonton's law (n, V const): P ∝ T (directly) → PF/TF = PI/TI. Aerosol cans explode if heated.",
+            "Avogadro's law (T, P const): V ∝ n | 1 mol = 6.02×10²³ | Molecules = n × 6.02×10²³."
+          ],
+          itemsEn:[
+            "Amonton (n, V const): P ∝ T → PF/TF = PI/TI. Heated aerosol cans explode.",
+            "Avogadro (T, P const): V ∝ n | Nₐ = 6.02×10²³ mol⁻¹ | Molecules = n × Nₐ."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/4 — القانون العام ودالتون وانحراف الغازات الحقيقية",
+      pageTitleEn: "Page 3/4 — Ideal Gas Law, Dalton & Real Gas Deviation",
+      tag: "Lec 4 • Ideal & Real",
+      tagEn: "Lec 4 • Ideal & Real",
+      boxes: [
+        {
+          cls:"blue",
+          title:"Ideal / General Gas Law",
+          titleEn:"Ideal / General Gas Law",
+          items:[
+            "PV = nRT | PV = (m / M.wt) RT | d = (P × M.wt) / RT.",
+            "R = 0.0821 L·atm/K·mol | 8.314×10⁻³ L·Pa/K·mol (حسب الوحدة).",
+            "Two states: (PI·VI)/TI = (PF·VF)/TF."
+          ],
+          itemsEn:[
+            "PV = nRT | PV = (m / M.wt) RT | d = (P × M.wt) / RT.",
+            "R = 0.0821 L·atm/K·mol | 8.314×10⁻³ L·Pa/K·mol (unit-dependent).",
+            "Combined state law: (PI·VI)/TI = (PF·VF)/TF."
+          ]
+        },
+        {
+          cls:"red",
+          title:"Dalton & Real Gas Deviation",
+          titleEn:"Dalton & Real Gas Deviation",
+          items:[
+            "Dalton: P₁ = Pt X₁ where X₁ = n₁ / nt (mole fraction).",
+            "Real gas deviation at low T & high P: high P → volume not negligible; low T → lower kinetic energy & stronger attractions."
+          ],
+          itemsEn:[
+            "Dalton: P₁ = Pt X₁ where X₁ = n₁ / nt (mole fraction).",
+            "Real gas deviation at low T & high P: finite molecular volume & strong attractions."
+          ]
+        }
+      ]
+    },
+    {
+      pageTitle: "صفحة 4/4 — الانتشار والتدفق وقانون جراهام",
+      pageTitleEn: "Page 4/4 — Effusion, Diffusion & Graham's Law",
+      tag: "Lec 4 • Graham",
+      tagEn: "Lec 4 • Graham",
+      boxes: [
+        {
+          cls:"green",
+          title:"Effusion, Diffusion & Graham's Law",
+          titleEn:"Effusion, Diffusion & Graham's Law",
+          items:[
+            "Effusion: motion of gas particles through small holes.",
+            "Diffusion: motion from higher concentration to lower concentration.",
+            "Graham's law: rate of diffusion/effusion is inversely proportional to molecular weight (heavier diffuses slower)."
+          ],
+          itemsEn:[
+            "Effusion: passage of gas through pinholes.",
+            "Diffusion: spreading from high to low concentration.",
+            "Graham's law: rate ∝ 1/√(M.wt) (lighter diffuses faster than heavier)."
+          ]
+        }
+      ]
+    }
+  ],
+  5: [
+    {
+      pageTitle: "صفحة 1/3 — الطيف الكهرومغناطيسي والعلاقات الرياضية",
+      pageTitleEn: "Page 1/3 — EMS & Equations",
+      tag: "EMS & Equations",
+      tagEn: "EMS & Equations",
+      boxes: [
+        {cls:"blue", title:"Electromagnetic Spectrum (الطيف)", titleEn:"Electromagnetic Spectrum",
+          items:["Radio → Microwave → IR → Visible (400–800 nm) → UV (200–400 nm) → X-ray → Gamma.", "Gamma: shortest λ, highest E | Radio: longest λ, lowest E."],
+          itemsEn:["Radio → Microwave → IR → Visible (400–800 nm) → UV (200–400 nm) → X-ray → Gamma.", "Gamma: shortest λ, highest E | Radio: longest λ, lowest E."]},
+        {cls:"purple", title:"Key Formulas (القوانين)", titleEn:"Key Formulas",
+          items:["c = λν (3×10⁸ m/s) | E = hν = hc/λ (h = 6.63×10⁻³⁴ J·s).", "1 eV = 1.6×10⁻¹⁹ J | Frequency unit: Hertz (Hz)."],
+          itemsEn:["c = λν (3×10⁸ m/s) | E = hν = hc/λ (h = 6.63×10⁻³⁴ J·s).", "1 eV = 1.6×10⁻¹⁹ J | Unit: Hz."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/3 — التأثير الكهروضوئي والأشعة فوق البنفسجية",
+      pageTitleEn: "Page 2/3 — Photoelectric Effect & UV Bands",
+      tag: "Photoelectric & UV",
+      tagEn: "Photoelectric & UV",
+      boxes: [
+        {cls:"amber", title:"Photoelectric Effect", titleEn:"Photoelectric Effect",
+          items:["Threshold frequency (ν₀): minimum frequency for emission.", "Threshold wavelength (λ₀): maximum wavelength for emission."],
+          itemsEn:["Threshold frequency (ν₀): minimum frequency for emission.", "Threshold wavelength (λ₀): maximum wavelength for emission."]},
+        {cls:"red", title:"UV Bands (UV-A, UV-B, UV-C)", titleEn:"UV Bands",
+          items:["UV-A: longer λ, penetrates deeper into dermis than UV-B.", "UV-B: helps produce vitamin D | UV-C: shortest λ."],
+          itemsEn:["UV-A: longer λ, deeper dermis penetration.", "UV-B: vitamin D synthesis | UV-C: shortest λ."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — أنواع المطيافية ومناطق الأشعة تحت الحمراء",
+      pageTitleEn: "Page 3/3 — Spectroscopy Types & IR Regions",
+      tag: "Spectroscopy & IR",
+      tagEn: "Spectroscopy & IR",
+      boxes: [
+        {cls:"green", title:"Spectroscopy & IR Regions", titleEn:"Spectroscopy & IR Regions",
+          items:["Types: Qualitative (كيفية) & Quantitative (كمية).", "IR gives bond/structure info | Near-IR (14000–4000), Mid-IR (4000–400), Far-IR (400–10 cm⁻¹)."],
+          itemsEn:["Qualitative & Quantitative spectroscopy.", "IR vibrational info: Near (14000–4000), Mid (4000–400), Far (400–10 cm⁻¹)."]}
+      ]
+    }
+  ],
+  6: [
+    {
+      pageTitle: "صفحة 1/3 — الإلكتروليتات ووحدات التركيز",
+      pageTitleEn: "Page 1/3 — Electrolytes & Concentration Units",
+      tag: "Electrolytes & Conc.",
+      tagEn: "Electrolytes & Conc.",
+      boxes: [
+        {cls:"blue", title:"Electrolytes Classification", titleEn:"Electrolytes Classification",
+          items:["Strong: HCl, H₂SO₄, HNO₃, NaOH, salts (complete ionization).", "Weak: CH₃COOH, HCN, NH₄OH (partial) | Non: sugars."],
+          itemsEn:["Strong: HCl, H₂SO₄, HNO₃, NaOH, salts.", "Weak: CH₃COOH, HCN, NH₄OH | Non: sugars."]},
+        {cls:"green", title:"Concentration Units", titleEn:"Concentration Units",
+          items:["Physical: w/w%, v/v%, w/v%, ppm, ppb.", "Chemical: Molarity (M), Normality (N), Formality (F), Molality (m)."],
+          itemsEn:["Physical: w/w%, v/v%, w/v%, ppm, ppb.", "Chemical: M, N, F, m."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/3 — الوزن المكافئ وتفاعلات الأيونات",
+      pageTitleEn: "Page 2/3 — Equivalent Weight & Ionic Reactions",
+      tag: "Eq.Wt & Ionic Rxns",
+      tagEn: "Eq.Wt & Ionic Rxns",
+      boxes: [
+        {cls:"amber", title:"Equivalent Weight", titleEn:"Equivalent Weight",
+          items:["Acid/Base: M.wt / (H⁺ or OH⁻) | Salt: M.wt / (n × valence).", "Al₂(SO₄)₃: M.wt / 6 | Redox: M.wt / electrons transferred."],
+          itemsEn:["Acid/Base: M.wt/(H⁺ or OH⁻) | Salt: M.wt/(n×valence).", "Al₂(SO₄)₃: M.wt/6 | Redox: M.wt/e⁻."]},
+        {cls:"purple", title:"Ionic Reactions & Complexes", titleEn:"Ionic Reactions & Complexes",
+          items:["Driven by H₂O, weak electrolyte, precipitate, gas, or complex.", "Na⁺, K⁺, NH₄⁺ do not commonly form complexes."],
+          itemsEn:["Driven by H₂O, weak electrolyte, ppt, gas, or complex.", "Na⁺, K⁺, NH₄⁺ rarely form complexes."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 3/3 — أعداد التأكسد وموازنة المعادلات",
+      pageTitleEn: "Page 3/3 — Oxidation Numbers & Balancing",
+      tag: "Redox & Balancing",
+      tagEn: "Redox & Balancing",
+      boxes: [
+        {cls:"red", title:"Oxidation Numbers & Balancing", titleEn:"Oxidation Numbers & Balancing",
+          items:["O in peroxides (H₂O₂) = -1 | H in hydrides (LiH) = -1.", "Molecular equations balanced by atoms; ionic by atoms & charge."],
+          itemsEn:["O in peroxides (H₂O₂) = −1 | H in hydrides (LiH) = −1.", "Molecular: atoms | Ionic: atoms & charge."]}
+      ]
+    }
+  ],
+  7: [
+    {
+      pageTitle: "صفحة 1/2 — سرعة التفاعل والعوامل المؤثرة",
+      pageTitleEn: "Page 1/2 — Reaction Rate & Factors",
+      tag: "Kinetics",
+      tagEn: "Kinetics",
+      boxes: [
+        {cls:"blue", title:"Speed & Valence Changes", titleEn:"Speed & Valence Changes",
+          items:["Ionic reactions (no valence change) are faster than molecular.", "Valence changes generally slow down reactions."],
+          itemsEn:["Ionic (no valence change) > molecular rate.", "Valence changes generally slow reactions."]},
+        {cls:"green", title:"Factors Affecting Rate", titleEn:"Factors Affecting Rate",
+          items:["+10°C roughly doubles rate | Catalyst lowers Ea without being consumed.", "Higher pressure increases collisions in gases | Larger surface area speeds up reaction."],
+          itemsEn:["+10°C ≈ 2× rate | Catalyst lowers Ea.", "Higher P → more collisions | Larger surface area → faster."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/2 — قانون السرعة وثابت الاتزان K",
+      pageTitleEn: "Page 2/2 — Rate Law & Equilibrium Constant K",
+      tag: "Rate Law & K",
+      tagEn: "Rate Law & K",
+      boxes: [
+        {cls:"purple", title:"Rate Equation", titleEn:"Rate Equation",
+          items:["For 2A + 3B → X: Rate = K [A]² [B]³ (orders determined experimentally)."],
+          itemsEn:["For 2A + 3B → X: Rate = K [A]² [B]³ (experimentally determined)."]},
+        {cls:"amber", title:"Equilibrium Constant (K)", titleEn:"Equilibrium Constant (K)",
+          items:["K = Kf / Kr | Larger K → more complete reaction.", "Depends on T only; unaffected by catalyst or initial concentration."],
+          itemsEn:["K = Kf / Kr | Larger K → more complete.", "T-dependent only; unaffected by catalyst/initial conc."]}
+      ]
+    }
+  ],
+  8: [
+    {
+      pageTitle: "صفحة 1/2 — الخلايا الجلفانية والإلكتروليتية والقنطرة وSHE",
+      pageTitleEn: "Page 1/2 — Galvanic, Electrolytic, Salt Bridge & SHE",
+      tag: "Cells & SHE",
+      tagEn: "Cells & SHE",
+      boxes: [
+        {cls:"blue", title:"Galvanic vs Electrolytic", titleEn:"Galvanic vs Electrolytic",
+          items:["Galvanic: chemical → electrical (Anode - oxidation, Cathode + reduction).", "Electrolytic: electrical → chemical (Cathode -).", "Ecell = Ecathode - Eanode | Primary (irreversible) vs Secondary (reversible)."],
+          itemsEn:["Galvanic: chemical → electrical (Anode −, Cathode +).", "Electrolytic: electrical → chemical (Cathode −).", "Ecell = Ecathode − Eanode | Primary vs Secondary."]},
+        {cls:"green", title:"Salt Bridge & SHE", titleEn:"Salt Bridge & SHE",
+          items:["Salt bridge completes circuit & prevents charge accumulation.", "SHE: E° = 0.00 V (1 atm, 298 K, 1 M H⁺)."],
+          itemsEn:["Salt bridge completes circuit & maintains neutrality.", "SHE: E° = 0.00 V (1 atm, 298 K, 1 M H⁺)."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/2 — السلسلة الكهروكيميائية ومعادلة نيرنست",
+      pageTitleEn: "Page 2/2 — Electrochemical Series & Nernst Equation",
+      tag: "Series & Nernst",
+      tagEn: "Series & Nernst",
+      boxes: [
+        {cls:"red", title:"Electrochemical Series", titleEn:"Electrochemical Series",
+          items:["More positive E° → stronger oxidant (placed on right-hand side as cathode).", "Forward reduction shift makes potential more positive."],
+          itemsEn:["More positive E° → stronger oxidant (right/cathode).", "Forward reduction shift → more positive E."]},
+        {cls:"purple", title:"Nernst Equation", titleEn:"Nernst Equation",
+          items:["E = E° + (0.0591 / n) log([ox] / [red])."],
+          itemsEn:["E = E° + (0.0591 / n) log([ox] / [red])."]}
+      ]
+    }
+  ],
+  9: [
+    {
+      pageTitle: "صفحة 1/2 — لو شاتلييه والنظريات وKw وpH",
+      pageTitleEn: "Page 1/2 — Le Chatelier, Theories, Kw & pH",
+      tag: "Equilibrium",
+      tagEn: "Equilibrium",
+      boxes: [
+        {cls:"blue", title:"Le Chatelier & Kw", titleEn:"Le Chatelier & Kw",
+          items:["↑T favors endothermic | ↑P favors fewer gas moles | Catalyst does not shift equilibrium.", "Kw = 10⁻¹⁴ (25°C) | pH = -log[H⁺]."],
+          itemsEn:["↑T → endothermic | ↑P → fewer gas moles | Catalyst: no shift.", "Kw = 10⁻¹⁴ (25°C) | pH = −log[H⁺]."]},
+        {cls:"red", title:"Acid-Base Theories", titleEn:"Acid-Base Theories",
+          items:["Arrhenius: H⁺ / OH⁻ | Brønsted-Lowry: H⁺ donor / acceptor."],
+          itemsEn:["Arrhenius: H⁺ / OH⁻ | Brønsted-Lowry: H⁺ donor/acceptor."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/2 — المحاليل المنظمة والأيون المشترك وتأثير الملح",
+      pageTitleEn: "Page 2/2 — Buffers, Common Ion & Salt Effect",
+      tag: "Buffers & Effects",
+      tagEn: "Buffers & Effects",
+      boxes: [
+        {cls:"green", title:"Buffers", titleEn:"Buffers",
+          items:["Acidic: weak acid + salt | Basic: weak base + salt.", "Henderson-Hasselbalch: pH = pKa + log([salt]/[acid]).", "Blood pH: 7.35–7.45 | Tears: high buffer capacity | Erythrocytes: secondary buffer."],
+          itemsEn:["Acidic: weak acid + salt | Basic: weak base + salt.", "pH = pKa + log([salt]/[acid]).", "Blood: 7.35–7.45 | Tears: high capacity | RBCs: secondary."]},
+        {cls:"amber", title:"Common Ion & Salt Effect", titleEn:"Common Ion & Salt Effect",
+          items:["Common ion decreases ionization | Salt effect increases ionization.", "Neutralization shifts equilibrium to the right."],
+          itemsEn:["Common ion ↓ ionization | Salt effect ↑ ionization.", "Neutralization shifts equilibrium right."]}
+      ]
+    }
+  ],
+  10: [
+    {
+      pageTitle: "صفحة 1/2 — الذوبانية والأملاح والحرارة والضغط",
+      pageTitleEn: "Page 1/2 — Solubility, Salts, Temperature & Pressure",
+      tag: "Solubility & Henry",
+      tagEn: "Solubility & Henry",
+      boxes: [
+        {cls:"blue", title:"Solubility & Salts", titleEn:"Solubility & Salts",
+          items:["Solubility: concentration of saturated solution at constant T.", "Strong+Strong → neutral | Strong acid+Weak base → acidic | Strong base+Weak acid → basic.", "AgCl ppt dissolves in excess NH₄⁺ due to complex formation."],
+          itemsEn:["Solubility: saturated solution conc. at constant T.", "Strong+Strong → neutral | SA+WB → acidic | SB+WA → basic.", "AgCl dissolves in excess NH₄⁺ (complex)."]},
+        {cls:"green", title:"T, P & Henry's Law", titleEn:"T, P & Henry's Law",
+          items:["Endothermic solid: ↑T → ↑solubility.", "Gas: ↑T → ↓solubility | Henry's law: P = Kh · C."],
+          itemsEn:["Endothermic solid: ↑T → ↑solubility.", "Gas: ↑T → ↓solubility | Henry: P = Kh · C."]}
+      ]
+    },
+    {
+      pageTitle: "صفحة 2/2 — الانتشار والأسموزية والتوترية والمحتوى الحراري",
+      pageTitleEn: "Page 2/2 — Diffusion, Osmosis, Tonicity & ΔH",
+      tag: "Osmosis & ΔH",
+      tagEn: "Osmosis & ΔH",
+      boxes: [
+        {cls:"red", title:"Diffusion, Osmosis & Tonicity", titleEn:"Diffusion, Osmosis & Tonicity",
+          items:["Diffusion: solute from higher to lower concentration.", "Osmosis: solvent across semipermeable membrane.", "Hypertonic: shrinks | Hypotonic: swells | Isotonic: unchanged."],
+          itemsEn:["Diffusion: solute high → low conc.", "Osmosis: solvent across semipermeable membrane.", "Hypertonic: shrinks | Hypotonic: swells | Isotonic: same."]},
+        {cls:"purple", title:"Enthalpy Change (ΔH)", titleEn:"Enthalpy Change (ΔH)",
+          items:["Endothermic: ΔH +ve (reactants < products) | Exothermic: ΔH -ve (reactants > products)."],
+          itemsEn:["Endothermic: ΔH +ve (R < P) | Exothermic: ΔH −ve (R > P)."]}
+      ]
+    }
+  ]
+};
+
+const SUMMARIES = {
+  "1": {
+    short: "المادة لها كتلة وتشغل حيزاً وتوجد في 4 حالات (صلبة، سائلة، غازية، وبلازما). الخواص نوعان: فيزيائية (ممتدة ومركزة) وكيميائية. الوحدات الدولية SI سبع وحدات أساسية.",
+    detailed: "• تعريف المادة: كل ما له كتلة ويشغل حيزاً من الفراغ وتتكون من جسيمات دقيقة بينها فراغات وقوى تجاذب وحركة مستمرة.\n• حالات المادة: صلبة (شكل وحجم ثابتان)، سائلة (حجم ثابت وشكل متغير)، غازية (لا شكل ولا حجم ثابتان، قابلة للانضغاط)، بلازما (غاز مؤين).\n• تحولات الحالة: انصهار/تجمد، تبخر/تكاثف، تسامي (Sublimation)، ترسيب (Deposition).\n• الخواص الفيزيائية: ممتدة (كتلة، حجم) ومركزة (لون، كثافة، غليان، انصهار).\n• الخواص الكيميائية: حرارة الاحتراق، الثبات (أكسدة، تميؤ، حساسية للضوء)، القابلية للاشتعال، والصدأ (Corrosion).\n• وحدات SI: m, kg, s, K, A, mol, cd | البادئات: k=10³, d=10⁻¹, c=10⁻², m=10⁻³, μ=10⁻⁶, n=10⁻⁹, p=10⁻¹²."
+  },
+  "2": {
+    short: "الكثافة (ρ=m/V) تتأثر بالحرارة والضغط، والماء حالة شاذة فيطفو الثلج. المول يربط الكتلة بعدد الجسيمات. الذرة تتكون من نواة وإلكترونات. المركبات أيونية أو تساهمية والمخاليط متجانسة أو غير متجانسة.",
+    detailed: "• الكثافة: ρ = m/V. شذوذ الماء: يتمدد عند التجمد بنحو 9% فتقل كثافته ويطفو.\n• المول: الكتلة المولية (g/mol). عدد الجرامات = عدد المولات × الكتلة المولية.\n• التركيب الذري: النواة (بروتونات + ونيوترونات 0 = النيوكليونات). العدد الذري = عدد البروتونات.\n• العناصر والمركبات والمخاليط: العنصر نوع واحد من الذرات، المركب اتحاد كيميائي بنسب ثابتة (H₂O)، المخلوط اتحاد فيزيائي (الهواء مخلوط).\n• النظائر: نفس البروتونات واختلاف النيوترونات. عمر النصف: زمن تحلل نصف الكمية.\n• الأيونات: كاتيونات (+)، أنيونات (-)، Zwitterion (شحنتان موجبة وسالبة كالأحماض الأمينية)."
+  },
+  "3": {
+    short: "الروابط: أيونية، تساهمية (أحادية/ثنائية/ثلاثية)، فلزية (بحر إلكترونات وسبائك)، تناسقية (مانح ومستقبل)، وهيدروجينية (بينية وداخلية). الصيغ الكيميائية والحساب الكيميائي (Stoichiometry).",
+    detailed: "• الرابطة الأيونية: تجاذب كهربي بين كاتيون (فلز) وأنيون (لافلز) في شبكة بلورية؛ عالية الانصهار والغليان، صلبة وهشة، موصلة للكهرباء عند الذوبان أو الانصهار.\n• الرابطة التساهمية: مشاركة إلكترونات التكافؤ بين لافلزات. القوة: ثلاثية (N₂) > ثنائية (O₂) > أحادية (Cl₂). الطول: أحادية > ثنائية > ثلاثية.\n• الرابطة الفلزية: إلكترونات غير متمركزة (بحر إلكترونات) حول الأيونات الموجبة؛ تفسر التوصيل والطرق والسحب.\n• السبائك (Alloys): استبدالية (Bronze Cu+Sn، Brass Cu+Zn) وبينية (Steel Fe+C).\n• الرابطة التناسقية: رابطة من طرف واحد؛ قاعدة لويس مانحة (NH₃, H₂O) وحمض لويس مستقبل (H⁺, AlCl₃, BF₃).\n• الرابطة الهيدروجينية (HB): خط متقطع (---) بين H وذرات سالبة صغيرة الحجم (F, O, N, S). الداخلية أقوى من البينية.\n• الصيغ: جزيئية (C₆H₁₂O₆)، أولية (CH₂O)، بنائية. Stoichiometry: النسب المولية لحساب كميات المتفاعلات والنواتج."
+  },
+  "4": {
+    short: "المتغيرات الأربعة (P, V, T, n). قوانين بويل، شارل، أمونتون، أفوجادرو، القانون العام PV=nRT، دالتون للضغوط الجزئية، وجراهام للانتشار والتدفق. الغازات الحقيقية تنحرف عند ضغط عالٍ وحرارة منخفضة.",
+    detailed: "• المتغيرات الأربعة: الحجم (L)، الضغط (1 atm = 760 torr = 760 mmHg = 101.325 kPa)، الحرارة (K = °C + 273)، وعدد المولات (n).\n• قانون بويل: P₁V₁ = P₂V₂ عند ثبات n و T (انفجار البالون عند الضغط).\n• قانون شارل: V₁/T₁ = V₂/T₂ عند ثبات n و P (صعود منطاد الهواء الساخن).\n• قانون أمونتون: P₁/T₁ = P₂/T₂ عند ثبات n و V (انفجار عبوات الرش بالتسخين).\n• قانون أفوجادرو: V ∝ n (1 مول = 6.02×10²³). عند STP (0°C, 1 atm): V = 22.4 L.\n• القانون العام للغازات: PV = nRT (R = 0.0821 L·atm/K·mol). الكثافة: d = (P × M.wt)/(RT).\n• قانون دالتون: الضغط الكلي = مجموع الضغوط الجزئية، P₁ = Pₜ X₁.\n• انحراف الغازات الحقيقية: يحدث عند الضغط المرتفع (صغر المسافات وحجم الجسيمات غير مهمل) والحرارة المنخفضة (ضعف الطاقة الحركية وزيادة التجاذب).\n• قانون جراهام: سرعة الانتشار/التدفق تتناسب عكسياً مع الجذر التربيعي للكتلة المولية (R₁/R₂ = √(M₂/M₁))."
+  },
+  "5": {
+    short: "الطيف الكهرومغناطيسي من الراديو إلى جاما. C=λv و E=hv=hC/λ. المطيافية كيفية وكمية. UV-Vis لانتقال الإلكترونات وIR لاهتزاز الروابط.",
+    detailed: "• الترتيب: راديو → ميكروويف → IR → مرئي (400–800 nm) → UV (200–400 nm) → X-ray → جاما.\n• القوانين: C = λν (3×10⁸ m/s)، E = hν = hC/λ (h = 6.63×10⁻³⁴ J·s)، 1 eV = 1.6×10⁻¹⁹ J.\n• التأثير الكهروضوئي: يتطلب تردداً أعلى من ν₀ أو طولاً موجياً أقل من λ₀.\n• UV: UV-A تخترق الأدمة، UV-B تنتج فيتامين D، UV-C أقصرها.\n• IR: Near-IR (14000–4000 cm⁻¹)، Mid-IR (4000–400 cm⁻¹)، Far-IR (400–10 cm⁻¹)."
+  },
+  "6": {
+    short: "إلكتروليتات قوية وضعيفة. وحدات التركيز الفيزيائية والكيميائية. تفاعلات الأيونات. الأكسدة والاختزال وموازنة المعادلات.",
+    detailed: "• إلكتروليتات: قوية (HCl, H₂SO₄, NaOH، الأملاح)، ضعيفة (CH₃COOH, HCN)، غير إلكتروليتية (سكر).\n• التركيز: w/w%, v/v%, w/v%, ppm, ppb | M, N, F, m.\n• الوزن المكافئ: حمض/قاعدة (÷ H⁺/OH⁻)، ملح (÷ ذرات×تكافؤ)، مؤكسد/مختزل (÷ إلكترونات).\n• تفاعلات الأيونات: ماء، إلكتروليت ضعيف، راسب، غاز، معقدات (Na⁺, K⁺, NH₄⁺ لا تكون معقدات عادةً).\n• O.N: O في البيروكسيدات -1، H في الهيدريدات -1. الجزيئية بالذرات والأيونية بالذرات والشحنة."
+  },
+  "7": {
+    short: "العوامل المؤثرة على السرعة (+10°C يضاعف السرعة، حفاز، تركيز، ضغط، مساحة سطح). رتبة التفاعل وثابت الاتزان K.",
+    detailed: "• الأيونية بلا تغير تكافؤ أسرع من الجزيئية.\n• العوامل: الحرارة (+10°C ≈ ×2)، الحفاز (يخفض طاقة التنشيط)، التركيز، الضغط، مساحة السطح.\n• الرتبة: مجموع الأسس في قانون السرعة (تحدد عملياً).\n• K = Kf/Kr: ثابت عند ثبات الحرارة، لا يتأثر بالحفاز أو التركيز الابتدائي."
+  },
+  "8": {
+    short: "الجلفانية تلقائية (الأنود - والكاثود +)، الإلكتروليتية العكس. القنطرة الملحية. SHE جهده 0.00 V. معادلة نيرنست.",
+    detailed: "• جلفانية: كيميائية ← كهربية. إلكتروليتية: كهربية ← كيميائية.\n• القنطرة الملحية: تكمل الدائرة وتمنع تراكم الشحنات.\n• SHE: E° = 0.00 V (1 atm, 298 K, 1 M H⁺).\n• السلسلة: الأكبر إيجابية أقوى مؤكسد؛ الأكبر سلبية أقوى مختزل.\n• نيرنست: E = E° + (0.0591/n) log([ox]/[red])."
+  },
+  "9": {
+    short: "لو شاتلييه. أرهينيوس وبرونستد-لوري. pH والمحاليل المنظمة (هندرسون-هاسلباخ). الأيون المشترك والملح.",
+    detailed: "• لو شاتلييه: رفع الحرارة يفضل الماص؛ رفع الضغط يفضل الجزيئات الأقل؛ الحفاز لا يزيح الاتزان.\n• Kw = 10⁻¹⁴ عند 25°C. pH = -log[H⁺].\n• Buffer: حمضي (حمض ضعيف+ملحه)، قاعدي (قاعدة ضعيفة+ملحها). pH = pKa + log([salt]/[acid]).\n• الأيون المشترك يقلل التأين؛ الملح يزيده؛ التعادل يزيح لليمين."
+  },
+  "10": {
+    short: "الذوبانية وأملاحها. الحرارة والضغط (هنري). الأسموزية والتوترية. التفاعلات الماصة والطاردة.",
+    detailed: "• أملاح: قوي+قوي (متعادل)، حمض قوي+قاعدة ضعيفة (حمضي)، قاعدة قوية+حمض ضعيف (قاعدي).\n• الحرارة: تزيد ذوبانية الصلب الماص وتقلل الغاز الطارد. الضغط: هنري P = Kh C.\n• الأسموزية: Hypertonic (انكماش)، Hypotonic (انتفاخ)، Isotonic (ثبات).\n• ماص (ΔH +ve) وطارد (ΔH -ve)."
+  }
+};
+
 const QUESTIONS = [
-  // ---------- LEC 1 ----------
-  { id: "l1_1", lec: 1, type: "mcq", q: "Which of the following is a chemical property of iron?", opts: ["Iron corrodes in moist air.", "Density = 7.8 g/cm³.", "Iron is soft when pure.", "Iron melts at 1808 K."], ans: 0, exp: "التآكل/الصدأ (Corrosion) يغير التركيب الكيميائي للحديد إلى أكسيد حديد، أما الكثافة والانصهار فهي خواص فيزيائية.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q1" },
-  { id: "l1_2", lec: 1, type: "mcq", q: "Which of the following is a physical property of matter?", opts: ["density", "stability", "pH (acidity)", "flammability"], ans: 0, exp: "الكثافة تُقاس دون تغيير التركيب الكيميائي للمادة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q2" },
-  { id: "l1_3", lec: 1, type: "mcq", q: "Which of these is an intensive physical property of matter?", opts: ["color", "mass", "volume", "stability"], ans: 0, exp: "اللون خاصية نوعية (Intensive) لا تعتمد على كمية المادة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q3" },
-  { id: "l1_4", lec: 1, type: "mcq", q: "Which state has no fixed shape but fixed volume?", opts: ["Liquid", "Solid", "Gas", "Plasma"], ans: 0, exp: "السائل يأخذ شكل الإناء لكن حجمه ثابت.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q4" },
-  { id: "l1_5", lec: 1, type: "mcq", q: "To convert mg to nanogram (ng), you should:", opts: ["multiply by 10⁶", "multiply by 10³", "divide by 10³", "divide by 10⁶"], ans: 0, exp: "الفرق بين الملي (10⁻³) والنانو (10⁻⁹) هو 10⁶.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q5" },
-  { id: "l1_6", lec: 1, type: "mcq", q: "Which of the following is correct about a gas?", opts: ["has no fixed shape nor volume.", "has fixed shape and volume.", "has fixed shape but not volume.", "has no fixed shape & fixed volume."], ans: 0, exp: "الغاز ينتشر في كل الإناء فليس له شكل ولا حجم ثابت.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q6" },
-  { id: "l1_7", lec: 1, type: "mcq", q: "Which is the SI unit of intensity of light?", opts: ["Candela", "Kilogram", "Kelvin", "Ampere"], ans: 0, exp: "الكانديلا (cd) هي وحدة شدة الإضاءة في النظام الدولي.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q7" },
-  { id: "l1_8", lec: 1, type: "mcq", q: "The ionization of a gas will form:", opts: ["plasma", "solid", "another gas", "liquid"], ans: 0, exp: "تأين الغاز يكون الحالة الرابعة للمادة (Plasma).", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q8" },
-  { id: "l1_9", lec: 1, type: "mcq", q: "Reaction of a compound with water is called:", opts: ["hydrolysis", "stability", "oxidation", "freezing"], ans: 0, exp: "التحلل المائي (Hydrolysis) هو التفاعل مع الماء.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1, Q9" },
-  { id: "l1_10", lec: 1, type: "mcq", q: "The direct phase change from solid dry ice (CO₂) to gas is:", opts: ["Sublimation", "Deposition", "Condensation", "Melting"], ans: 0, exp: "التسامي (Sublimation) تحول مباشر من الصلب للغاز.", srcType: "slide", src: "مستنبط من الشرح — ص 12 (منتصف)" },
-  { id: "l1_11", lec: 1, type: "tf", q: "Water can easily be converted into plasma by heating.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ لأن تحول الماء لبلازما يتطلب كسر الروابط وتأين H وO منفصلين فيفقد هويته.", srcType: "slide", src: "مستنبط من الشرح — ص 13 (أعلى)" },
-  { id: "l1_12", lec: 1, type: "tf", q: "Mass and volume are extensive physical properties.", opts: ["True", "False"], ans: 0, exp: "صحيح؛ الكتلة والحجم تعتمدان على كمية المادة.", srcType: "slide", src: "مستنبط من الشرح — ص 20 (منتصف)" },
-  { id: "l1_13", lec: 1, type: "mcq", q: "The SI prefix value for 'micro' (μ) is:", opts: ["10⁻⁶", "10⁻³", "10⁻⁹", "10⁻¹²"], ans: 0, exp: "μ = 10⁻⁶، ملي = 10⁻³، نانو = 10⁻⁹، بيكو = 10⁻¹².", srcType: "slide", src: "مستنبط من الشرح — ص 28 (منتصف)" },
+  // Lec 1
+  {id:1,lec:1,type:"mcq",q:"Which of the following is a chemical property of iron?",options:["Iron corrodes in moist air","Density = 7.8 g/cm³","Iron is soft when pure","Iron melts at 1808 K"],ans:0,exp:"الصدأ/التآكل يغير التركيب الكيميائي.",origin:"end",src:"آخر المحاضرة (Q1-1)"},
+  {id:2,lec:1,type:"mcq",q:"Which of the following is a physical property of matter?",options:["Stability","pH (acidity)","Density","Flammability"],ans:2,exp:"الكثافة خاصية فيزيائية.",origin:"end",src:"آخر المحاضرة (Q1-2)"},
+  {id:3,lec:1,type:"mcq",q:"Which of these is an intensive physical property of matter?",options:["Mass","Color","Stability","Volume"],ans:1,exp:"اللون لا يعتمد على الكمية.",origin:"end",src:"آخر المحاضرة (Q1-3)"},
+  {id:4,lec:1,type:"mcq",q:"Which state has no fixed shape but a fixed volume?",options:["Liquid","Solid","Gas","Plasma"],ans:0,exp:"السائل له حجم ثابت وشكل متغير.",origin:"end",src:"آخر المحاضرة (Q1-4)"},
+  {id:5,lec:1,type:"mcq",q:"To convert mg to nanogram (ng), you should:",options:["Multiply by 10³","Multiply by 10⁶","Divide by 10³","Divide by 10⁶"],ans:1,exp:"10⁻³ إلى 10⁻⁹ فرق 10⁶.",origin:"end",src:"آخر المحاضرة (Q1-5)"},
+  {id:6,lec:1,type:"mcq",q:"Which of the following is correct about gas?",options:["Fixed shape and volume","Fixed shape only","No fixed shape nor volume","No fixed shape & fixed volume"],ans:2,exp:"الغازات بلا شكل أو حجم ثابت.",origin:"end",src:"آخر المحاضرة (Q1-6)"},
+  {id:7,lec:1,type:"mcq",q:"Which of the following is the SI unit of luminous intensity?",options:["Kilogram","Candela","Kelvin","Ampere"],ans:1,exp:"الكانديلا (cd).",origin:"end",src:"آخر المحاضرة (Q1-7)"},
+  {id:8,lec:1,type:"mcq",q:"The ionization of a gas will form:",options:["Solid","Another gas","Plasma","Liquid"],ans:2,exp:"تأين الغاز يكون البلازما.",origin:"end",src:"آخر المحاضرة (Q1-8)"},
+  {id:9,lec:1,type:"mcq",q:"Reaction of a compound with water is called:",options:["Stability","Oxidation","Freezing","Hydrolysis"],ans:3,exp:"التميؤ Hydrolysis.",origin:"end",src:"آخر المحاضرة (Q1-9)"},
+  {id:10,lec:1,type:"term",q:"The unwanted oxidation of metals resulting in metal oxides.",options:["Corrosion"],ans:0,exp:"الصدأ أو التآكل.",origin:"end",src:"آخر المحاضرة (QII-1)"},
+  {id:101,lec:1,type:"term",q:"A process that causes a substance to change into a new substance with a new chemical formula.",options:["Chemical change / Chemical reaction"],ans:0,exp:"تغير كيميائي.",origin:"end",src:"آخر المحاضرة (QIII-1)"},
+  {id:102,lec:1,type:"term",q:"A process that refers to loss of electrons.",options:["Oxidation"],ans:0,exp:"الأكسدة.",origin:"end",src:"آخر المحاضرة (QIII-2)"},
+  {id:103,lec:1,type:"term",q:"A type of properties that depend on amount of matter.",options:["Extensive properties"],ans:0,exp:"الخواص الممتدة مثل الكتلة والحجم.",origin:"end",src:"آخر المحاضرة (QIII-3)"},
+  {id:104,lec:1,type:"term",q:"The SI unit of measuring mass.",options:["Kilogram (kg)"],ans:0,exp:"الكيلوجرام.",origin:"end",src:"آخر المحاضرة (QIII-4)"},
+  {id:105,lec:1,type:"term",q:"A state of matter that has no fixed shape and no fixed volume.",options:["Gas"],ans:0,exp:"الحالة الغازية.",origin:"end",src:"آخر المحاضرة (QIII-5)"},
+  {id:106,lec:1,type:"complete",q:"The fourth state of matter is _____.",options:["Plasma"],ans:0,exp:"البلازما.",origin:"end",src:"آخر المحاضرة (QII-2)"},
+  {id:107,lec:1,type:"complete",q:"Examples of plasma are _____ and _____.",options:["Lightning, Aurora (or Solar wind / Fluorescent light)"],ans:0,exp:"أمثلة البلازما.",origin:"end",src:"آخر المحاضرة (QII-3)"},
+  {id:108,lec:1,type:"complete",q:"_____ cannot be converted to plasma state directly without breaking its molecular structure.",options:["Water"],ans:0,exp:"الماء.",origin:"end",src:"آخر المحاضرة (QII-4)"},
+  {id:109,lec:1,type:"complete",q:"Change of water into ice is considered a _____ change.",options:["Physical"],ans:0,exp:"تغير فيزيائي.",origin:"end",src:"آخر المحاضرة (QII-5)"},
+  {id:110,lec:1,type:"complete",q:"The motion of solid particles is _____.",options:["Vibration in fixed positions"],ans:0,exp:"اهتزاز في مواضع ثابتة.",origin:"end",src:"آخر المحاضرة (QII-7)"},
+  {id:11,lec:1,type:"complete",q:"Change of water vapor directly to frost (solid) is called _____.",options:["Deposition"],ans:0,exp:"الترسيب من غاز لصلب.",origin:"lecture",src:"من الشرح - ص 12"},
+  {id:12,lec:1,type:"gr",q:"Give reason: Gases are highly compressible.",options:["Because of the large spaces between gas particles."],ans:0,exp:"المسافات البينية الكبيرة.",origin:"lecture",src:"من الشرح - ص 17"},
+  {id:13,lec:1,type:"gr",q:"Give reason: Liquids resist compression and maintain constant volume.",options:["Because intermolecular attraction keeps particles close together with limited space."],ans:0,exp:"قوى التجاذب تحافظ على الحجم.",origin:"lecture",src:"من الشرح - ص 16"},
+  {id:14,lec:1,type:"tf",q:"Water can be converted directly into plasma without breaking its molecular structure.",options:["True","False"],ans:1,exp:"يتطلب تكسر جزيء الماء.",origin:"lecture",src:"من الشرح - ص 13"},
+  {id:111,lec:1,type:"tf",q:"Density and boiling point are intensive physical properties.",options:["True","False"],ans:0,exp:"لا تعتمد على الكمية.",origin:"lecture",src:"من الشرح - ص 20-21"},
 
-  // ---------- LEC 2 ----------
-  { id: "l2_1", lec: 2, type: "mcq", q: "NaCl is an example of a/an ______ compound.", opts: ["ionic", "covalent", "mixture", "element"], ans: 0, exp: "كلوريد الصوديوم يتكون من أيونات Na⁺ وCl⁻.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2, Q1" },
-  { id: "l2_2", lec: 2, type: "mcq", q: "A substance made up of two elements physically combined is a:", opts: ["mixture", "compound", "element", "atom"], ans: 0, exp: "المخلوط ينتج عن مزج فيزيائي دون تغير كيميائي.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2, Q2" },
-  { id: "l2_3", lec: 2, type: "mcq", q: "Neutral molecules having both + and - charges at different positions are:", opts: ["zwitterions", "anions", "cations", "isomers"], ans: 0, exp: "مثل معظم الأحماض الأمينية.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2, Q3" },
-  { id: "l2_4", lec: 2, type: "mcq", q: "Which sentence is correct about Na⁺ ions?", opts: ["No. of protons > no. of electrons.", "No. of protons = no. of electrons.", "No. of protons < no. of electrons.", "All are false."], ans: 0, exp: "الكاتيون يفقد إلكترونات فيكون البروتون أكثر.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2, Q4" },
-  { id: "l2_5", lec: 2, type: "mcq", q: "Increasing the pressure on an object:", opts: ["increases its density", "decreases its density", "increases its volume", "decreases its mass"], ans: 0, exp: "زيادة الضغط تقلل الحجم فتزداد الكثافة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2, Q5" },
-  { id: "l2_6", lec: 2, type: "mcq", q: "Which of these is NOT a covalent compound?", opts: ["Sodium carbonate", "Ammonia", "Water", "Hydrogen gas"], ans: 0, exp: "كربونات الصوديوم مركب أيوني.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2, Q6" },
-  { id: "l2_7", lec: 2, type: "tf", q: "Water expands by about 9% when it freezes into ice.", opts: ["True", "False"], ans: 0, exp: "صحيح؛ ولذلك تقل كثافة الثلج ويطفو فوق الماء.", srcType: "slide", src: "مستنبط من الشرح — ص 5 (منتصف)" },
-  { id: "l2_8", lec: 2, type: "tf", q: "Isotopes of the same element have different numbers of protons.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ النظائر لها نفس عدد البروتونات وتختلف في النيوترونات.", srcType: "slide", src: "مستنبط من الشرح — ص 25 (أعلى)" },
-  { id: "l2_9", lec: 2, type: "mcq", q: "When radioactive Carbon-14 decays, it becomes:", opts: ["Nitrogen-14", "Carbon-12", "Oxygen-14", "Boron-14"], ans: 0, exp: "يتحول نيوترون إلى بروتون ويفقد إلكتروناً.", srcType: "slide", src: "مستنبط من الشرح — ص 26 (منتصف)" },
-  { id: "l2_10", lec: 2, type: "mcq", q: "Both protons and neutrons together are called:", opts: ["nucleons", "electrons", "isotopes", "zwitterions"], ans: 0, exp: "تسمى جسيمات النواة بالنيوكليونات.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2, Q7.7" },
+  // Lec 2
+  {id:15,lec:2,type:"mcq",q:"NaCl is an example of a/an _____ compound.",options:["Ionic","Covalent","Mixture","Element"],ans:0,exp:"شبكة بلورية أيونية.",origin:"end",src:"آخر المحاضرة (Q1)"},
+  {id:16,lec:2,type:"mcq",q:"A substance made up of two elements physically combined is a/an:",options:["Compound","Element","Mixture","Atom"],ans:2,exp:"اتحاد فيزيائي = مخلوط.",origin:"end",src:"آخر المحاضرة (Q2)"},
+  {id:17,lec:2,type:"mcq",q:"Molecules having both positive and negative charges at different positions are:",options:["Ions","Anions","Cations","Zwitterions"],ans:3,exp:"مثل الأحماض الأمينية.",origin:"end",src:"آخر المحاضرة (Q3)"},
+  {id:18,lec:2,type:"mcq",q:"Which sentence is correct about Na⁺ ions?",options:["Protons = electrons","Protons < electrons","Protons > electrons","All false"],ans:2,exp:"فقد إلكتروناً فأصبحت البروتونات أكثر.",origin:"end",src:"آخر المحاضرة (Q4)"},
+  {id:19,lec:2,type:"mcq",q:"Increasing the pressure on an object:",options:["Decreases density","Increases volume","Increases density","Decreases mass"],ans:2,exp:"ρ = m/V.",origin:"end",src:"آخر المحاضرة (Q5)"},
+  {id:20,lec:2,type:"mcq",q:"Which of these is NOT a covalent compound?",options:["Ammonia","Sodium carbonate","Water","Hydrogen gas"],ans:1,exp:"كربونات الصوديوم مركب أيوني.",origin:"end",src:"آخر المحاضرة (Q6)"},
+  {id:21,lec:2,type:"term",q:"The time it takes for half of the original concentration of an isotope to decay.",options:["Half-life"],ans:0,exp:"عمر النصف.",origin:"end",src:"آخر المحاضرة (Q7-5)"},
+  {id:112,lec:2,type:"term",q:"A substance made up of only one kind of atom that cannot be broken down chemically.",options:["Element"],ans:0,exp:"العنصر.",origin:"lecture",src:"من الشرح - ص 14"},
+  {id:113,lec:2,type:"term",q:"A neutral molecule carrying both positive and negative charges at different positions.",options:["Zwitterion"],ans:0,exp:"مثل الأحماض الأمينية.",origin:"lecture",src:"من الشرح - ص 30"},
+  {id:22,lec:2,type:"complete",q:"Both protons and neutrons inside the nucleus are called _____.",options:["Nucleons"],ans:0,exp:"النيوكليونات.",origin:"end",src:"آخر المحاضرة (Q7-7)"},
+  {id:114,lec:2,type:"complete",q:"_____ are molecules with the same molecular formula but different configuration.",options:["Isomers"],ans:0,exp:"الأيزوميرات.",origin:"end",src:"آخر المحاضرة (Q7-1)"},
+  {id:115,lec:2,type:"complete",q:"_____ and _____ are examples of covalent compounds.",options:["Water, Ammonia (or H₂, NH₃)"],ans:0,exp:"مركبات تساهمية.",origin:"end",src:"آخر المحاضرة (Q7-2)"},
+  {id:116,lec:2,type:"complete",q:"The mixture can be broken up by _____ means.",options:["Physical"],ans:0,exp:"طرق فيزيائية.",origin:"end",src:"آخر المحاضرة (Q7-3)"},
+  {id:117,lec:2,type:"complete",q:"The chemical properties of the atom are related to _____.",options:["Atomic number / electrons"],ans:0,exp:"العدد الذري والتوزيع الإلكتروني.",origin:"end",src:"آخر المحاضرة (Q7-4)"},
+  {id:118,lec:2,type:"complete",q:"Water & chloroform mixture is an example of a _____ mixture.",options:["Heterogeneous"],ans:0,exp:"مخلوط غير متجانس.",origin:"end",src:"آخر المحاضرة (Q7-6)"},
+  {id:119,lec:2,type:"complete",q:"_____ is the mass in grams of 1 mole of that substance.",options:["Molar mass"],ans:0,exp:"الكتلة المولية.",origin:"end",src:"آخر المحاضرة (Q7-8)"},
+  {id:23,lec:2,type:"gr",q:"Give reason: A piece of ice floats on water surface.",options:["Because water expands upon freezing (~9% volume increase) forming a lattice of lower density than liquid water."],ans:0,exp:"كثافة الثلج أقل من الماء السائل.",origin:"end",src:"آخر المحاضرة (Q8-3)"},
+  {id:24,lec:2,type:"gr",q:"Give reason: Air is considered a mixture while water is a compound.",options:["Air components are physically mixed in variable ratios retaining properties, whereas water has chemically combined elements in a fixed 1:8 ratio."],ans:0,exp:"الفرق الجوهري بين المخلوط والمركب.",origin:"end",src:"آخر المحاضرة (Q8-1)"},
+  {id:120,lec:2,type:"gr",q:"Give reason: Liquid cannot be dispersed to fill every space of a container.",options:["Because intermolecular attractions hold liquid particles close together maintaining constant volume."],ans:0,exp:"قوى التجاذب في السوائل.",origin:"end",src:"آخر المحاضرة (Q8-2)"},
+  {id:25,lec:2,type:"tf",q:"Isotopes of the same element have different numbers of protons.",options:["True","False"],ans:1,exp:"النظائر تتفق في عدد البروتونات.",origin:"lecture",src:"من الشرح - ص 25"},
+  {id:121,lec:2,type:"tf",q:"Increasing temperature of a substance generally decreases its density by increasing volume.",options:["True","False"],ans:0,exp:"علاقة عكسية بين الحرارة والكثافة.",origin:"lecture",src:"من الشرح - ص 4"},
 
-  // ---------- LEC 3 ----------
-  { id: "l3_1", lec: 3, type: "mcq", q: "A bond formed between a metal and a non-metal is:", opts: ["ionic bond", "metallic bond", "co-ordinate bond", "hydrogen bond"], ans: 0, exp: "تنتقل الإلكترونات من الفلز للافلز فتتكون أيونات موجبة وسالبة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q1" },
-  { id: "l3_2", lec: 3, type: "mcq", q: "Which sentence is TRUE about covalent bonds?", opts: ["Triple bond is shorter than single bond.", "Single is stronger than double.", "Double is shorter than triple.", "All bonds are equal."], ans: 0, exp: "الثلاثية هي الأقصر والأقوى.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q2" },
-  { id: "l3_3", lec: 3, type: "mcq", q: "The bond between two oxygen atoms in O₂ is a:", opts: ["double covalent bond", "ionic bond", "single covalent bond", "triple covalent bond"], ans: 0, exp: "تشارك كل ذرة بإلكترونين (إجمالي 4 إلكترونات).", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q3" },
-  { id: "l3_4", lec: 3, type: "tf", q: "The intermolecular hydrogen bond is stronger than the intramolecular hydrogen bond.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ حسب المحاضرة الرابطة داخل الجزيء (Intramolecular) أقوى.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q4" },
-  { id: "l3_5", lec: 3, type: "mcq", q: "Which bond is called a 'one-way bond'?", opts: ["co-ordinate bond", "metallic bond", "ionic bond", "covalent bond"], ans: 0, exp: "لأن زوج الإلكترونات يأتي من ذرة مانحة واحدة فقط.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q7" },
-  { id: "l3_6", lec: 3, type: "mcq", q: "All of these are substitutional alloys EXCEPT:", opts: ["steel", "bronze", "brass", "All are true"], ans: 0, exp: "الصلب (Steel) سبيكة بينية (Interstitial).", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q8" },
-  { id: "l3_7", lec: 3, type: "tf", q: "A hydrogen bond is represented by a broken line (-----).", opts: ["True", "False"], ans: 0, exp: "صحيح؛ لتمييزها عن الرابطة التساهمية العادية.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q9" },
-  { id: "l3_8", lec: 3, type: "mcq", q: "The electron pair acceptor in a coordinate bond is:", opts: ["Lewis acid", "Lewis base", "anion", "metal"], ans: 0, exp: "حمض لويس مستقبل لزوج الإلكترونات مثل H⁺ وBF₃.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3, Q5.3" },
-  { id: "l3_9", lec: 3, type: "mcq", q: "Approximate strength of a hydrogen bond is:", opts: ["2–10 kcal/mol", "50–100 kcal/mol", "787 kcal/mol", "500–600 kcal/mol"], ans: 0, exp: "أضعف بكثير من التساهمية والأيونية.", srcType: "slide", src: "مستنبط من الشرح — ص 20 (أعلى)" },
+  // Lec 3
+  {id:26,lec:3,type:"mcq",q:"A bond formed between metal and non-metal is called:",options:["Metallic","Co-ordinate","Ionic","Hydrogen"],ans:2,exp:"انتقال إلكترونات بين فلز ولافلز.",origin:"end",src:"آخر المحاضرة (Q1)"},
+  {id:27,lec:3,type:"mcq",q:"Which sentence is true about covalent bonds?",options:["Single > double","Double shorter than triple","Triple shorter than single","All equal"],ans:2,exp:"الرابطة الثلاثية أقصر وأقوى.",origin:"end",src:"آخر المحاضرة (Q2)"},
+  {id:28,lec:3,type:"mcq",q:"The bond between two oxygen atoms in O₂ is:",options:["Ionic","Single covalent","Double covalent","Metallic"],ans:2,exp:"مشاركة 4 إلكترونات.",origin:"end",src:"آخر المحاضرة (Q3)"},
+  {id:29,lec:3,type:"tf",q:"Intermolecular H-bond is stronger than intramolecular H-bond.",options:["True","False"],ans:1,exp:"الداخلية أقوى.",origin:"end",src:"آخر المحاضرة (Q4)"},
+  {id:30,lec:3,type:"mcq",q:"Which bond is called a 'one way bond'?",options:["Metallic","Co-ordinate","Ionic","Covalent"],ans:1,exp:"مانح ومستقبل.",origin:"end",src:"آخر المحاضرة (Q7)"},
+  {id:31,lec:3,type:"mcq",q:"All are substitutional alloys EXCEPT:",options:["Bronze","Steel","Brass","All true"],ans:1,exp:"الصلب سبيكة بينية.",origin:"end",src:"آخر المحاضرة (Q8)"},
+  {id:32,lec:3,type:"mcq",q:"Bond represented as a broken line (----):",options:["Co-ordinate","Hydrogen","Ionic","Covalent"],ans:1,exp:"الرابطة الهيدروجينية.",origin:"end",src:"آخر المحاضرة (Q9)"},
+  {id:122,lec:3,type:"mcq",q:"What kind of alloy is formed when a different metal occupies interstitial spaces in the lattice?",options:["Pure","Substitutional","Mixture","Interstitial"],ans:3,exp:"سبيكة بينية مثل Steel.",origin:"end",src:"آخر المحاضرة (Q6)"},
+  {id:33,lec:3,type:"term",q:"Simplest ratio of atoms in a whole molecule.",options:["Empirical formula"],ans:0,exp:"مثل CH₂O.",origin:"end",src:"آخر المحاضرة (Q5-1)"},
+  {id:123,lec:3,type:"term",q:"Electron pair donor in a coordinate covalent bond.",options:["Lewis base"],ans:0,exp:"قاعدة لويس.",origin:"lecture",src:"من الشرح - ص 17"},
+  {id:34,lec:3,type:"complete",q:"Electron pair acceptor atom in coordinate bond is _____.",options:["Lewis acid"],ans:0,exp:"حمض لويس.",origin:"end",src:"آخر المحاضرة (Q5-3)"},
+  {id:124,lec:3,type:"complete",q:"The ratio used to calculate amount of reactants and products in a balanced chemical equation is _____.",options:["Stoichiometric ratio (molar ratio)"],ans:0,exp:"النسبة المولية.",origin:"end",src:"آخر المحاضرة (Q5-2)"},
+  {id:35,lec:3,type:"gr",q:"Give reason: Metals are good conductors of electricity.",options:["Due to free-moving delocalized electrons (sea of electrons)."],ans:0,exp:"بحر الإلكترونات.",origin:"end",src:"آخر المحاضرة (Q10-1)"},
+  {id:36,lec:3,type:"gr",q:"Give reason: o-Dihydroxybenzene has higher boiling point than p-Dihydroxybenzene.",options:["Because of intramolecular hydrogen bonding and packing effects discussed in lecture."],ans:0,exp:"تأثير الروابط الهيدروجينية.",origin:"end",src:"آخر المحاضرة (Q10-2)"},
+  {id:125,lec:3,type:"gr",q:"Give reason: Metals are malleable and ductile whereas ionic crystals shatter.",options:["The sea of electrons allows metal layers to deform without fracturing, unlike rigid ionic lattices."],ans:0,exp:"الطرق والسحب في الفلزات.",origin:"lecture",src:"من الشرح - ص 15"},
 
-  // ---------- LEC 4 ----------
-  { id: "l4_1", lec: 4, type: "mcq", q: "Which gas law formula is NOT correct?", opts: ["PV = n/RT", "P₁ = Pₜ·X₁", "P ∝ T", "d = P·M.wt / RT"], ans: 0, exp: "الصحيح PV = nRT.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4, Q1.1" },
-  { id: "l4_2", lec: 4, type: "mcq", q: "Real gases deviate most from ideal behavior at:", opts: ["low temperature and high pressure", "low T & high V", "high T & low P", "equal T & P"], ans: 0, exp: "عند ضغط عالي وحرارة منخفضة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4, Q1.3" },
-  { id: "l4_3", lec: 4, type: "tf", q: "Lighter gases diffuse more slowly than heavier ones.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ الغازات الأخف أسرع انتشاراً طبقاً لقانون جراهام.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4, Q1.4" },
-  { id: "l4_4", lec: 4, type: "mcq", q: "Motion of gaseous particles through small holes is:", opts: ["Effusion", "Distribution", "Dispersion", "Diffusion"], ans: 0, exp: "التدفق (Effusion) يكون عبر ثقب صغير.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4, Q1.5" },
-  { id: "l4_5", lec: 4, type: "mcq", q: "STP conditions are:", opts: ["0°C (273 K) & 1 atm", "10°C & 1 atm", "273 K & 10 atm", "25°C & 2 atm"], ans: 0, exp: "حجم 1 مول من غاز مثالي عند STP يساوي 22.4 L.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4, Q1.6" },
-  { id: "l4_6", lec: 4, type: "mcq", q: "Which law states equal volumes of ideal gases have equal moles?", opts: ["Avogadro's law", "Boyle's law", "Amonton's law", "Charles's law"], ans: 0, exp: "قانون أفوجادرو.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4, Q1.7" },
-  { id: "l4_7", lec: 4, type: "tf", q: "The sum of all mole fractions in a gas mixture equals 1.", opts: ["True", "False"], ans: 0, exp: "صحيح؛ X₁ + X₂ + X₃ = 1.", srcType: "slide", src: "مستنبط من الشرح — ص 21 (منتصف)" },
-  { id: "l4_8", lec: 4, type: "mcq", q: "1 atm equals how many torr?", opts: ["760 torr", "101.3 torr", "273 torr", "22.4 torr"], ans: 0, exp: "1 atm = 760 torr = 101.325 kPa.", srcType: "slide", src: "مستنبط من الشرح — ص 4 (أعلى)" },
+  // Lec 4
+  {id:37,lec:4,type:"mcq",q:"Which gas law formula is NOT correct?",options:["P₁ = Pₜ X₁","P ∝ T","PV = n/RT","d = (P×M.wt)/RT"],ans:2,exp:"الصحيح PV = nRT.",origin:"end",src:"آخر المحاضرة (Q1-1)"},
+  {id:38,lec:4,type:"mcq",q:"Which quantity is expressed in moles?",options:["Volume","Pressure","Temperature","Amount of gas"],ans:3,exp:"المول لقياس كمية المادة.",origin:"end",src:"آخر المحاضرة (Q1-2)"},
+  {id:39,lec:4,type:"mcq",q:"Real gas deviation occurs at:",options:["Low T & high P","Low T & high V","High T & low P","Equal T & P"],ans:0,exp:"انحراف الغازات الحقيقية.",origin:"end",src:"آخر المحاضرة (Q1-3)"},
+  {id:40,lec:4,type:"tf",q:"Lighter gases diffuse more slowly than heavier ones.",options:["True","False"],ans:1,exp:"الأخف أسرع انتشاراً.",origin:"end",src:"آخر المحاضرة (Q1-4)"},
+  {id:41,lec:4,type:"mcq",q:"Motion of gas particles through small holes:",options:["Effusion","Distribution","Dispersion","Diffusion"],ans:0,exp:"التدفق Effusion.",origin:"end",src:"آخر المحاضرة (Q1-5)"},
+  {id:126,lec:4,type:"mcq",q:"STP are conditions of _____ pressure and _____ temperature.",options:["0°C & 1 atm","10°C & 1 atm","273 K & 10 atm","100°C & 1 atm"],ans:0,exp:"0°C (273 K) و 1 atm.",origin:"end",src:"آخر المحاضرة (Q1-6)"},
+  {id:42,lec:4,type:"mcq",q:"Equal volumes of ideal gases have equal moles:",options:["Boyle","Amonton","Charles","Avogadro"],ans:3,exp:"قانون أفوجادرو.",origin:"end",src:"آخر المحاضرة (Q1-7)"},
+  {id:43,lec:4,type:"gr",q:"Give reason: Aerosol cans explode if heated.",options:["High temperature raises internal gas pressure at constant volume (Amonton's law)."],ans:0,exp:"قانون أمونتون.",origin:"lecture",src:"من الشرح - ص 10"},
+  {id:44,lec:4,type:"gr",q:"Give reason: A balloon explodes when squeezed.",options:["Decreasing volume increases internal gas pressure (Boyle's law)."],ans:0,exp:"قانون بويل.",origin:"lecture",src:"من الشرح - ص 7"},
+  {id:45,lec:4,type:"gr",q:"Give reason: Hot air balloons rise up.",options:["Heated air expands, becomes less dense and lighter than surrounding cool air."],ans:0,exp:"قانون شارل.",origin:"lecture",src:"من الشرح - ص 9"},
+  {id:127,lec:4,type:"gr",q:"Give reason: Real gases deviate from ideal behavior at low temperature and high pressure.",options:["Molecular volume is not negligible at high P, and intermolecular attractions become strong at low T."],ans:0,exp:"انحراف الغازات الحقيقية.",origin:"lecture",src:"من الشرح - ص 25"},
+  {id:46,lec:4,type:"term",q:"Sum of partial pressures of non-reacting gases equals total pressure.",options:["Dalton's law of partial pressure"],ans:0,exp:"قانون دالتون.",origin:"lecture",src:"من الشرح - ص 19"},
+  {id:47,lec:4,type:"complete",q:"At STP, 1 mole of ideal gas occupies _____ L.",options:["22.4"],ans:0,exp:"الحجم المولي عند STP.",origin:"lecture",src:"من الشرح - ص 15"},
+  {id:128,lec:4,type:"complete",q:"The gas law represented by a linear P vs T curve at constant volume is _____.",options:["Amonton's law"],ans:0,exp:"قانون أمونتون.",origin:"end",src:"آخر المحاضرة (Q2)"},
 
-  // ---------- LEC 5 ----------
-  { id: "l5_1", lec: 5, type: "mcq", q: "We measure wave frequency in:", opts: ["Hertz (Hz)", "nanometers", "candela", "cm⁻¹"], ans: 0, exp: "التردد يقاس بالهرتز.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 5, Q5.1" },
-  { id: "l5_2", lec: 5, type: "mcq", q: "Which EMS band helps humans produce vitamin D?", opts: ["Ultraviolet (UV-B)", "Radio waves", "Gamma rays", "Visible light"], ans: 0, exp: "UV-B هي المسؤولة عن تكوين فيتامين D في الجلد.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 5, Q5.2" },
-  { id: "l5_3", lec: 5, type: "mcq", q: "Radio waves have:", opts: ["longest wavelength & lowest energy", "highest energy", "shortest wavelength", "none"], ans: 0, exp: "الأطول طولاً موجياً والأقل طاقة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 5, Q5.3" },
-  { id: "l5_4", lec: 5, type: "mcq", q: "The wavelength range of UV radiation is:", opts: ["200–400 nm", "400–800 nm", "800–1200 nm", "3000–4200 nm"], ans: 0, exp: "UV: 200–400 nm، Visible: 400–800 nm.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 5, Q5.4" },
-  { id: "l5_5", lec: 5, type: "mcq", q: "Which radiation reveals bond vibrations & chemical structure?", opts: ["IR (Infrared)", "Radio", "UV", "Microwaves"], ans: 0, exp: "الأشعة تحت الحمراء (IR).", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 5, Q5.5" },
-  { id: "l5_6", lec: 5, type: "tf", q: "If incident light frequency is less than ν₀, increasing brightness will eject electrons.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ لا تنبعث إلكترونات مهما زادت الشدة ما دام ν < ν₀.", srcType: "slide", src: "مستنبط من الشرح — ص 10 (منتصف)" },
-  { id: "l5_7", lec: 5, type: "mcq", q: "1 electron volt (eV) equals:", opts: ["1.6 × 10⁻¹⁹ J", "6.63 × 10⁻³⁴ J", "3.0 × 10⁸ J", "6.02 × 10²³ J"], ans: 0, exp: "1 eV = 1.6×10⁻¹⁹ J.", srcType: "slide", src: "مستنبط من الشرح — ص 14 (منتصف)" },
+  // Lec 5
+  {id:48,lec:5,type:"mcq",q:"Wave frequency is measured in:",options:["Hertz","Nanometers","Candela","Radio waves"],ans:0,exp:"الهرتز Hz.",origin:"end",src:"آخر المحاضرة (Q5-1)"},
+  {id:49,lec:5,type:"mcq",q:"EMS band helping produce vitamin D:",options:["Radio","Ultraviolet","Gamma","Visible"],ans:1,exp:"UV-B.",origin:"end",src:"آخر المحاضرة (Q5-2)"},
+  {id:50,lec:5,type:"mcq",q:"Radio waves have:",options:["Highest energy","Longest wavelength","Lowest energy","b & c"],ans:3,exp:"أطول طول موجي وأقل طاقة.",origin:"end",src:"آخر المحاضرة (Q5-3)"},
+  {id:51,lec:5,type:"mcq",q:"UV wavelength range:",options:["200–400 nm","400–800 nm","800–1200 nm","3000–4200 nm"],ans:0,exp:"200–400 nm.",origin:"end",src:"آخر المحاضرة (Q5-4)"},
+  {id:52,lec:5,type:"mcq",q:"Radiation giving chemical structure/bonds info:",options:["Radio","UV","IR","Microwaves"],ans:2,exp:"اهتزاز الروابط في IR.",origin:"end",src:"آخر المحاضرة (Q5-5)"},
+  {id:53,lec:5,type:"gr",q:"Give reason: Gamma rays have the highest energy.",options:["Shortest wavelength and highest frequency (E = hc/λ)."],ans:0,exp:"علاقة الطاقة بالطول الموجي.",origin:"end",src:"آخر المحاضرة (Q1-1)"},
+  {id:54,lec:5,type:"gr",q:"Give reason: UV-A rays penetrate deeper into the skin than UV-B.",options:["Because UV-A has a longer wavelength than UV-B."],ans:0,exp:"اختراق الطبقات الجلدية.",origin:"end",src:"آخر المحاضرة (Q1-2)"},
+  {id:55,lec:5,type:"term",q:"Maximum wavelength producing photoemission.",options:["Threshold wavelength"],ans:0,exp:"λ₀.",origin:"end",src:"آخر المحاضرة (Q3-2)"},
+  {id:129,lec:5,type:"term",q:"Minimum frequency of radiation that produces a photoelectric effect.",options:["Threshold frequency"],ans:0,exp:"ν₀.",origin:"lecture",src:"من الشرح - ص 10"},
+  {id:56,lec:5,type:"complete",q:"Highest-energy region of IR is _____ IR.",options:["Near"],ans:0,exp:"Near-IR.",origin:"end",src:"آخر المحاضرة (Q3-4)"},
+  {id:130,lec:5,type:"complete",q:"Spectroscopy techniques have two types: _____ and _____.",options:["Qualitative, Quantitative"],ans:0,exp:"كيفية وكمية.",origin:"end",src:"آخر المحاضرة (Q3-1)"},
+  {id:131,lec:5,type:"complete",q:"UV-radiation that has the shortest wavelength is _____.",options:["UV-C"],ans:0,exp:"UV-C.",origin:"end",src:"آخر المحاضرة (Q3-3)"},
+  {id:132,lec:5,type:"complete",q:"Number of cycles per second is _____ and its unit is _____.",options:["Frequency, Hertz (Hz)"],ans:0,exp:"التردد والهرتز.",origin:"end",src:"آخر المحاضرة (Q3-5)"},
+  {id:57,lec:5,type:"tf",q:"Wavelength and frequency are directly proportional.",options:["True","False"],ans:1,exp:"علاقة عكسية.",origin:"lecture",src:"من الشرح - ص 8"},
 
-  // ---------- LEC 6 ----------
-  { id: "l6_1", lec: 6, type: "mcq", q: "Which cation does NOT commonly form a complex?", opts: ["Sodium (Na⁺)", "Cobalt", "Copper", "Zinc"], ans: 0, exp: "Na⁺, K⁺, NH₄⁺ لا تكوّن متراكبات عادة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 6, Q2.1" },
-  { id: "l6_2", lec: 6, type: "mcq", q: "The oxidation number of oxygen in H₂O₂ is:", opts: ["-1", "0", "-2", "+2"], ans: 0, exp: "في البيروكسيدات يكون -1.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 6, Q2.2" },
-  { id: "l6_3", lec: 6, type: "mcq", q: "The equivalent weight of Al₂(SO₄)₃ is:", opts: ["M.wt / 6", "M.wt / 2", "M.wt / 3", "M.wt / 12"], ans: 0, exp: "2 × 3 = 6.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 6, Q2.3" },
-  { id: "l6_4", lec: 6, type: "mcq", q: "Molecular equations are balanced by:", opts: ["atoms", "ions", "both atoms and charge", "Ion-Electron method"], ans: 0, exp: "المعادلات الجزيئية بالذرات فقط، الأيونية بالذرات والشحنات.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 6, Q2.5" },
-  { id: "l6_5", lec: 6, type: "tf", q: "All salts like NaCl, KCl, and CH₃COONa are strong electrolytes.", opts: ["True", "False"], ans: 0, exp: "صحيح؛ تتأين بالكامل في الماء.", srcType: "slide", src: "مستنبط من الشرح — ص 3 (أسفل)" },
-  { id: "l6_6", lec: 6, type: "mcq", q: "The oxidation number of hydrogen in metallic hydrides (LiH) is:", opts: ["-1", "+1", "0", "+2"], ans: 0, exp: "في الهيدريدات المعدنية -1.", srcType: "slide", src: "مستنبط من الشرح — ص 24 (أسفل)" },
+  // Lec 6
+  {id:58,lec:6,type:"mcq",q:"Cations that do NOT commonly form a complex:",options:["Cobalt","Copper","Sodium","Zinc"],ans:2,exp:"Na⁺, K⁺, NH₄⁺.",origin:"end",src:"آخر المحاضرة (Q2-1)"},
+  {id:59,lec:6,type:"mcq",q:"O.N. of oxygen in H₂O₂:",options:["Zero","-1","-2","+2"],ans:1,exp:"بيروكسيد الهيدروجين.",origin:"end",src:"آخر المحاضرة (Q2-2)"},
+  {id:60,lec:6,type:"mcq",q:"Equivalent weight of Al₂(SO₄)₃:",options:["M.wt/2","M.wt/3","M.wt/6","M.wt/12"],ans:2,exp:"2 × 3 = 6.",origin:"end",src:"آخر المحاضرة (Q2-4)"},
+  {id:133,lec:6,type:"mcq",q:"2S₂O₃²⁻ + 2Fe³⁺ → 2Fe²⁺ + S₄O₆²⁻ is a/an:",options:["Unbalanced molecular reaction","Ionic reaction","Balanced molecular reaction","None of the above"],ans:1,exp:"تفاعل أيوني.",origin:"end",src:"آخر المحاضرة (Q2-3)"},
+  {id:61,lec:6,type:"mcq",q:"Molecular equations are balanced by:",options:["Atoms","Ions","Both","Ion-Electron"],ans:0,exp:"بالذرات فقط.",origin:"end",src:"آخر المحاضرة (Q2-5)"},
+  {id:62,lec:6,type:"gr",q:"Give reason: Acetic acid is a weak electrolyte while HCl is strong.",options:["Acetic acid partially ionizes in water, whereas HCl completely ionizes."],ans:0,exp:"درجة التأين.",origin:"end",src:"آخر المحاضرة (Q3)"},
+  {id:63,lec:6,type:"term",q:"Substance that gains electrons in redox.",options:["Oxidant"],ans:0,exp:"العامل المؤكسد.",origin:"lecture",src:"من الشرح - ص 10"},
+  {id:134,lec:6,type:"term",q:"Substance that loses electrons in redox.",options:["Reductant"],ans:0,exp:"العامل المختزل.",origin:"lecture",src:"من الشرح - ص 21"},
+  {id:64,lec:6,type:"complete",q:"O.N. of hydrogen in metallic hydrides (LiH) is _____.",options:["-1"],ans:0,exp:"هيدريدات الفلزات.",origin:"lecture",src:"من الشرح - ص 24"},
+  {id:65,lec:6,type:"tf",q:"All salts such as NaCl and KCl are strong electrolytes.",options:["True","False"],ans:0,exp:"تتأين كلياً.",origin:"lecture",src:"من الشرح - ص 3"},
 
-  // ---------- LEC 7 ----------
-  { id: "l7_1", lec: 7, type: "mcq", q: "Molecular reactions usually proceed more ______ than ionic reactions.", opts: ["slowly", "rapidly", "instantaneously", "equally"], ans: 0, exp: "التفاعلات الأيونية أسرع بكثير من الجزيئية.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 7, Q1.1" },
-  { id: "l7_2", lec: 7, type: "mcq", q: "An increase in temperature of 10°C approximately ______ the reaction rate.", opts: ["doubles", "halves", "triples", "zeroes"], ans: 0, exp: "رفع الحرارة 10°C يضاعف السرعة تقريباً.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 7, Q1.3" },
-  { id: "l7_3", lec: 7, type: "tf", q: "The greater the equilibrium constant (K), the less complete the reaction.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ كلما زادت K زاد اكتمال التفاعل.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 7, Q2.1" },
-  { id: "l7_4", lec: 7, type: "tf", q: "The equilibrium constant (K) is changed by the presence of a catalyst.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ الحفاز لا يغير قيمة K.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 7, Q2.2" },
-  { id: "l7_5", lec: 7, type: "tf", q: "At constant temperature, K is independent of original reactant concentrations.", opts: ["True", "False"], ans: 0, exp: "صحيح.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 7, Q2.3" },
-  { id: "l7_6", lec: 7, type: "mcq", q: "For 2A + 3B → X, which rate equation is true?", opts: ["Rate = K[A]²[B]³", "Rate = K[2A][B]³", "Rate = K[A]³[B]²", "Rate = K[X]²[B]³"], ans: 0, exp: "يرفع التركيز لأس يساوي المعامل في المعادلة الموزونة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 7, Q3" },
-  { id: "l7_7", lec: 7, type: "mcq", q: "The overall order of Rate = k[A][B]² is:", opts: ["3 (third order)", "2", "1", "0"], ans: 0, exp: "1 + 2 = 3.", srcType: "slide", src: "مستنبط من الشرح — ص 20 (منتصف)" },
+  // Lec 7
+  {id:66,lec:7,type:"mcq",q:"For 2A + 3B → X, true rate equation:",options:["K[2A][B]³","K[A]³[B]²","K[A]²[B]³","K[X]²[B]³"],ans:2,exp:"الأسس تساوي المعاملات.",origin:"end",src:"آخر المحاضرة (Q3)"},
+  {id:67,lec:7,type:"tf",q:"Greater K means less complete reaction.",options:["True","False"],ans:1,exp:"كلما كبرت K زاد الاكتمال.",origin:"end",src:"آخر المحاضرة (Q2-1)"},
+  {id:68,lec:7,type:"tf",q:"Catalyst changes the equilibrium constant K.",options:["True","False"],ans:1,exp:"لا يغير K.",origin:"end",src:"آخر المحاضرة (Q2-2)"},
+  {id:69,lec:7,type:"tf",q:"At constant T, K is independent of initial concentration.",options:["True","False"],ans:0,exp:"صحيح.",origin:"end",src:"آخر المحاضرة (Q2-3)"},
+  {id:70,lec:7,type:"complete",q:"Increasing T by 10°C approximately _____ reaction rate.",options:["Doubles"],ans:0,exp:"يضاعف السرعة.",origin:"end",src:"آخر المحاضرة (Q1-3)"},
+  {id:135,lec:7,type:"complete",q:"_____ reactions usually proceed more slowly than _____ reactions.",options:["Molecular, Ionic"],ans:0,exp:"الجزيئية أبطأ من الأيونية.",origin:"end",src:"آخر المحاضرة (Q1-1)"},
+  {id:136,lec:7,type:"complete",q:"If changes in valence occur, reactions in general proceed more _____.",options:["Slowly"],ans:0,exp:"أبطأ.",origin:"end",src:"آخر المحاضرة (Q1-2)"},
+  {id:137,lec:7,type:"complete",q:"Under high pressure, there are more _____ between gaseous particles.",options:["Collisions"],ans:0,exp:"تصادمات أكثر.",origin:"end",src:"آخر المحاضرة (Q1-4)"},
+  {id:71,lec:7,type:"gr",q:"Give reason: Finely divided zinc reacts faster with HCl than a large piece.",options:["Larger surface area increases collision frequency."],ans:0,exp:"مساحة السطح.",origin:"lecture",src:"من الشرح - ص 14"},
+  {id:72,lec:7,type:"term",q:"Species that lowers activation energy without being consumed.",options:["Catalyst"],ans:0,exp:"العامل الحفاز.",origin:"lecture",src:"من الشرح - ص 7"},
 
-  // ---------- LEC 8 ----------
-  { id: "l8_1", lec: 8, type: "mcq", q: "If equilibrium shifts forward (reduction), the electrode potential becomes:", opts: ["more positive", "more negative", "zero", "unchanged"], ans: 0, exp: "الاختزال يجعل الجهد أكثر إيجابية.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 8, Q1.1" },
-  { id: "l8_2", lec: 8, type: "mcq", q: "The half-cell with more positive potential is placed on the:", opts: ["right-hand side (cathode)", "left-hand side", "either side", "salt bridge"], ans: 0, exp: "الأكثر إيجابية هو الكاثود (يمين).", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 8, Q1.2" },
-  { id: "l8_3", lec: 8, type: "mcq", q: "Rechargeable electrochemical cells with reversible reactions are:", opts: ["Secondary cells", "Primary cells", "Salt bridges", "SHE"], ans: 0, exp: "الخلايا الثانوية قابلة لإعادة الشحن.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 8, Q2.A" },
-  { id: "l8_4", lec: 8, type: "mcq", q: "Given E°: Zn=-0.76 V, Fe=-0.44 V, Pb=-0.13 V. Strongest oxidizing agent is:", opts: ["Pb²⁺", "Zn²⁺", "Fe²⁺", "All equal"], ans: 0, exp: "الأكثر إيجابية (-0.13 V) هو الأقوى كعامل مؤكسد.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 8, Q4" },
-  { id: "l8_5", lec: 8, type: "tf", q: "In a galvanic cell, the anode is negatively charged.", opts: ["True", "False"], ans: 0, exp: "صحيح؛ في الجلفانية الأنود سالب والكاثود موجب.", srcType: "slide", src: "مستنبط من الشرح — ص 4 (أعلى)" },
-  { id: "l8_6", lec: 8, type: "tf", q: "Primary cells can be recharged because their reactions are reversible.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ الأولية غير قابلة للشحن، الثانوية هي القابلة.", srcType: "slide", src: "مستنبط من الشرح — ص 5 (أعلى)" },
+  // Lec 8
+  {id:73,lec:8,type:"mcq",q:"Forward shift in reduction makes electrode potential:",options:["More negative","More positive","Zero","Unchanged"],ans:1,exp:"أكثر إيجابية.",origin:"end",src:"آخر المحاضرة (Q1-1)"},
+  {id:74,lec:8,type:"mcq",q:"Half-cell with more positive E° is placed on:",options:["Right-hand side","Left-hand side","Either","Outside"],ans:0,exp:"كاثود على اليمين.",origin:"end",src:"آخر المحاضرة (Q1-2)"},
+  {id:75,lec:8,type:"term",q:"Reversible electrochemical cells.",options:["Secondary cells"],ans:0,exp:"الخلايا الثانوية.",origin:"end",src:"آخر المحاضرة (Q2-A)"},
+  {id:138,lec:8,type:"term",q:"A part of electrochemical cell that completes the circuit and allows current flow.",options:["Salt bridge"],ans:0,exp:"القنطرة الملحية.",origin:"end",src:"آخر المحاضرة (Q2-B)"},
+  {id:139,lec:8,type:"term",q:"One of the half-cells that can be used as a reference electrode.",options:["Standard Hydrogen Electrode (SHE)"],ans:0,exp:"قطب الهيدروجين القياسي.",origin:"end",src:"آخر المحاضرة (Q2-C)"},
+  {id:76,lec:8,type:"term",q:"Arrangement of metals by standard potential.",options:["Electrochemical series"],ans:0,exp:"سلسلة الجهود.",origin:"end",src:"آخر المحاضرة (Q2-D)"},
+  {id:77,lec:8,type:"complete",q:"Difference between cathode and anode potentials:",options:["Electromotive force"],ans:0,exp:"Ecell.",origin:"end",src:"آخر المحاضرة (Q3-2)"},
+  {id:140,lec:8,type:"complete",q:"Galvanic cell consists of _____ as a site of oxidation.",options:["Anode"],ans:0,exp:"الأنود.",origin:"end",src:"آخر المحاضرة (Q3-1)"},
+  {id:141,lec:8,type:"complete",q:"The negatively charged electrode in the electrolytic cell is _____.",options:["Cathode"],ans:0,exp:"الكاثود.",origin:"end",src:"آخر المحاضرة (Q3-4)"},
+  {id:78,lec:8,type:"gr",q:"Give reason: Absence of salt bridge stops galvanic cell.",options:["Charges accumulate and circuit cannot remain electrically neutral."],ans:0,exp:"دور القنطرة الملحية.",origin:"end",src:"آخر المحاضرة (Q5-1)"},
+  {id:79,lec:8,type:"tf",q:"In galvanic cell, anode is negatively charged.",options:["True","False"],ans:0,exp:"موقع الأكسدة.",origin:"lecture",src:"من الشرح - ص 4"},
 
-  // ---------- LEC 9 ----------
-  { id: "l9_1", lec: 9, type: "mcq", q: "Effect that tends to INCREASE ionization of a weak electrolyte:", opts: ["Salt effect", "Common ion effect", "Neutralization", "Buffer effect"], ans: 0, exp: "التأثير الملحي يزيد التأين.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 9, Q1.1" },
-  { id: "l9_2", lec: 9, type: "mcq", q: "Effect that tends to DECREASE ionization of a weak electrolyte:", opts: ["Common ion effect", "Salt effect", "Photoelectric effect", "Dilution"], ans: 0, exp: "الأيون المشترك يكبت التأين.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 9, Q1.4" },
-  { id: "l9_3", lec: 9, type: "tf", q: "An acidic buffer is composed of a strong acid and its salt.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ يتكون من حمض ضعيف وملحه.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 9, Q2.1" },
-  { id: "l9_4", lec: 9, type: "tf", q: "The salt effect tends to repress the ionization of weak electrolytes.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ التأثير الملحي يزيد التأين.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 9, Q2.2" },
-  { id: "l9_5", lec: 9, type: "tf", q: "Tears have the least degree of buffer capacity.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ للدموع سعة تنظيمية كبيرة.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 9, Q2.3" },
-  { id: "l9_6", lec: 9, type: "mcq", q: "Normal blood pH is maintained between:", opts: ["7.35 – 7.45", "6.0 – 6.5", "8.0 – 8.5", "7.0"], ans: 0, exp: "عبر منظمات البلازما وخلايا الدم الحمراء.", srcType: "slide", src: "مستنبط من الشرح — ص 18 (أعلى)" },
-  { id: "l9_7", lec: 9, type: "mcq", q: "The ionic product of water (Kw) at 25°C is:", opts: ["1 × 10⁻¹⁴", "1 × 10⁻⁷", "7.4", "14"], ans: 0, exp: "Kw = [H⁺][OH⁻] = 10⁻¹⁴.", srcType: "slide", src: "مستنبط من الشرح — ص 6 (منتصف)" },
+  // Lec 9
+  {id:142,lec:9,type:"term",q:"Effect that tends to increase the ionization of weak electrolyte.",options:["Salt effect"],ans:0,exp:"تأثير الملح.",origin:"end",src:"آخر المحاضرة (Q1-1)"},
+  {id:143,lec:9,type:"term",q:"Principle stating a change in equilibrium shifts to counteract the change.",options:["Le Chatelier's principle"],ans:0,exp:"مبدأ لو شاتلييه.",origin:"end",src:"آخر المحاضرة (Q1-2)"},
+  {id:83,lec:9,type:"term",q:"Equation calculating buffer pH.",options:["Henderson-Hasselbalch equation"],ans:0,exp:"pH = pKa + log([salt]/[acid]).",origin:"end",src:"آخر المحاضرة (Q1-3)"},
+  {id:84,lec:9,type:"term",q:"Effect decreasing ionization of weak electrolyte.",options:["Common ion effect"],ans:0,exp:"الأيون المشترك.",origin:"end",src:"آخر المحاضرة (Q1-4)"},
+  {id:144,lec:9,type:"term",q:"Mixture solution containing a weak acid and its salt.",options:["Acidic buffer"],ans:0,exp:"محلول منظم حمضي.",origin:"end",src:"آخر المحاضرة (Q1-5)"},
+  {id:145,lec:9,type:"term",q:"The favoured reaction when temperature is increased.",options:["Endothermic reaction"],ans:0,exp:"التفاعل الماص للحرارة.",origin:"end",src:"آخر المحاضرة (Q1-6)"},
+  {id:146,lec:9,type:"term",q:"The type of buffer present in erythrocytes.",options:["Secondary buffer"],ans:0,exp:"المحلول المنظم الثانوي.",origin:"end",src:"آخر المحاضرة (Q1-7)"},
+  {id:80,lec:9,type:"tf",q:"Acidic buffer is strong acid and its salt.",options:["True","False"],ans:1,exp:"حمض ضعيف وملحه.",origin:"end",src:"آخر المحاضرة (Q2-1)"},
+  {id:81,lec:9,type:"tf",q:"Salt effect represses ionization.",options:["True","False"],ans:1,exp:"يزيد التأين.",origin:"end",src:"آخر المحاضرة (Q2-2)"},
+  {id:82,lec:9,type:"tf",q:"Tears have least buffer capacity.",options:["True","False"],ans:1,exp:"سعة عالية.",origin:"end",src:"آخر المحاضرة (Q2-3)"},
+  {id:147,lec:9,type:"tf",q:"Ionization constant of weak base is [OH⁻][Na⁺]/[NaOH].",options:["True","False"],ans:1,exp:"الصحيح [OH⁻][NH₄⁺]/[NH₄OH] للقاعدة الضعيفة.",origin:"end",src:"آخر المحاضرة (Q2-4)"},
+  {id:85,lec:9,type:"gr",q:"Give reason: Catalyst does not shift equilibrium position.",options:["It speeds up forward and reverse reactions equally."],ans:0,exp:"مبدأ لو شاتلييه.",origin:"lecture",src:"من الشرح - ص 4"},
+  {id:86,lec:9,type:"complete",q:"Blood pH is maintained around _____.",options:["7.35-7.45"],ans:0,exp:"المعدل الطبيعي.",origin:"lecture",src:"من الشرح - ص 18"},
 
-  // ---------- LEC 10 ----------
-  { id: "l10_1", lec: 10, type: "mcq", q: "Movement of solute from high to low concentration (no membrane):", opts: ["Diffusion", "Osmosis", "Sublimation", "Deposition"], ans: 0, exp: "الانتشار لا يحتاج لغشاء شبه منفذ.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10, Q1.1" },
-  { id: "l10_2", lec: 10, type: "mcq", q: "Concentration of a saturated solution at constant T is:", opts: ["Solubility", "Osmolarity", "Tonicity", "Enthalpy"], ans: 0, exp: "تعريف الذوبانية.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10, Q1.3" },
-  { id: "l10_3", lec: 10, type: "tf", q: "In an exothermic reaction, enthalpy of reactants is lower than products.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ المتفاعلات أعلى لأن الحرارة تُطلق.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10, Q2.1" },
-  { id: "l10_4", lec: 10, type: "tf", q: "In a hypotonic solution, a cell will lose volume (shrink).", opts: ["False", "True"], ans: 0, exp: "خطأ؛ في Hypotonic تنتفخ الخلية.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10, Q2.3" },
-  { id: "l10_5", lec: 10, type: "tf", q: "Two solutions with the same osmolarity are called hyperosmotic.", opts: ["False", "True"], ans: 0, exp: "خطأ؛ تسمى Iso-osmotic.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10, Q2.4" },
-  { id: "l10_6", lec: 10, type: "mcq", q: "Henry's law (P = Kh·C) applies to solubility of:", opts: ["gases in liquids", "solids in liquids", "liquids in solids", "salts in oil"], ans: 0, exp: "الضغط يؤثر فقط بشكل ملحوظ على ذوبانية الغازات.", srcType: "slide", src: "مستنبط من الشرح — ص 9 (منتصف)" },
-  { id: "l10_7", lec: 10, type: "mcq", q: "Aqueous solution of NH₄F (Ka=5.7×10⁻¹⁰, Kb=1.5×10⁻¹¹) is:", opts: ["acidic", "basic", "neutral", "none"], ans: 0, exp: "لأن Ka > Kb فالمحلول حمضي.", srcType: "slide", src: "مستنبط من الشرح — ص 5 (أسفل)" }
+  // Lec 10
+  {id:148,lec:10,type:"term",q:"Phenomenon in which solute molecules move from more concentrated to less concentrated solution.",options:["Diffusion"],ans:0,exp:"الانتشار.",origin:"end",src:"آخر المحاضرة (Q1-1)"},
+  {id:149,lec:10,type:"term",q:"The cation part of the weak base (conjugate acid).",options:["Conjugate acid"],ans:0,exp:"الحمض المرافق.",origin:"end",src:"آخر المحاضرة (Q1-2)"},
+  {id:90,lec:10,type:"term",q:"Concentration of saturated solution at constant T.",options:["Solubility"],ans:0,exp:"الذوبانية.",origin:"end",src:"آخر المحاضرة (Q1-3)"},
+  {id:91,lec:10,type:"term",q:"Reactions releasing heat to surroundings.",options:["Exothermic"],ans:0,exp:"طاردة للحرارة.",origin:"end",src:"آخر المحاضرة (Q1-4)"},
+  {id:150,lec:10,type:"term",q:"Difference of chemical energy of reactants and products in chemical reaction.",options:["Enthalpy change (ΔH)"],ans:0,exp:"التغير في المحتوى الحراري.",origin:"end",src:"آخر المحاضرة (Q1-5)"},
+  {id:87,lec:10,type:"tf",q:"In exothermic reaction, enthalpy of reactants < products.",options:["True","False"],ans:1,exp:"المتفاعلات أعلى محتوى حرارياً.",origin:"end",src:"آخر المحاضرة (Q2-1)"},
+  {id:151,lec:10,type:"tf",q:"Diffusion is the movement of solvent from higher concentration to lower concentration.",options:["True","False"],ans:1,exp:"الانتشار حركة المذاب، والأسموزية حركة المذيب.",origin:"end",src:"آخر المحاضرة (Q2-2)"},
+  {id:88,lec:10,type:"tf",q:"In hypotonic solution, cell shrinks.",options:["True","False"],ans:1,exp:"تنتفخ الخلية.",origin:"end",src:"آخر المحاضرة (Q2-3)"},
+  {id:89,lec:10,type:"tf",q:"Equal osmolarity means hyperosmotic.",options:["True","False"],ans:1,exp:"iso-osmotic.",origin:"end",src:"آخر المحاضرة (Q2-4)"},
+  {id:152,lec:10,type:"tf",q:"Silver chloride ppt. is soluble in a solution containing an excess of ammonium ion.",options:["True","False"],ans:0,exp:"تكوين معقد ذائب.",origin:"end",src:"آخر المحاضرة (Q2-5)"},
+  {id:92,lec:10,type:"gr",q:"Give reason: Increasing temperature decreases gas solubility in liquids.",options:["Gas dissolution is exothermic and heating drives gas out of solution."],ans:0,exp:"تأثير الحرارة على الغازات.",origin:"lecture",src:"من الشرح - ص 7"},
+  {id:93,lec:10,type:"complete",q:"Henry's law formula is _____.",options:["P = Kh C"],ans:0,exp:"قانون هنري.",origin:"lecture",src:"من الشرح - ص 9"}
 ];
 
-// =========================================================================
-// ESSAY QUESTION BANK (With Lec # + Source Tag)
-// =========================================================================
-const ESSAY_BANK = [
-  // Scientific Term
-  { lec: 1, kind: "term", q: "The unwanted oxidation of metals resulting in metal oxides.", a: "Corrosion", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1" },
-  { lec: 1, kind: "term", q: "A process that refers to loss of electrons.", a: "Oxidation", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1" },
-  { lec: 1, kind: "term", q: "Properties that depend on the amount of matter.", a: "Extensive properties", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1" },
-  { lec: 2, kind: "term", q: "Neutral molecules having both positive and negative charges at different positions.", a: "Zwitterions", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2" },
-  { lec: 3, kind: "term", q: "An electron pair acceptor atom in a coordinate bond.", a: "Lewis acid", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3" },
-  { lec: 4, kind: "term", q: "The motion of gaseous particles through small holes.", a: "Effusion", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4" },
-  { lec: 5, kind: "term", q: "The maximum wavelength of radiation that produces photoemission.", a: "Threshold wavelength (λ₀)", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 5" },
-  { lec: 8, kind: "term", q: "A part of an electrochemical cell that completes the circuit and allows current flow.", a: "Salt bridge", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 8" },
-  { lec: 8, kind: "term", q: "Arrangement of metals according to their standard potentials.", a: "Electrochemical series", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 8" },
-  { lec: 9, kind: "term", q: "An equation used to calculate the pH of a buffer solution.", a: "Henderson-Hasselbalch equation", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 9" },
-  { lec: 9, kind: "term", q: "The effect that tends to increase the ionization of a weak electrolyte.", a: "Salt effect", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 9" },
-  { lec: 10, kind: "term", q: "The concentration of a saturated solution measured at constant temperature.", a: "Solubility", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10" },
-  { lec: 10, kind: "term", q: "Chemical reactions that release heat energy to the surroundings.", a: "Exothermic reactions", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10" },
-
-  // Give Reason
-  { lec: 1, kind: "reason", q: "Water cannot be converted into the plasma state.", a: "Because H and O atoms would need to be broken apart and ionized separately, destroying water's identity.", srcType: "slide", src: "مستنبط من الشرح — ص 13" },
-  { lec: 2, kind: "reason", q: "Water is a compound, while air is a mixture.", a: "Water has fixed chemical ratio (1:8), formula H₂O, and new properties; air has variable composition, no formula, and gases keep their properties.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2" },
-  { lec: 2, kind: "reason", q: "A piece of ice floats on the water surface.", a: "Water expands upon freezing (~9% more volume), so ice has lower density than liquid water.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2" },
-  { lec: 3, kind: "reason", q: "Metals are good conductors of electricity.", a: "Due to freely moving delocalized electrons ('sea of electrons') in metallic bonding.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3" },
-  { lec: 4, kind: "reason", q: "Hot air balloons rise up.", a: "By Charles's law, heated air expands (more volume), becoming less dense and lighter than cool air.", srcType: "slide", src: "مستنبط من الشرح — ص 9" },
-  { lec: 4, kind: "reason", q: "Aerosol cans explode if heated.", a: "By Amonton's law (constant volume), high temperature sharply increases internal gas pressure.", srcType: "slide", src: "مستنبط من الشرح — ص 10" },
-  { lec: 5, kind: "reason", q: "Gamma rays have the highest energy.", a: "Because E = hc/λ and gamma rays have the shortest wavelength and highest frequency.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 5" },
-  { lec: 6, kind: "reason", q: "Acetic acid is a weak electrolyte, while HCl is a strong one.", a: "Acetic acid ionizes partially in water (low conduction), whereas HCl ionizes completely.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 6" },
-  { lec: 7, kind: "reason", q: "A catalyst does not change the equilibrium constant (K).", a: "It speeds up both forward and reverse reactions equally by lowering activation energy.", srcType: "slide", src: "مستنبط من الشرح — ص 25" },
-  { lec: 8, kind: "reason", q: "Absence of a salt bridge stops a galvanic cell.", a: "Opposite charges accumulate in the two half-cells, stopping electron flow and electricity.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 8" },
-  { lec: 10, kind: "reason", q: "A cell placed in a hypertonic solution shrinks.", a: "Water leaves the cell by osmosis toward the higher solute concentration outside.", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 10" },
-
-  // Complete
-  { lec: 1, kind: "complete", q: "The fourth state of matter is ______.", a: "Plasma", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 1" },
-  { lec: 2, kind: "complete", q: "Both protons and neutrons are called ______.", a: "Nucleons", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 2" },
-  { lec: 3, kind: "complete", q: "The simplest ratio of atoms in a whole molecule is the ______ formula.", a: "Empirical", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 3" },
-  { lec: 4, kind: "complete", q: "STP conditions are ______°C (273 K) and ______ atm.", a: "0°C , 1 atm", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 4" },
-  { lec: 5, kind: "complete", q: "The wavelength range of visible light is ______ nm.", a: "400–800 nm", srcType: "slide", src: "مستنبط من الشرح — ص 19" },
-  { lec: 6, kind: "complete", q: "The oxidation number of oxygen in H₂O₂ is ______.", a: "-1", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 6" },
-  { lec: 7, kind: "complete", q: "Increase in temperature of 10°C approximately ______ the reaction rate.", a: "Doubles", srcType: "eol", src: "أسئلة آخر المحاضرة — Lec 7" },
-  { lec: 8, kind: "complete", q: "The standard potential (E°) of SHE is ______ V.", a: "0.0 V", srcType: "slide", src: "مستنبط من الشرح — ص 11" },
-  { lec: 9, kind: "complete", q: "Blood pH is maintained in the range of ______.", a: "7.35 – 7.45", srcType: "slide", src: "مستنبط من الشرح — ص 18" },
-  { lec: 10, kind: "complete", q: "According to Henry's law, P = ______.", a: "Kh · C", srcType: "slide", src: "مستنبط من الشرح — ص 9" }
-];
-
-// =========================================================================
-// MIND MAPS DATA (Grouping related lectures)
-// =========================================================================
-const MIND_MAPS = [
-  {
-    title: "الخريطة 1: أساسيات المادة والذرة والروابط (محاضرات 1 – 3)",
-    root: "المادة والتركيب الكيميائي (PC 101)",
-    branches: [
-      { h: "محاضرة 1: المادة والوحدات", items: ["الحالات: Solid, Liquid, Gas, Plasma", "خواص فيزيائية: Extensive (كتلة/حجم) وIntensive (لون/كثافة)", "خواص كيميائية: Corrosion, Hydrolysis, Flammability", "وحدات SI: m, kg, s, K, A, mol, cd"] },
-      { h: "محاضرة 2: الذرة والمول", items: ["الكثافة ρ = m/v والثلج يطفو (+9% حجم)", "النيوكليونات = بروتونات + نيوترونات", "عنصر vs مركب (أيوني/تساهمي) vs مخلوط", "النظائر (Isotopes)، الأيزومرات، الزويتريون"] },
-      { h: "محاضرة 3: الروابط الكيميائية", items: ["أيونية (فلز+لافلز) وتساهمية (أحادية/ثنائية/ثلاثية)", "فلزية (بحر الإلكترونات) وسبائك (Steel بينية)", "تناسقية (One-way: Lewis acid/base)", "هيدروجينية (-----، 2-10 kcal/mol)"] }
-    ]
-  },
-  {
-    title: "الخريطة 2: الغازات والطيف الكهرومغناطيسي (محاضرات 4 – 5)",
-    root: "السلوك الفيزيائي للغازات والضوء",
-    branches: [
-      { h: "محاضرة 4: قوانين الغازات", items: ["Boyle (P∝1/V) • Charles (V∝T) • Amonton (P∝T)", "Avogadro (V∝n) • PV = nRT", "Dalton: Pt = P₁ + P₂ ، P₁ = Pt·X₁", "انحراف الغاز الحقيقي: حرارة منخفضة وضغط عالٍ", "Graham: Diffusion vs Effusion"] },
-      { h: "محاضرة 5: الطيف والإشعاعات", items: ["c = λν • E = hν = hc/λ", "Radio (أطول λ) → Gamma (أعلى طاقة)", "UV (200–400 nm) • Visible (400–800 nm)", "UV-B لفيتامين D • IR لاهتزاز الروابط"] }
-    ]
-  },
-  {
-    title: "الخريطة 3: التفاعلات والحركية والكهروكيميائية (محاضرات 6 – 8)",
-    root: "التفاعلات الكيميائية والكهربية",
-    branches: [
-      { h: "محاضرة 6: التفاعلات والتركيزات", items: ["إلكتروليت قوي (HCl) vs ضعيف (CH₃COOH)", "Molarity (M) vs Normality (N) vs ppm/ppb", "أعداد التأكسد: O في H₂O₂ = -1، H في LiH = -1", "وزن الجزيئية بالذرات والأيونية بالذرات والشحنة"] },
-      { h: "محاضرة 7: حركية التفاعلات", items: ["الأيونية أسرع من الجزيئية", "رفع الحرارة 10°C يضاعف السرعة", "الحفاز يخفض طاقة التنشيط ولا يغير K", "قانون السرعة: Rate = K[A]ᵃ[B]ᵇ"] },
-      { h: "محاضرة 8: الخلايا الكهروكيميائية", items: ["جلفانية (تلقائية، أنود سالب) vs إلكتروليتية", "أولية (غير قابلة للشحن) vs ثانوية (قابلة للشحن)", "SHE = 0.0 V • القنطرة الملحية تكمل الدائرة", "معادلة نيرنست للظروف غير القياسية"] }
-    ]
-  },
-  {
-    title: "الخريطة 4: الاتزان والذوبانية والأسموزية (محاضرات 9 – 10)",
-    root: "الاتزان والمحاليل الحيوية",
-    branches: [
-      { h: "محاضرة 9: الاتزان والمحاليل المنظمة", items: ["مبدأ لوشاتيليه (تركيز، حرارة، ضغط)", "Kw = 10⁻¹⁴ • pH = -log[H⁺]", "Buffer: حمض ضعيف + ملحه (الدم 7.35–7.45)", "Salt effect يزيد التأين vs Common ion يكبته"] },
-      { h: "محاضرة 10: الذوبانية والأسموزية", items: ["Henry: P = Kh·C (الضغط للغازات فقط)", "أملاح NH₄F: Ka > Kb ⇒ حمضي", "Osmosis (غشاء شبه منفذ) vs Diffusion", "Hypertonic (تنكمش) • Hypotonic (تنتفخ)", "Exothermic (ΔH-) vs Endothermic (ΔH+)"] }
-    ]
-  }
-];
-
-// =========================================================================
-// SUMMARIES DATA (With TTS Audio Reading)
-// =========================================================================
-const SUMMARIES = [
-  { lec: 1, title: "ملخص محاضرة 1: المادة وخواصها", text: "المادة كل ما له كتلة ويشغل حيزاً. حالاتها الأربع: صلب، سائل، غاز، وبلازما (ما عدا الماء فلا يتحول لبلازما). الخواص الفيزيائية تنقسم لممتدة Extensive (تعتمد على الكمية مثل الكتلة والحجم) ونوعية Intensive (مثل اللون والكثافة). الكيميائية تغير التركيب مثل الصدأ Corrosion والتحلل المائي Hydrolysis. تذكر وحدات SI والتحويلات: ملي 10⁻³، ميكرو 10⁻⁶، نانو 10⁻⁹، بيكو 10⁻¹²." },
-  { lec: 2, title: "ملخص محاضرة 2: التركيب الذري والمول", text: "الكثافة ρ=m/v وتزداد بزيادة الضغط وتقل بزيادة الحرارة ما عدا الماء عند التجمد فيتمدد 9% ويطفو الثلج. المول يربط الكتلة بالجسيمات. النواة بها بروتونات ونيوترونات (نيوكليونات). المركب الأيوني مثل NaCl، التساهمي مثل الماء والأمونيا. المخلوط مزج فيزيائي. النظائر تتفق في البروتونات وتختلف في النيوترونات. الزويتريون جزيء متعادل يحمل شحنتين متعاكستين." },
-  { lec: 3, title: "ملخص محاضرة 3: الروابط الكيميائية", text: "الرابطة الأيونية بين فلز ولافلز. التساهمية مشاركة إلكترونات (الثلاثية أقصر وأقوى من الثنائية والأحادية). الفلزية بحر من الإلكترونات الحرة يعطي توصيل كهربي وحراري. السبائك نوعان: استبدالية (برونز/نحاس أصفر) وبينية (الصلب Steel). التناسقية رابطة باتجاه واحد من قاعدة لويس إلى حمض لويس. الهيدروجينية خط متقطع قوتها 2–10 kcal/mol." },
-  { lec: 4, title: "ملخص محاضرة 4: الغازات وقوانينها", text: "قانون بويل P₁V₁=P₂V₂، شارل V/T=K، أمونتون P/T=K، أفوجادرو V∝n، والقانون العام PV=nRT. الظروف القياسية STP هي 0°C (273K) و1 atm وحجم المول 22.4 لتر. مجموع الكسور المولية يساوي 1. تنحرف الغازات الحقيقية عند ضغط عالٍ وحرارة منخفضة. الغازات الأخف أسرع انتشاراً (Graham)." },
-  { lec: 5, title: "ملخص محاضرة 5: الطيف والإشعاعات", text: "سرعة الضوء c=λν وطاقة الفوتون E=hν=hc/λ. موجات الراديو الأطول طولاً والأقل طاقة، وجاما الأقصر والأعلى طاقة. UV من 200 إلى 400 nm وUV-B تصنع فيتامين D. المرئي من 400 إلى 800 nm. الأشعة تحت الحمراء IR تكشف التركيب الكيميائي واهتزاز الروابط. الظاهرة الكهروضوئية تحتاج تردداً أعلى من التردد الحرج ν₀." },
-  { lec: 6, title: "ملخص محاضرة 6: التفاعلات والتركيزات", text: "الإلكتروليت القوي يتأين كلياً (HCl, NaOH وجميع الأملاح)، الضعيف يتأين جزئياً (CH₃COOH). المولارية M=moles/L، العيارية N=eq/L. الصوديوم والبوتاسيوم والأمونيوم لا تكون متراكبات عادة. عدد تأكسد O في H₂O₂ يساوي -1، وH في LiH يساوي -1. المعادلات الجزيئية توزن بالذرات والأيونية بالذرات والشحنات." },
-  { lec: 7, title: "ملخص محاضرة 7: حركية التفاعلات", text: "التفاعلات الأيونية أسرع من الجزيئية. رفع الحرارة 10°C يضاعف السرعة تقريباً. العامل الحفاز يخفض طاقة التنشيط ولا يغير ثابت الاتزان K. كلما زادت K زاد اكتمال التفاعل. قانون السرعة Rate=K[A]ᵃ[B]ᵇ ورتبة التفاعل مجموع الأسس." },
-  { lec: 8, title: "ملخص محاضرة 8: الخلايا الكهروكيميائية", text: "الخلية الجلفانية تحول الكيميائي لكهربي (تلقائية، أنود سالب، كاثود موجب)، والإلكتروليتية العكس. الأولية غير قابلة للشحن والثانوية قابلة للشحن. القنطرة الملحية تكمل الدائرة وتمنع تراكم الشحنات. قطب الهيدروجين القياسي SHE جهده 0.0 V. الأكثر إيجابية أقوى كعامل مؤكسد ويوضع على اليمين." },
-  { lec: 9, title: "ملخص محاضرة 9: الاتزان والمحاليل المنظمة", text: "مبدأ لوشاتيليه: عند تغيير التركيز أو الضغط أو الحرارة ينزاح الاتزان لمعاكسة التغير. حاصل أيون الماء Kw=1×10⁻¹⁴. الدم pH بين 7.35 و7.45. المحلول المنظم الحمضي يتكون من حمض ضعيف وملحه وتحسب pH بمعادلة هندرسون-هاسلبالخ. التأثير الملحي يزيد التأين بينما الأيون المشترك يكبته." },
-  { lec: 10, title: "ملخص محاضرة 10: الذوبانية والأسموزية", text: "الذوبانية هي تركيز المحلول المشبع عند ثبات الحرارة. قانون هنري P=Kh·C يخص الغازات في السوائل. الأسموزية انتقال المذيب عبر غشاء شبه منفذ من الأقل تركيزاً للأعلى. في Hypertonic تنكمش الخلية، في Hypotonic تنتفخ، في Isotonic تثبت. التفاعل الطارد ΔH سالبة والماص ΔH موجبة." }
-];
-
-// =========================================================================
-// FORMULAS CHEAT SHEET
-// =========================================================================
-const FORMULAS = [
-  { name: "الكثافة (Density)", eq: "ρ = m / V", lec: "Lec 2" },
-  { name: "عدد المولات", eq: "n = m / M.wt", lec: "Lec 2 & 6" },
-  { name: "القانون العام للغازات", eq: "P·V = n·R·T", lec: "Lec 4" },
-  { name: "كثافة الغاز", eq: "d = (P · M.wt) / (R · T)", lec: "Lec 4" },
-  { name: "قانون دالتون للضغط الجزئي", eq: "P₁ = Pₜ · X₁   (ΣX = 1)", lec: "Lec 4" },
-  { name: "قانون جراهام للانتشار", eq: "R₁ / R₂ = √(M₂ / M₁)", lec: "Lec 4" },
-  { name: "علاقة الموجة والسرعة", eq: "c = λ · ν   (c = 3×10⁸ m/s)", lec: "Lec 5" },
-  { name: "طاقة الفوتون (بلانك)", eq: "E = h·ν = h·c / λ", lec: "Lec 5" },
-  { name: "المولارية (Molarity)", eq: "M = wt / (M.wt × V(L))", lec: "Lec 6" },
-  { name: "العيارية (Normality)", eq: "N = wt / (Eq.wt × V(L))", lec: "Lec 6" },
-  { name: "قانون سرعة التفاعل", eq: "Rate = K · [A]ᵃ · [B]ᵇ", lec: "Lec 7" },
-  { name: "جهد الخلية", eq: "Ecell = Ecathode - Eanode", lec: "Lec 8" },
-  { name: "معادلة نيرنست", eq: "E = E° + (0.0591/n) log [Ox]/[Red]", lec: "Lec 8" },
-  { name: "الأس الهيدروجيني", eq: "pH = -log[H⁺] , Kw = 10⁻¹⁴", lec: "Lec 9" },
-  { name: "هندرسون-هاسلبالخ", eq: "pH = pKa + log([salt]/[acid])", lec: "Lec 9" },
-  { name: "قانون هنري", eq: "P = Kh · C", lec: "Lec 10" }
-];
-
-// =========================================================================
-// STATE & PERSISTENCE
-// =========================================================================
-const STORAGE_KEY = "pc101_bua_v2";
-let state = { mastery: {}, mistakes: [], favs: [], light: false, fs: 16 };
+const KEY = 'pc101_v5_state';
+let S = { hits:{}, wrongs:{} };
 try {
-  const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-  if (s && typeof s === "object") state = { ...state, ...s };
-} catch (e) {}
+  const parsed = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (parsed && typeof parsed === 'object') {
+    S = { hits: parsed.hits || {}, wrongs: parsed.wrongs || {} };
+  }
+} catch (err) {}
 
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {}
 }
 
-function toast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.remove("hidden");
-  setTimeout(() => t.classList.add("hidden"), 2000);
+function resetProgress() {
+  S = { hits: {}, wrongs: {} };
+  save();
+  showHome();
+  setBanner('تم تصفير التقدم وأصبحت الأخطاء 0.');
 }
 
-function applyPrefs() {
-  document.body.classList.toggle("light", !!state.light);
-  document.getElementById("btn-theme").textContent = state.light ? "الوضع الليلي" : "الوضع النهاري";
-  document.documentElement.style.setProperty("--fs", state.fs + "px");
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
+function setBanner(msg) {
+  const el = document.getElementById('banner');
+  el.innerHTML = msg ? `<div class="msg-banner">${msg}</div>` : '';
+}
+
+function setNav(id) {
+  document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('nav-' + id);
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [r[i], r[j]] = [r[j], r[i]];
   }
-  return a;
+  return r;
 }
 
-function showView(name) {
-  ["home","quiz","exam","mindmaps","summaries","bytype","formulas","review"].forEach(v => {
-    document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
-  });
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function speak(t) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = /[\u0600-\u06FF]/.test(t) ? 'ar-EG' : 'en-US';
+    speechSynthesis.speak(u);
+  } catch (err) {}
 }
 
-let timerHandle = null;
-function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
-function startTimer(minutes, elId, onEnd) {
+let Q = { queue: [], idx: 0, title: '', timer: null, sec: 0, answered: false, extraQuestions: [] };
+function stopTimer() { if (Q.timer) { clearInterval(Q.timer); Q.timer = null; } }
+function fmt(s) {
+  const safe = Math.max(0, s);
+  const m = Math.floor(safe / 60), r = safe % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+function showHome() {
   stopTimer();
-  let secs = minutes * 60;
-  const el = document.getElementById(elId);
-  const draw = () => {
-    el.textContent = String(Math.floor(secs/60)).padStart(2,"0") + ":" + String(secs%60).padStart(2,"0");
-  };
-  draw();
-  timerHandle = setInterval(() => {
-    secs--;
-    if (secs <= 0) { stopTimer(); el.textContent = "00:00"; if (onEnd) onEnd(); return; }
-    draw();
-  }, 1000);
-}
-
-// =========================================================================
-// HOME RENDER
-// =========================================================================
-function renderHome() {
-  stopTimer();
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-  const total = QUESTIONS.length;
-  const mastered = QUESTIONS.filter(q => (state.mastery[q.id] || 0) >= 2).length;
-  const pct = total ? Math.round((mastered / total) * 100) : 0;
-
-  document.getElementById("stat-total").textContent = total;
-  document.getElementById("stat-mastered").textContent = pct + "%";
-  document.getElementById("stat-mistakes").textContent = state.mistakes.length;
-  document.getElementById("stat-favs").textContent = state.favs.length;
-  document.getElementById("overall-progress").style.width = pct + "%";
-  document.getElementById("mistakes-badge").textContent = state.mistakes.length;
-  document.getElementById("favs-badge").textContent = state.favs.length;
-
-  // Heatmap
-  const hm = document.getElementById("heatmap-grid");
-  hm.innerHTML = "";
-  LECTURES.forEach(l => {
-    const qs = QUESTIONS.filter(q => q.lec === l.id);
-    const done = qs.filter(q => (state.mastery[q.id] || 0) >= 2).length;
-    const p = qs.length ? Math.round((done / qs.length) * 100) : 0;
-    const color = p >= 80 ? "var(--green)" : p >= 40 ? "var(--amber)" : "var(--red)";
-    const div = document.createElement("div");
-    div.className = "heat-cell";
-    div.innerHTML = `محاضرة ${l.id}<strong style="color:${color}">${p}%</strong>`;
-    hm.appendChild(div);
-  });
-
-  // Lectures list
-  const list = document.getElementById("lectures-list");
-  list.innerHTML = "";
-  LECTURES.forEach(lec => {
-    const qs = QUESTIONS.filter(q => q.lec === lec.id);
-    const done = qs.filter(q => (state.mastery[q.id] || 0) >= 2).length;
-    const p = qs.length ? Math.round((done / qs.length) * 100) : 0;
-    const btn = document.createElement("button");
-    btn.className = "lec-card";
-    btn.innerHTML = `
-      <div class="lec-top">
-        <div><div class="lec-title">${lec.ar}</div><div class="lec-sub">${lec.en}</div></div>
-        <span class="lec-count ${done === qs.length && qs.length ? "done" : ""}">${done} / ${qs.length}</span>
-      </div>
-      <div class="mini-track"><div class="mini-fill ${done === qs.length && qs.length ? "done" : ""}" style="width:${p}%"></div></div>
-    `;
-    btn.addEventListener("click", () => startQuiz(lec.ar, qs));
-    list.appendChild(btn);
-  });
-
-  const allBtn = document.createElement("button");
-  allBtn.className = "lec-card highlight";
-  allBtn.innerHTML = `
-    <div class="lec-top">
-      <div><div class="lec-title">كل الأسئلة ملخبطة (All Lectures Shuffled)</div><div class="lec-sub">تدريب شامل على جميع المحاضرات الـ 10</div></div>
-      <span class="lec-count">${mastered} / ${total}</span>
+  setBanner('');
+  setNav('home');
+  const mastered = QUESTIONS.filter(q => (S.hits[q.id] || 0) >= 2).length;
+  const wrongCnt = Object.keys(S.wrongs).filter(k => S.wrongs[k] > 0).length;
+  document.getElementById('view').innerHTML = `
+    <div class="stats">
+      <div class="stat"><b>${mastered} / ${QUESTIONS.length}</b><span>متقن (×2)</span></div>
+      <div class="stat"><b>${wrongCnt}</b><span>أغلاطي</span></div>
+      <div class="stat"><b>10</b><span>محاضرات كاملة</span></div>
     </div>
-  `;
-  allBtn.addEventListener("click", () => startQuiz("كل الأسئلة ملخبطة", QUESTIONS));
-  list.appendChild(allBtn);
-
-  // 5 Final Exams
-  const grid = document.getElementById("final-exams-grid");
-  grid.innerHTML = "";
-  for (let i = 1; i <= 5; i++) {
-    const b = document.createElement("button");
-    b.className = "exam-btn";
-    b.innerHTML = `<strong>نموذج فاينال ${i}</strong><span>50 درجة • 90 دقيقة</span>`;
-    b.addEventListener("click", () => startFinalExam(i));
-    grid.appendChild(b);
-  }
-}
-
-// =========================================================================
-// QUIZ ENGINE (Spaced repetition x2 + Star + Keyboard Shortcuts)
-// =========================================================================
-let quizQueue = [], quizTotal = 0, quizAnswered = 0;
-
-function startQuiz(title, questions) {
-  if (!questions.length) return toast("لا توجد أسئلة في هذا القسم حالياً");
-  document.getElementById("quiz-title").textContent = title;
-  quizQueue = shuffle(questions).map(q => ({
-    ...q,
-    optsShuffled: shuffle(q.opts.map((t, i) => ({ text: t, isCorrect: i === q.ans })))
-  }));
-  quizTotal = quizQueue.length;
-  quizAnswered = 0;
-  showView("quiz");
-  renderCurrentQuestion();
-}
-
-function renderCurrentQuestion() {
-  const c = document.getElementById("quiz-container");
-  const counter = document.getElementById("quiz-counter");
-  const prog = document.getElementById("quiz-progress");
-
-  if (!quizQueue.length) {
-    counter.textContent = `${quizTotal} / ${quizTotal}`;
-    prog.style.width = "100%";
-    c.innerHTML = `<div class="q-card" style="text-align:center;padding:28px 16px;">
-      <h2 style="color:var(--green);margin-bottom:8px;">ممتاز! أنهيت هذه الجلسة</h2>
-      <p style="color:var(--muted);margin-bottom:14px;">تم حفظ التقدم وتحديث خريطة الإتقان.</p>
-      <button class="btn-primary" id="q-done-btn">العودة للرئيسية</button>
+    <div class="home-actions">
+      <button type="button" class="btn-reset" onclick="resetProgress()">تصفير التقدم</button>
+    </div>
+    <div class="lec-list">
+      ${LECTURES.map(l => {
+        const qs = QUESTIONS.filter(x => x.lec === l.id);
+        const ok = qs.filter(x => (S.hits[x.id] || 0) >= 2).length;
+        const pCount = (HANDWRITTEN_PAGES[l.id] || []).length;
+        return `<div class="lec-card" onclick="startLecture(${l.id})">
+          <div><b>محاضرة ${l.id}: ${l.ar}</b><br><small style="color:var(--muted)">${escapeHtml(l.title)} • ${qs.length} سؤال • ${pCount} صفحات خط يد</small></div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" onclick="event.stopPropagation();showHandwritten(${l.id},0,false)" style="padding:4px 8px;font-size:.78rem">✍️ خط اليد</button>
+            <b style="color:var(--accent)">${ok} / ${qs.length}</b>
+          </div>
+        </div>`;
+      }).join('')}
+      <div class="lec-card" style="border-color:var(--accent)" onclick="startQuiz(QUESTIONS,'كل الأسئلة ملخبطة')">
+        <div><b>🔀 كل الأسئلة ملخبطة</b><br><small style="color:var(--muted)">جميع المحاضرات مع تكرار متباعد وتغيير أماكن الإجابات</small></div>
+        <b style="color:var(--accent)">${QUESTIONS.length}</b>
+      </div>
     </div>`;
-    document.getElementById("q-done-btn").addEventListener("click", () => { renderHome(); showView("home"); });
+}
+
+function setHwLang(lecId, pageIdx, showAllPages, lang) {
+  HW_LANG = lang;
+  showHandwritten(lecId, pageIdx, showAllPages);
+}
+
+function showHandwritten(lecId = 1, pageIdx = 0, showAllPages = false) {
+  stopTimer();
+  setBanner('');
+  setNav('hw');
+  const lec = LECTURES.find(l => l.id === lecId) || LECTURES[0];
+  const pages = HANDWRITTEN_PAGES[lec.id] || [];
+  const safeIdx = Math.max(0, Math.min(pageIdx, Math.max(0, pages.length - 1)));
+  const visiblePages = showAllPages ? pages : (pages[safeIdx] ? [pages[safeIdx]] : []);
+  const isEn = HW_LANG === 'en';
+
+  const langBar = `<div class="hw-lang-bar">
+    <div style="font-size:.88rem"><b>لغة شرح مذكرات خط اليد:</b> <span style="color:var(--muted)">${isEn ? 'Mostly English (مع لمسات عربية بسيطة)' : 'عربي + إنجليزي (الوضع الحالي)'}</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="${!isEn ? 'active' : ''}" onclick="setHwLang(${lec.id},${safeIdx},${showAllPages},'bi')">عربي + إنجليزي</button>
+      <button type="button" class="${isEn ? 'active' : ''}" onclick="setHwLang(${lec.id},${safeIdx},${showAllPages},'en')">أغلبه إنجليزي</button>
+    </div>
+  </div>`;
+
+  const lecTabs = `<div class="tabs">
+    ${LECTURES.map(l => `<button type="button" class="${l.id === lec.id ? 'active' : ''}" onclick="showHandwritten(${l.id},0,${showAllPages})">محاضرة ${l.id}</button>`).join('')}
+  </div>`;
+
+  const toolbar = `<div class="hw-toolbar">
+    <div><b>${escapeHtml(lec.ar)}</b> — <span style="color:var(--muted);font-size:.86rem">${pages.length} صفحات مرتبة حسب المحاضرة</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button type="button" onclick="showHandwritten(${lec.id},${safeIdx - 1},false)" ${safeIdx <= 0 || showAllPages ? 'disabled' : ''}>◀ السابق</button>
+      <span class="badge">صفحة ${safeIdx + 1} / ${pages.length}</span>
+      <button type="button" onclick="showHandwritten(${lec.id},${safeIdx + 1},false)" ${safeIdx >= pages.length - 1 || showAllPages ? 'disabled' : ''}>التالي ▶</button>
+      <button type="button" class="${showAllPages ? 'active' : ''}" onclick="showHandwritten(${lec.id},${safeIdx},${!showAllPages})">${showAllPages ? 'عرض صفحة واحدة' : 'عرض كل صفحات المحاضرة'}</button>
+    </div>
+  </div>`;
+
+  const sheets = visiblePages.map(p => {
+    const pTitle = isEn ? (p.pageTitleEn || p.pageTitle) : p.pageTitle;
+    const pTag = isEn ? (p.tagEn || p.tag) : p.tag;
+    return `
+    <div class="hw-sheet ${isEn ? 'en-mode' : ''}">
+      <div class="hw-title">
+        <span>✍️ Lec ${lec.id}: ${escapeHtml(pTitle)}</span>
+        <span class="badge" style="color:#1e293b;background:#fef08a;border-color:#eab308">${escapeHtml(pTag)}</span>
+      </div>
+      <div class="hw-grid">
+        ${p.boxes.map(b => {
+          const bTitle = isEn ? (b.titleEn || b.title) : b.title;
+          const bItems = isEn ? (b.itemsEn || b.items) : b.items;
+          return `<div class="hw-box ${b.cls}">
+            <h4>${escapeHtml(bTitle)}</h4>
+            <ul>${bItems.map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('view').innerHTML = langBar + lecTabs + toolbar + sheets;
+}
+
+function makeItem(q) {
+  const isObj = (q.type === 'mcq' || q.type === 'tf');
+  const rawOpts = Array.isArray(q.options) && q.options.length ? q.options : ['—'];
+  let opts = rawOpts.map((t, i) => ({ text: t, orig: i }));
+  if (q.type === 'mcq') opts = shuffle(opts);
+  return { q, opts, isObj, isRetry: false };
+}
+
+function startLecture(id) {
+  const qs = QUESTIONS.filter(x => x.lec === id);
+  const extra = qs.filter(x => x.origin === 'lecture');
+  startQuiz(qs, `محاضرة ${id}`, 0, extra);
+}
+
+function startQuiz(list, title, mins = 0, extraQuestions = []) {
+  if (!Array.isArray(list) || !list.length) {
+    setBanner('لا توجد أسئلة في هذا القسم حالياً.');
     return;
   }
-
-  const q = quizQueue[0];
-  const m = state.mastery[q.id] || 0;
-  const isFav = state.favs.includes(q.id);
-  counter.textContent = `${Math.min(quizAnswered, quizTotal)} / ${quizTotal}`;
-  prog.style.width = Math.round((Math.min(quizAnswered, quizTotal) / Math.max(1, quizTotal)) * 100) + "%";
-
-  const letters = ["A","B","C","D"];
-  c.innerHTML = `
-    <div class="q-card">
-      <div class="q-badges">
-        <div class="badge-group">
-          <span class="badge accent">محاضرة ${q.lec}</span>
-          <span class="badge ${q.type === "tf" ? "purple" : ""}">${q.type === "tf" ? "True / False" : "MCQ"}</span>
-          ${state.mistakes.includes(q.id) ? `<span class="badge retry">تثبيت (${Math.min(m,2)}/2)</span>` : ""}
-        </div>
-        <button class="star-btn ${isFav ? "active" : ""}" id="q-star" title="مفضلة">${isFav ? "★" : "☆"}</button>
-      </div>
-      <div class="q-text ltr">${q.q}</div>
-      <div class="options" id="quiz-opts"></div>
-      <div id="quiz-feedback"></div>
-    </div>
-  `;
-
-  document.getElementById("q-star").addEventListener("click", (e) => {
-    if (state.favs.includes(q.id)) state.favs = state.favs.filter(x => x !== q.id);
-    else state.favs.push(q.id);
-    saveState();
-    e.target.classList.toggle("active");
-    e.target.textContent = state.favs.includes(q.id) ? "★" : "☆";
-  });
-
-  const optsEl = document.getElementById("quiz-opts");
-  q.optsShuffled.forEach((opt, i) => {
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.dataset.idx = i;
-    btn.innerHTML = `<span class="opt-key">${letters[i] || ""}</span><span>${opt.text}</span>`;
-    btn.addEventListener("click", () => handleQuizAnswer(q, opt, btn, optsEl));
-    optsEl.appendChild(btn);
-  });
+  setBanner('');
+  stopTimer();
+  Q = { queue: shuffle(list).map(makeItem), idx: 0, title, sec: mins * 60, answered: false, extraQuestions };
+  if (mins > 0) {
+    Q.timer = setInterval(() => {
+      Q.sec--;
+      const el = document.getElementById('tmr');
+      if (el) el.textContent = fmt(Q.sec);
+      if (Q.sec <= 0) {
+        stopTimer();
+        setBanner('انتهى الوقت المحدد للاختبار.');
+      }
+    }, 1000);
+  }
+  renderQ();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function handleQuizAnswer(q, chosen, chosenBtn, optsEl) {
-  const btns = Array.from(optsEl.querySelectorAll("button"));
-  if (btns[0].disabled) return;
-  btns.forEach(b => b.disabled = true);
-
-  let correctText = "";
-  q.optsShuffled.forEach((o, i) => {
-    if (o.isCorrect) { btns[i].classList.add("correct"); correctText = o.text; }
-  });
-
-  const fb = document.getElementById("quiz-feedback");
-  if (chosen.isCorrect) {
-    const newM = (state.mastery[q.id] || 0) + 1;
-    state.mastery[q.id] = newM;
-    if (newM >= 2) state.mistakes = state.mistakes.filter(id => id !== q.id);
-    saveState();
-    quizQueue.shift();
-    quizAnswered++;
-    fb.innerHTML = `
-      <div class="feedback ok">
-        <div class="feedback-title">إجابة صحيحة!</div>
-        <p>${q.exp}</p>
-        <div class="source-badge">${q.src}</div>
-      </div>
-      <div class="actions-row"><button class="btn-primary" id="btn-next-q">السؤال التالي (Enter)</button></div>
-    `;
-  } else {
-    chosenBtn.classList.add("wrong");
-    state.mastery[q.id] = 0;
-    if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
-    saveState();
-    quizQueue.shift();
-    const copy1 = { ...q, optsShuffled: shuffle(q.opts.map((t, i) => ({ text: t, isCorrect: i === q.ans }))) };
-    const copy2 = { ...q, optsShuffled: shuffle(q.opts.map((t, i) => ({ text: t, isCorrect: i === q.ans }))) };
-    quizQueue.splice(Math.min(2, quizQueue.length), 0, copy1);
-    quizQueue.push(copy2);
-    fb.innerHTML = `
-      <div class="feedback bad">
-        <div class="feedback-title">إجابة خاطئة — سيتكرر السؤال مرتين للتثبيت</div>
-        <p><strong>الصحيح:</strong> <span class="ltr">${correctText}</span></p>
-        <p><strong>الشرح:</strong> ${q.exp}</p>
-        <div class="source-badge">${q.src}</div>
-      </div>
-      <div class="actions-row"><button class="btn-primary" id="btn-next-q">فهمت — التالي (Enter)</button></div>
-    `;
-  }
-  document.getElementById("btn-next-q").addEventListener("click", renderCurrentQuestion);
-}
-
-// Keyboard shortcuts
-document.addEventListener("keydown", (e) => {
-  if (document.getElementById("view-quiz").classList.contains("hidden")) return;
-  if (["1","2","3","4"].includes(e.key)) {
-    const idx = Number(e.key) - 1;
-    const btn = document.querySelector(`#quiz-opts button[data-idx="${idx}"]`);
-    if (btn && !btn.disabled) btn.click();
-  } else if (e.key === "Enter") {
-    const next = document.getElementById("btn-next-q");
-    if (next) next.click();
-  }
-});
-
-// =========================================================================
-// ORAL SHEET (10 MCQ, 10 marks, 10 min)
-// =========================================================================
-function startOralSheet() {
-  const qs = shuffle(QUESTIONS.filter(q => q.type === "mcq")).slice(0, 10).map(q => ({
-    ...q, optsShuffled: shuffle(q.opts.map((t, i) => ({ text: t, isCorrect: i === q.ans })))
-  }));
-  const answers = {};
-  document.getElementById("exam-title").textContent = "Oral Sheet (10 درجات)";
-  showView("exam");
-  const body = document.getElementById("exam-body");
-
-  body.innerHTML = `<div id="oral-res"></div>` + qs.map((q, qi) => `
-    <div class="q-card">
-      <div class="q-badges"><div class="badge-group"><span class="badge accent">${qi+1}/10</span><span class="badge">محاضرة ${q.lec}</span></div></div>
-      <div class="q-text ltr">${q.q}</div>
-      <div class="options" data-qidx="${qi}">
-        ${q.optsShuffled.map((o, oi) => `<button class="opt-btn" data-oi="${oi}"><span class="opt-key">${["A","B","C","D"][oi]}</span><span>${o.text}</span></button>`).join("")}
-      </div>
-      <div id="oral-fb-${qi}"></div>
-    </div>
-  `).join("") + `<button class="btn-primary" id="oral-submit" style="width:100%;">تسليم وتصحيح (10 درجات)</button>`;
-
-  body.querySelectorAll(".options").forEach(g => {
-    const qi = Number(g.dataset.qidx);
-    g.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-      answers[qi] = Number(b.dataset.oi);
-      g.querySelectorAll("button").forEach(x => x.classList.remove("selected"));
-      b.classList.add("selected");
-    }));
-  });
-
-  function grade() {
+function renderQ() {
+  Q.answered = false;
+  if (Q.idx >= Q.queue.length) {
     stopTimer();
-    let score = 0;
-    qs.forEach((q, qi) => {
-      const g = body.querySelector(`.options[data-qidx="${qi}"]`);
-      const btns = g.querySelectorAll("button");
-      btns.forEach(b => b.disabled = true);
-      const ci = q.optsShuffled.findIndex(o => o.isCorrect);
-      btns[ci].classList.add("correct");
-      const chosen = answers[qi];
-      if (chosen === ci) score++;
-      else if (chosen !== undefined) btns[chosen].classList.add("wrong");
-      document.getElementById(`oral-fb-${qi}`).innerHTML = `<div class="feedback ${chosen===ci?"ok":"bad"}"><p>${q.exp}</p><div class="source-badge">${q.src}</div></div>`;
-    });
-    document.getElementById("oral-res").innerHTML = `<div class="q-card" style="text-align:center;border-color:var(--accent);"><h2 style="color:var(--accent);">درجتك: ${score} / 10</h2></div>`;
-    document.getElementById("oral-submit").disabled = true;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    let extraHtml = '';
+    if (Q.extraQuestions && Q.extraQuestions.length) {
+      extraHtml = `<div class="card"><h3>أسئلة إضافية مستنبطة من الشرح في هذه المحاضرة</h3><br>` +
+        Q.extraQuestions.map(q => `<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+          <div class="q-text">${escapeHtml(q.q)}</div>
+          <div style="color:var(--ok);direction:ltr;text-align:left">✔ ${escapeHtml(q.options[q.ans] ?? q.options[0] ?? '')}</div>
+          <small style="color:var(--muted)">${escapeHtml(q.src)}</small>
+        </div>`).join('') + `</div>`;
+    }
+    document.getElementById('view').innerHTML = `<div class="card" style="text-align:center">
+      <h2>أنهيت ${escapeHtml(Q.title)}</h2>
+      <p style="color:var(--muted);margin:8px 0">تم تحديث الإتقان وسجل الأخطاء.</p>
+      <button type="button" class="btn-primary" onclick="showHome()">العودة للمحاضرات</button>
+    </div>` + extraHtml;
+    return;
   }
-  document.getElementById("oral-submit").addEventListener("click", grade);
-  startTimer(10, "exam-timer", grade);
-}
-
-// =========================================================================
-// 5 FINAL EXAMS (20 MCQ + 15 T/F = 35 objective + 15 essay = 50 marks)
-// =========================================================================
-function startFinalExam(num) {
-  const mcqs = shuffle(QUESTIONS.filter(q => q.type === "mcq")).slice(0, 20);
-  const tfs = shuffle(QUESTIONS.filter(q => q.type === "tf")).slice(0, 15);
-  const objQs = [...mcqs, ...tfs].map(q => ({
-    ...q, optsShuffled: shuffle(q.opts.map((t, i) => ({ text: t, isCorrect: i === q.ans })))
-  }));
-  const terms = shuffle(ESSAY_BANK.filter(e => e.kind === "term")).slice(0, 5);
-  const reasons = shuffle(ESSAY_BANK.filter(e => e.kind === "reason")).slice(0, 5);
-  const complete = shuffle(ESSAY_BANK.filter(e => e.kind === "complete")).slice(0, 5);
-  const answers = {};
-
-  document.getElementById("exam-title").textContent = `فاينال مقترح ${num} (50 درجة)`;
-  showView("exam");
-  const body = document.getElementById("exam-body");
-
-  let html = `<div id="final-res"></div>
-    <div class="section-title"><span>القسم الأول: 20 MCQ + 15 True/False (35 درجة)</span></div>`;
-
-  objQs.forEach((q, idx) => {
-    html += `
-      <div class="q-card">
-        <div class="q-badges">
-          <div class="badge-group">
-            <span class="badge accent">${idx+1} / 35</span>
-            <span class="badge ${q.type === "tf" ? "purple" : ""}">${q.type === "tf" ? "True / False" : "MCQ"}</span>
-            <span class="badge">محاضرة ${q.lec}</span>
-          </div>
-        </div>
-        <div class="q-text ltr">${q.q}</div>
-        <div class="options" data-qidx="${idx}">
-          ${q.optsShuffled.map((o, oi) => `<button class="opt-btn" data-oi="${oi}"><span class="opt-key">${["A","B","C","D"][oi]}</span><span>${o.text}</span></button>`).join("")}
-        </div>
-        <div id="final-fb-${idx}"></div>
-      </div>
-    `;
-  });
-
-  html += `<div class="section-title"><span>القسم الثاني: الأسئلة المقالية (15 درجة)</span></div>
-    <div class="section-title" style="color:var(--accent);"><span>أ) Scientific Term (5 درجات)</span></div>`;
-  terms.forEach((t, i) => { html += `<div class="essay-card"><div class="ltr"><strong>${i+1}.</strong> ${t.q}</div><div class="essay-ans ltr"><strong>Answer:</strong> ${t.a}</div></div>`; });
-
-  html += `<div class="section-title" style="color:var(--accent);"><span>ب) Give Reason (5 درجات)</span></div>`;
-  reasons.forEach((t, i) => { html += `<div class="essay-card"><div class="ltr"><strong>${i+1}.</strong> ${t.q}</div><div class="essay-ans ltr"><strong>Answer:</strong> ${t.a}</div></div>`; });
-
-  html += `<div class="section-title" style="color:var(--accent);"><span>ج) Complete (5 درجات)</span></div>`;
-  complete.forEach((t, i) => { html += `<div class="essay-card"><div class="ltr"><strong>${i+1}.</strong> ${t.q}</div><div class="essay-ans ltr"><strong>Answer:</strong> ${t.a}</div></div>`; });
-
-  html += `<div class="actions-row" style="margin-top:14px;">
-    <button class="btn-secondary" id="toggle-essay">إظهار / إخفاء إجابات المقالي</button>
-    <button class="btn-primary" id="final-submit">تصحيح الجزء الموضوعي (35 درجة)</button>
-  </div>`;
-  body.innerHTML = html;
-
-  body.querySelectorAll(".options").forEach(g => {
-    const qi = Number(g.dataset.qidx);
-    g.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-      answers[qi] = Number(b.dataset.oi);
-      g.querySelectorAll("button").forEach(x => x.classList.remove("selected"));
-      b.classList.add("selected");
-    }));
-  });
-
-  document.getElementById("toggle-essay").addEventListener("click", () => {
-    body.querySelectorAll(".essay-ans").forEach(el => el.classList.toggle("show"));
-  });
-
-  function gradeFinal() {
-    stopTimer();
-    let score = 0;
-    objQs.forEach((q, qi) => {
-      const g = body.querySelector(`.options[data-qidx="${qi}"]`);
-      const btns = g.querySelectorAll("button");
-      btns.forEach(b => b.disabled = true);
-      const ci = q.optsShuffled.findIndex(o => o.isCorrect);
-      btns[ci].classList.add("correct");
-      const chosen = answers[qi];
-      if (chosen === ci) score++;
-      else if (chosen !== undefined) btns[chosen].classList.add("wrong");
-      document.getElementById(`final-fb-${qi}`).innerHTML = `<div class="feedback ${chosen===ci?"ok":"bad"}"><p>${q.exp}</p><div class="source-badge">${q.src}</div></div>`;
-    });
-    body.querySelectorAll(".essay-ans").forEach(el => el.classList.add("show"));
-    document.getElementById("final-res").innerHTML = `<div class="q-card" style="text-align:center;border-color:var(--accent);">
-      <h2 style="color:var(--accent);">درجة الجزء الموضوعي: ${score} / 35</h2>
-      <p style="color:var(--muted);margin-top:5px;">تم إظهار إجابات المقالي (15 درجة) لتصحيحها لنفسك.</p>
-    </div>`;
-    document.getElementById("final-submit").disabled = true;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-  document.getElementById("final-submit").addEventListener("click", gradeFinal);
-  startTimer(90, "exam-timer", gradeFinal);
-}
-
-// =========================================================================
-// MIND MAPS
-// =========================================================================
-function renderMindMaps() {
-  document.getElementById("mindmaps-body").innerHTML = MIND_MAPS.map(m => `
-    <div class="mm-card">
-      <div class="mm-title">${m.title}</div>
-      <div class="mm-tree">
-        <div class="mm-root">${m.root}</div>
-        <div class="mm-branches">
-          ${m.branches.map(b => `
-            <div class="mm-node">
-              <h4>${b.h}</h4>
-              <ul>${b.items.map(it => `<li>${it}</li>`).join("")}</ul>
-            </div>
-          `).join("")}
-        </div>
-      </div>
+  const item = Q.queue[Q.idx], q = item.q;
+  const typeMap = { mcq: 'اختيار من متعدد', tf: 'صح / خطأ', term: 'مصطلح علمي', complete: 'أكمل', gr: 'علل' };
+  const originBadge = q.origin === 'end'
+    ? `<span class="badge badge-end">من أسئلة آخر المحاضرة</span>`
+    : `<span class="badge badge-lec">مستنبط من الشرح (${escapeHtml(q.src)})</span>`;
+  let html = `
+    <div class="q-head">
+      <span>${escapeHtml(Q.title)} • ${Q.idx + 1} / ${Q.queue.length}</span>
+      <span>${Q.sec > 0 ? `<span class="timer" id="tmr">${fmt(Q.sec)}</span>` : ''}
+        <button type="button" onclick="speak(QUESTIONS.find(x=>x.id===${q.id})?.q || '')" style="padding:3px 8px">🔊</button>
+      </span>
     </div>
-  `).join("");
-}
-
-// =========================================================================
-// SUMMARIES + TTS
-// =========================================================================
-function renderSummaries() {
-  const box = document.getElementById("summaries-body");
-  box.innerHTML = SUMMARIES.map((s, i) => `
-    <div class="sum-card">
-      <div class="sum-head">
-        <h3>${s.title}</h3>
-        <button class="tool-btn" data-tts="${i}">استمع للملخص 🔊</button>
+    <div class="card">
+      <div class="q-head">
+        <span><span class="badge">محاضرة ${q.lec}</span> <span class="badge">${typeMap[q.type] || q.type}</span> ${item.isRetry ? '<span class="badge badge-lec">إعادة متباعدة</span>' : ''}</span>
+        ${originBadge}
       </div>
-      <div class="sum-body"><p>${s.text}</p></div>
-    </div>
-  `).join("");
-
-  box.querySelectorAll("button[data-tts]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) return toast("القراءة الصوتية غير مدعومة في هذا المتصفح");
-      window.speechSynthesis.cancel();
-      const s = SUMMARIES[Number(btn.dataset.tts)];
-      const u = new SpeechSynthesisUtterance(s.text);
-      u.lang = "ar-EG";
-      u.rate = 0.95;
-      window.speechSynthesis.speak(u);
-      toast("جاري قراءة الملخص...");
-    });
-  });
-}
-
-// =========================================================================
-// QUESTION BANK BY TYPE
-// =========================================================================
-let activeTypeFilter = "reason";
-const TYPE_LABELS = [
-  { id: "reason", label: "Give Reason (علل)" },
-  { id: "term", label: "Scientific Term" },
-  { id: "complete", label: "Complete (أكمل)" },
-  { id: "tf", label: "True / False" },
-  { id: "mcq", label: "MCQ" }
-];
-
-function initByType() {
-  const sel = document.getElementById("bytype-lec-filter");
-  sel.innerHTML = `<option value="all">كل المحاضرات</option>` + LECTURES.map(l => `<option value="${l.id}">${l.ar}</option>`).join("");
-  const pills = document.getElementById("type-pills");
-  pills.innerHTML = TYPE_LABELS.map(t => `<button class="fpill ${t.id===activeTypeFilter?"active":""}" data-t="${t.id}">${t.label}</button>`).join("");
-  pills.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    activeTypeFilter = b.dataset.t;
-    pills.querySelectorAll("button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    renderByTypeList();
-  }));
-  renderByTypeList();
-}
-
-function renderByTypeList() {
-  const lec = document.getElementById("bytype-lec-filter").value;
-  const list = document.getElementById("bytype-list");
-  let items = [];
-  if (["reason","term","complete"].includes(activeTypeFilter)) {
-    items = ESSAY_BANK.filter(e => e.kind === activeTypeFilter && (lec === "all" || String(e.lec) === lec))
-      .map(e => ({ lec: e.lec, q: e.q, a: e.a, src: e.src, srcType: e.srcType }));
+      <div class="q-text">${escapeHtml(q.q)}</div>`;
+  if (item.isObj) {
+    html += `<div class="opts">` + item.opts.map((o, i) =>
+      `<button type="button" class="opt" id="opt-${i}" onclick="pickOpt(${i})"><b>${String.fromCharCode(65 + i)})</b> ${escapeHtml(o.text)}</button>`
+    ).join('') + `</div>`;
   } else {
-    items = QUESTIONS.filter(q => q.type === activeTypeFilter && (lec === "all" || String(q.lec) === lec))
-      .map(q => ({ lec: q.lec, q: q.q, a: q.opts[q.ans] + " — " + q.exp, src: q.src, srcType: q.srcType }));
-  }
-
-  list.innerHTML = items.length ? items.map((it, i) => `
-    <div class="essay-card">
-      <div class="q-badges">
-        <div class="badge-group">
-          <span class="badge accent">محاضرة ${it.lec}</span>
-          <span class="badge ${it.srcType==="eol"?"green":"retry"}">${it.srcType==="eol"?"من أسئلة آخر المحاضرة":"مستنبط من الشرح"}</span>
+    const modelAns = q.options[q.ans] ?? q.options[0] ?? '';
+    html += `<button type="button" class="btn-primary" style="width:100%" onclick="this.style.display='none';document.getElementById('ea').style.display='block'">إظهار الإجابة النموذجية</button>
+      <div id="ea" style="display:none">
+        <div class="exp" style="direction:ltr;text-align:left;background:rgba(34,197,94,.16);border-color:var(--ok)"><b>الإجابة:</b> ${escapeHtml(modelAns)}</div>
+        <div class="exp">${escapeHtml(q.exp)}</div>
+        <div class="grid2" style="margin-top:10px">
+          <button type="button" class="btn-bad" onclick="markSelf(false)">لسه، رجّعها بعد شوية</button>
+          <button type="button" class="btn-ok" onclick="markSelf(true)">كنت فاكرها</button>
         </div>
-      </div>
-      <div class="ltr" style="font-weight:700;">${i+1}. ${it.q}</div>
-      <div class="essay-ans show ltr"><strong>Answer:</strong> ${it.a}</div>
-      <div class="source-badge">${it.src}</div>
-    </div>
-  `).join("") : `<div class="essay-card" style="text-align:center;color:var(--muted);">لا توجد أسئلة مطابقة.</div>`;
+      </div>`;
+  }
+  html += `<div id="fb"></div></div>`;
+  document.getElementById('view').innerHTML = html;
 }
 
-// =========================================================================
-// FORMULAS & REVIEW
-// =========================================================================
-function renderFormulas() {
-  document.getElementById("formulas-body").innerHTML = FORMULAS.map(f => `
-    <div class="formula-card">
-      <div style="font-weight:700;font-size:0.88rem;">${f.name}</div>
-      <div class="eq">${f.eq}</div>
-      <span class="badge accent">${f.lec}</span>
-    </div>
-  `).join("");
+function requeue(item) {
+  const copy = makeItem(item.q);
+  copy.isRetry = true;
+  const pos = Math.min(Q.queue.length, Q.idx + 3 + Math.floor(Math.random() * 2));
+  Q.queue.splice(pos, 0, copy);
 }
 
-function initReview(initialQuery = "") {
-  const sel = document.getElementById("review-lec-filter");
-  sel.innerHTML = `<option value="all">كل المحاضرات</option>` + LECTURES.map(l => `<option value="${l.id}">${l.ar}</option>`).join("");
-  document.getElementById("review-search").value = initialQuery;
-  renderReviewList();
-}
-
-function renderReviewList() {
-  const qStr = (document.getElementById("review-search").value || "").toLowerCase().trim();
-  const lec = document.getElementById("review-lec-filter").value;
-  const list = document.getElementById("review-list");
-  const filtered = QUESTIONS.filter(item => {
-    if (lec !== "all" && String(item.lec) !== lec) return false;
-    if (!qStr) return true;
-    return item.q.toLowerCase().includes(qStr) || item.opts[item.ans].toLowerCase().includes(qStr) || item.exp.toLowerCase().includes(qStr);
+function pickOpt(i) {
+  if (Q.answered) return;
+  const item = Q.queue[Q.idx];
+  if (!item || !item.opts[i]) return;
+  Q.answered = true;
+  const q = item.q, picked = item.opts[i], ok = (picked.orig === q.ans);
+  item.opts.forEach((o, idx) => {
+    const b = document.getElementById('opt-' + idx);
+    if (!b) return;
+    if (o.orig === q.ans) b.classList.add('correct');
+    else if (idx === i) b.classList.add('wrong');
   });
-  list.innerHTML = filtered.length ? filtered.map(item => `
-    <div class="essay-card">
-      <div class="q-badges">
-        <div class="badge-group"><span class="badge accent">محاضرة ${item.lec}</span><span class="badge">${item.type==="tf"?"T/F":"MCQ"}</span></div>
-      </div>
-      <div class="ltr" style="font-weight:700;">${item.q}</div>
-      <div class="essay-ans show ltr">✓ ${item.opts[item.ans]}</div>
-      <p style="font-size:0.82rem;color:var(--muted);margin-top:6px;">${item.exp}</p>
-      <div class="source-badge">${item.src}</div>
-    </div>
-  `).join("") : `<div class="essay-card" style="text-align:center;color:var(--muted);">لا توجد نتائج مطابقة.</div>`;
+  if (ok) {
+    S.hits[q.id] = (S.hits[q.id] || 0) + 1;
+    if (S.hits[q.id] >= 2) delete S.wrongs[q.id];
+  } else {
+    S.wrongs[q.id] = (S.wrongs[q.id] || 0) + 1;
+    S.hits[q.id] = 0;
+    requeue(item);
+  }
+  save();
+  const fb = document.getElementById('fb');
+  if (fb) {
+    fb.innerHTML = `
+      <div class="exp"><b>${ok ? 'إجابة صحيحة' : 'إجابة خاطئة — سيتكرر السؤال بعد قليل بتوزيع مختلف للاختيارات'}</b><br>${escapeHtml(q.exp)}<br><small style="color:var(--muted)">${escapeHtml(q.src)}</small></div>
+      <button type="button" class="btn-primary" style="width:100%;margin-top:10px" onclick="Q.idx++;renderQ()">التالي</button>`;
+  }
 }
 
-// =========================================================================
-// EVENTS
-// =========================================================================
-document.getElementById("btn-theme").addEventListener("click", () => { state.light = !state.light; saveState(); applyPrefs(); });
-document.getElementById("btn-font-inc").addEventListener("click", () => { state.fs = Math.min(20, state.fs + 1); saveState(); applyPrefs(); });
-document.getElementById("btn-font-dec").addEventListener("click", () => { state.fs = Math.max(13, state.fs - 1); saveState(); applyPrefs(); });
+function markSelf(ok) {
+  const item = Q.queue[Q.idx];
+  if (!item) return;
+  const q = item.q;
+  if (ok) {
+    S.hits[q.id] = (S.hits[q.id] || 0) + 1;
+    if (S.hits[q.id] >= 2) delete S.wrongs[q.id];
+  } else {
+    S.wrongs[q.id] = (S.wrongs[q.id] || 0) + 1;
+    requeue(item);
+  }
+  save();
+  Q.idx++;
+  renderQ();
+}
 
-document.getElementById("btn-export").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "pc101_progress.json";
-  a.click();
-  toast("تم تصدير التقدم");
-});
-document.getElementById("btn-import").addEventListener("click", () => document.getElementById("import-file").click());
-document.getElementById("import-file").addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const data = JSON.parse(r.result);
-      state = { ...state, ...data };
-      saveState(); applyPrefs(); renderHome();
-      toast("تم استيراد التقدم بنجاح");
-    } catch { toast("ملف غير صالح"); }
-  };
-  r.readAsText(file);
-});
+function showSummaries(mode) {
+  stopTimer();
+  setBanner('');
+  setNav(mode === 'short' ? 'sum' : 'det');
+  document.getElementById('view').innerHTML = LECTURES.map(l => `
+    <div class="card">
+      <div class="q-head"><b>محاضرة ${l.id}: ${l.ar}</b><button type="button" onclick="speak(SUMMARIES['${l.id}']['${mode}'])" style="padding:3px 8px">🔊</button></div>
+      <pre class="sum">${escapeHtml(SUMMARIES[String(l.id)][mode])}</pre>
+    </div>`).join('');
+}
 
-const resetModal = document.getElementById("reset-modal");
-document.getElementById("btn-reset-open").addEventListener("click", () => resetModal.classList.remove("hidden"));
-document.getElementById("btn-reset-cancel").addEventListener("click", () => resetModal.classList.add("hidden"));
-document.getElementById("btn-reset-confirm").addEventListener("click", () => {
-  state.mastery = {}; state.mistakes = []; state.favs = [];
-  saveState(); resetModal.classList.add("hidden"); renderHome();
-  toast("تم تصفير التقدم");
-});
+function showMindmaps() {
+  stopTimer();
+  setBanner('');
+  setNav('mm');
+  const groups = [
+    { t: 'خريطة ذهنية 1: المادة والذرة والروابط (محاضرة 1 – محاضرة 3)', a: 'المادة (4 حالات، SI)', b: 'الذرة والمول والنظائر', c: 'الروابط (أيون، تساهم، H-bond)' },
+    { t: 'خريطة ذهنية 2: الغازات والطيف (محاضرة 4 – محاضرة 5)', a: 'قوانين الغازات وPV=nRT', b: 'دالتون وجراهام', c: 'EMS و UV-Vis و IR' },
+    { t: 'خريطة ذهنية 3: المحاليل والحركية والكهربية (محاضرة 6 – محاضرة 8)', a: 'التركيز والوزن المكافئ', b: 'سرعة التفاعل و K', c: 'الخلايا و SHE ونيرنست' },
+    { t: 'خريطة ذهنية 4: الاتزان والذوبانية (محاضرة 9 – محاضرة 10)', a: 'لو شاتلييه و Buffer', b: 'الأيون المشترك والملح', c: 'الذوبانية والأسموزية' }
+  ];
+  document.getElementById('view').innerHTML = groups.map(g => `
+    <div class="card">
+      <h3 style="color:var(--accent);margin-bottom:6px">${g.t}</h3>
+      <svg class="mm-svg" viewBox="0 0 800 180">
+        <rect x="290" y="62" width="220" height="54" rx="12" fill="#2563eb"/>
+        <text x="400" y="95" fill="#fff" font-size="14" text-anchor="middle" font-family="sans-serif">محور الوحدة</text>
+        <line x1="290" y1="89" x2="210" y2="38" stroke="#60a5fa" stroke-width="2.5"/>
+        <line x1="290" y1="89" x2="210" y2="142" stroke="#60a5fa" stroke-width="2.5"/>
+        <line x1="510" y1="89" x2="590" y2="89" stroke="#60a5fa" stroke-width="2.5"/>
+        <rect x="20" y="14" width="190" height="48" rx="10" fill="#131d33" stroke="#60a5fa"/>
+        <text x="115" y="43" fill="#f8fafc" font-size="12" text-anchor="middle">${g.a}</text>
+        <rect x="20" y="118" width="190" height="48" rx="10" fill="#131d33" stroke="#60a5fa"/>
+        <text x="115" y="147" fill="#f8fafc" font-size="12" text-anchor="middle">${g.b}</text>
+        <rect x="590" y="65" width="190" height="48" rx="10" fill="#131d33" stroke="#60a5fa"/>
+        <text x="685" y="94" fill="#f8fafc" font-size="12" text-anchor="middle">${g.c}</text>
+      </svg>
+    </div>`).join('');
+}
 
-document.getElementById("nav-home").addEventListener("click", () => { renderHome(); showView("home"); });
-document.getElementById("nav-mindmaps").addEventListener("click", () => { renderMindMaps(); showView("mindmaps"); });
-document.getElementById("nav-summaries").addEventListener("click", () => { renderSummaries(); showView("summaries"); });
-document.getElementById("nav-bytype").addEventListener("click", () => { initByType(); showView("bytype"); });
-document.getElementById("nav-formulas").addEventListener("click", () => { renderFormulas(); showView("formulas"); });
-document.getElementById("nav-review").addEventListener("click", () => { initReview(""); showView("review"); });
+function showByType(type, origin) {
+  stopTimer();
+  setBanner('');
+  setNav('types');
+  let list = QUESTIONS;
+  if (type !== 'all') list = list.filter(q => q.type === type);
+  if (origin !== 'all') list = list.filter(q => q.origin === origin);
+  const types = [['all', 'الكل'], ['gr', 'علل'], ['term', 'مصطلح علمي'], ['complete', 'أكمل'], ['mcq', 'MCQ'], ['tf', 'صح/خطأ']];
+  const origins = [['all', 'كل المصادر'], ['end', 'أسئلة آخر المحاضرة فقط'], ['lecture', 'مستنبط من الشرح فقط']];
+  document.getElementById('view').innerHTML = `
+    <div class="tabs">${types.map(([k, lbl]) => `<button type="button" class="${type === k ? 'active' : ''}" onclick="showByType('${k}','${origin}')">${lbl}</button>`).join('')}</div>
+    <div class="tabs">${origins.map(([k, lbl]) => `<button type="button" class="${origin === k ? 'active' : ''}" onclick="showByType('${type}','${k}')">${lbl}</button>`).join('')}</div>
+    <div style="color:var(--muted);font-size:.86rem;margin-bottom:8px">عدد الأسئلة المعروضة: <b>${list.length}</b> (محاضرات 1 إلى 10)</div>
+    ${list.map(q => {
+      const showOpts = (q.type === 'mcq' || q.type === 'tf') && Array.isArray(q.options) && q.options.length > 1;
+      const optsHtml = showOpts
+        ? `<div class="opt-list">${q.options.map((opt, idx) => {
+            const isAns = idx === q.ans;
+            return `<div class="opt-item ${isAns ? 'ok-item' : ''}"><b>${String.fromCharCode(65 + idx)})</b> ${escapeHtml(opt)} ${isAns ? '✔' : ''}</div>`;
+          }).join('')}</div>`
+        : `<div style="color:var(--ok);direction:ltr;text-align:left">الإجابة النموذجية: ${escapeHtml(q.options[q.ans] ?? q.options[0] ?? '')}</div>`;
+      return `<div class="card">
+        <div class="q-head">
+          <span><span class="badge">محاضرة ${q.lec}</span> <span class="badge">${q.type}</span></span>
+          <span class="${q.origin === 'end' ? 'badge badge-end' : 'badge badge-lec'}">${q.origin === 'end' ? 'آخر المحاضرة' : 'مستنبط من الشرح'} • ${escapeHtml(q.src)}</span>
+        </div>
+        <div class="q-text">${escapeHtml(q.q)}</div>
+        ${optsHtml}
+        <div style="color:var(--muted);font-size:.86rem;margin-top:6px">${escapeHtml(q.exp)}</div>
+      </div>`;
+    }).join('')}`;
+}
 
-document.getElementById("home-search").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { initReview(e.target.value); showView("review"); }
-});
+function startOral() {
+  setNav('oral');
+  startQuiz(shuffle(QUESTIONS.filter(q => q.type === 'mcq')).slice(0, 10), 'Oral Sheet (10 درجات)', 10);
+}
 
-["quiz-back","exam-back","mm-back","sum-back","bytype-back","form-back","rev-back"].forEach(id => {
-  document.getElementById(id).addEventListener("click", () => { renderHome(); showView("home"); });
-});
+function startMistakes() {
+  setNav('mistakes');
+  startQuiz(QUESTIONS.filter(q => S.wrongs[q.id] > 0), 'أغلاطي');
+}
 
-document.getElementById("btn-oral-sheet").addEventListener("click", startOralSheet);
-document.getElementById("btn-mistakes").addEventListener("click", () => startQuiz("أغلاطي بس", QUESTIONS.filter(q => state.mistakes.includes(q.id))));
-document.getElementById("btn-favs").addEventListener("click", () => startQuiz("الأسئلة المفضلة ⭐", QUESTIONS.filter(q => state.favs.includes(q.id))));
+function showFinals() {
+  stopTimer();
+  setBanner('');
+  setNav('finals');
+  document.getElementById('view').innerHTML = `<div class="card"><h3>نماذج الفاينال المقترحة (50 درجة • 90 دقيقة)</h3><br><div class="grid2">` +
+    [1, 2, 3, 4, 5].map(n => `<button type="button" class="btn-primary" onclick="startFinal(${n})">نموذج فاينال ${n}</button>`).join('') + `</div></div>`;
+}
 
-document.getElementById("bytype-lec-filter").addEventListener("change", renderByTypeList);
-document.getElementById("review-search").addEventListener("input", renderReviewList);
-document.getElementById("review-lec-filter").addEventListener("change", renderReviewList);
+function startFinal(n) {
+  const mcqs = shuffle(QUESTIONS.filter(q => q.type === 'mcq')).slice(0, 20);
+  const tfs = shuffle(QUESTIONS.filter(q => q.type === 'tf')).slice(0, 15);
+  const essays = shuffle(QUESTIONS.filter(q => ['term', 'complete', 'gr'].includes(q.type))).slice(0, 15);
+  startQuiz([...mcqs, ...tfs, ...essays], `نموذج فاينال #${n}`, 90);
+}
 
-applyPrefs();
-renderHome();
+showHome();
 </script>
 </body>
 </html>
