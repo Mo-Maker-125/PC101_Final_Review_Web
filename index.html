@@ -48,6 +48,59 @@ pre.sum{white-space:pre-wrap;font-family:inherit;line-height:1.75;font-size:.94r
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .timer{color:var(--warn);font-weight:800}
 .msg-banner{padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.16);border:1px solid var(--warn);color:#fde68a;margin-bottom:10px;font-size:.9rem}
+
+/* Handwritten Notebook Style */
+.hw-sheet{
+  background:#fffdf7;
+  color:#1e293b;
+  border:2px solid #cbd5e1;
+  border-right:6px solid #ef4444;
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:14px;
+  background-image:repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(59,130,246,.14) 32px);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.hw-title{
+  font-family:'Segoe Print','Comic Sans MS',cursive,sans-serif;
+  font-size:1.18rem;
+  font-weight:800;
+  color:#1d4ed8;
+  border-bottom:2px dashed #93c5fd;
+  padding-bottom:6px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.hw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.hw-box{
+  background:rgba(255,255,255,.92);
+  border:1.5px solid #94a3b8;
+  border-radius:12px;
+  padding:10px 12px;
+  font-family:'Segoe Print','Comic Sans MS',cursive,sans-serif;
+  font-size:.92rem;
+}
+.hw-box.blue{border-color:#2563eb;border-top:4px solid #2563eb}
+.hw-box.red{border-color:#dc2626;border-top:4px solid #dc2626}
+.hw-box.green{border-color:#16a34a;border-top:4px solid #16a34a}
+.hw-box.purple{border-color:#7c3aed;border-top:4px solid #7c3aed}
+.hw-box.amber{border-color:#d97706;border-top:4px solid #d97706}
+.hw-box h4{margin-bottom:6px;font-size:.98rem}
+.hw-box.blue h4{color:#1d4ed8}
+.hw-box.red h4{color:#b91c1c}
+.hw-box.green h4{color:#15803d}
+.hw-box.purple h4{color:#6d28d9}
+.hw-box.amber h4{color:#b45309}
+.hw-box ul{padding-right:18px;direction:rtl}
+.hw-box li{margin-bottom:4px}
+.ltr-code{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:700;color:#0f172a}
+.opt-list{margin-top:8px;display:flex;flex-direction:column;gap:5px;direction:ltr;text-align:left}
+.opt-item{padding:6px 10px;border-radius:8px;background:var(--card2);border:1px solid var(--border);font-size:.9rem}
+.opt-item.ok-item{background:rgba(34,197,94,.2);border-color:var(--ok);color:#bbf7d0;font-weight:700}
 </style>
 </head>
 <body>
@@ -62,6 +115,7 @@ pre.sum{white-space:pre-wrap;font-family:inherit;line-height:1.75;font-size:.94r
 
   <div class="nav-strip" id="nav">
     <button type="button" id="nav-home" class="active" onclick="showHome()">المحاضرات</button>
+    <button type="button" id="nav-hw" onclick="showHandwritten('all')">مذكرات خط اليد</button>
     <button type="button" id="nav-sum" onclick="showSummaries('short')">ملخص إجمالي</button>
     <button type="button" id="nav-det" onclick="showSummaries('detailed')">ملخص تفصيلي</button>
     <button type="button" id="nav-mm" onclick="showMindmaps()">الخرائط الذهنية</button>
@@ -88,6 +142,99 @@ const LECTURES = [
   {id:9, title:"Chemical Equilibrium in Aqueous Solutions", ar:"الاتزان الكيميائي في المحاليل المائية"},
   {id:10, title:"Solubility & Osmosis", ar:"الذوبانية والأسموزية"}
 ];
+
+const HANDWRITTEN_NOTES = {
+  1: {
+    tag: "قلم أزرق + أحمر + أخضر",
+    boxes: [
+      {cls:"blue", title:"Matter & States", items:["Mass + Volume", "Solid (fixed shape/vol, vibrate)", "Liquid (fixed vol, no fixed shape)", "Gas (compressible, random)", "Plasma (ionized gas: Lightning, Aurora)"]},
+      {cls:"red", title:"Water & Phase Changes", items:["Water ❌ direct plasma (breaks H₂O)", "Sublimation: Solid → Gas (Dry ice, Iodine)", "Deposition: Gas → Solid (Frost)"]},
+      {cls:"green", title:"Properties", items:["Physical: Extensive (m, V) | Intensive (ρ, color, m.p, b.p)", "Chemical: ΔHc, Stability, Hydrolysis, Corrosion (rust)"]},
+      {cls:"purple", title:"SI & Prefixes", items:["7 SI: m, kg, s, K, A, mol, cd", "k=10³, d=10⁻¹, c=10⁻², m=10⁻³, μ=10⁻⁶, n=10⁻⁹, p=10⁻¹²"]}
+    ]
+  },
+  2: {
+    tag: "دفتر المراجعة السريعة",
+    boxes: [
+      {cls:"blue", title:"Density & Water Anomaly", items:["ρ = m / V (↑P → ↑ρ, ↑T → ↓ρ)", "Ice floats: expands ~9% on freezing → lower ρ"]},
+      {cls:"green", title:"Atom & Ions", items:["Nucleus: Protons (+) + Neutrons (0) = Nucleons", "Na⁺: Protons > Electrons", "Zwitterion: + and - charges (amino acids)"]},
+      {cls:"amber", title:"Matter Classification", items:["Element: 1 atom type", "Compound: chemical fixed ratio (H₂O 1:8)", "Mixture: physical (Air, Sand+H₂O)"]},
+      {cls:"red", title:"Isotopes & Isomers", items:["Isotopes: same Z, different N | Half-life t½", "Isomers: same formula, different orientation"]}
+    ]
+  },
+  3: {
+    tag: "مستوحى من ملف Lec 3 المصور",
+    boxes: [
+      {cls:"blue", title:"(1) Ionic & (2) Covalent", items:["Ionic: metal + non-metal, crystal lattice, high m.p/b.p, hard/brittle", "Covalent: sharing e⁻ (Single, Double O=O, Triple N≡N)", "Strength: Triple > Double > Single | Length: Single > Double > Triple"]},
+      {cls:"green", title:"(3) Metallic & Alloys", items:["Sea of electrons → conductivity, malleability, ductility", "Substitutional: Bronze (Cu+Sn), Brass (Cu+Zn)", "Interstitial: Steel (Fe+C)"]},
+      {cls:"purple", title:"(4) Coordinate Bond", items:["One-way bond: Donor → Acceptor", "Lewis Base (donor): NH₃, H₂O", "Lewis Acid (acceptor): H⁺, AlCl₃, BF₃"]},
+      {cls:"red", title:"(5) Hydrogen Bond (---)", items:["H with electronegative small atom (F, O, N, S)", "Strength: Ionic > Covalent > HB", "Intramolecular > Intermolecular (b.p & m.p)"]}
+    ]
+  },
+  4: {
+    tag: "قوانين الغازات بخط اليد",
+    boxes: [
+      {cls:"blue", title:"4 Variables & Units", items:["V (L), n (mol = 6.02×10²³)", "T (K) = °C + 273", "1 atm = 760 torr = 101.325 kPa"]},
+      {cls:"green", title:"Gas Laws", items:["Boyle (T,n const): P₁V₁ = P₂V₂ (balloon)", "Charles (P,n const): V₁/T₁ = V₂/T₂ (hot air)", "Amonton (V,n const): P₁/T₁ = P₂/T₂ (aerosol)", "Avogadro: V ∝ n | STP: 22.4 L"]},
+      {cls:"amber", title:"Ideal Gas & Dalton", items:["PV = nRT (R = 0.0821) | d = P·M.wt / RT", "Dalton: Pₜ = ΣPᵢ , P₁ = Pₜ X₁"]},
+      {cls:"red", title:"Real Gas & Graham", items:["Deviation: High P & Low T", "Graham: R₁/R₂ = √(M₂/M₁) | Effusion = pinholes"]}
+    ]
+  },
+  5: {
+    tag: "الطيف والمطيافية",
+    boxes: [
+      {cls:"blue", title:"EMS Order", items:["Radio → Microwave → IR → Vis (400–800nm) → UV (200–400nm) → X-ray → Gamma", "Gamma: shortest λ, highest E"]},
+      {cls:"purple", title:"Equations", items:["c = λν (3×10⁸ m/s)", "E = hν = hc/λ (h = 6.63×10⁻³⁴)", "1 eV = 1.6×10⁻¹⁹ J | ν̄ = 1/λ"]},
+      {cls:"amber", title:"Photoelectric & UV", items:["ν > ν₀ or λ < λ₀ for emission", "UV-A: dermis | UV-B: Vit D | UV-C: shortest"]},
+      {cls:"green", title:"IR Regions", items:["Bond vibrations & structure", "Near-IR (14000–4000), Mid-IR (4000–400), Far-IR (400–10 cm⁻¹)"]}
+    ]
+  },
+  6: {
+    tag: "المحاليل والتركيز والأكسدة",
+    boxes: [
+      {cls:"blue", title:"Electrolytes", items:["Strong: HCl, H₂SO₄, HNO₃, NaOH, salts", "Weak: CH₃COOH, HCN, H₃BO₃, NH₄OH", "Non: sugars, glycerol"]},
+      {cls:"green", title:"Concentration & Eq.Wt", items:["w/w%, v/v%, w/v%, ppm, ppb | M, N, F, m", "Acid/Base: M.wt/H⁺(OH⁻) | Salt: M.wt/(n×valence)", "Redox: M.wt / e⁻ transferred"]},
+      {cls:"amber", title:"Ionic Reactions", items:["H₂O, weak electrolyte, ppt, gas, complex", "Na⁺, K⁺, NH₄⁺ rarely form complexes"]},
+      {cls:"red", title:"Redox & Balancing", items:["O in peroxides = -1 | H in hydrides = -1", "Molecular: atoms | Ionic: atoms + charge"]}
+    ]
+  },
+  7: {
+    tag: "الحركية والاتزان",
+    boxes: [
+      {cls:"blue", title:"Reaction Rate", items:["Ionic (no valence change) > Molecular", "+10°C ≈ ×2 rate"]},
+      {cls:"green", title:"Factors", items:["T, Catalyst (↓Ea), Conc., Pressure, Surface area", "Rate = k[A]ᵐ[B]ⁿ (experimental)"]},
+      {cls:"purple", title:"Equilibrium K", items:["K = Kf / Kr = [C][D]/[A][B]", "↑K → more complete | Temp changes K"]},
+      {cls:"amber", title:"Catalyst & K", items:["Catalyst does NOT change K", "Independent of initial conc. at const T"]}
+    ]
+  },
+  8: {
+    tag: "الخلايا الكهروكيميائية",
+    boxes: [
+      {cls:"blue", title:"Galvanic vs Electrolytic", items:["Galvanic: chemical → electrical (Anode -, Cathode +)", "Electrolytic: electrical → chemical", "Ecell = Ecathode - Eanode"]},
+      {cls:"green", title:"Salt Bridge & SHE", items:["Salt bridge: completes circuit & prevents charge buildup", "SHE: E° = 0.00 V (1 atm, 298 K, 1 M H⁺)"]},
+      {cls:"red", title:"Electrochemical Series", items:["More +E° → stronger oxidant (right/cathode)", "More -E° → stronger reductant (left/anode)"]},
+      {cls:"purple", title:"Nernst Equation", items:["E = E° + (0.0591/n) log([ox]/[red])", "Primary (irreversible) vs Secondary (reversible)"]}
+    ]
+  },
+  9: {
+    tag: "الاتزان والمحاليل المنظمة",
+    boxes: [
+      {cls:"blue", title:"Le Chatelier", items:["↑T → endothermic | ↑P → fewer gas moles", "Catalyst: no shift", "Kw = 10⁻¹⁴ (25°C) | pH = -log[H⁺]"]},
+      {cls:"green", title:"Buffers", items:["Acidic: weak acid + salt | Basic: weak base + salt", "pH = pKa + log([salt]/[acid])", "Blood pH: 7.35–7.45 | Tears: high capacity"]},
+      {cls:"amber", title:"Ionization Factors", items:["Common ion: ↓ ionization", "Salt effect: ↑ ionization", "Neutralization: shifts right"]},
+      {cls:"red", title:"Acid-Base Theories", items:["Arrhenius: H⁺/OH⁻ (limited)", "Brønsted-Lowry: H⁺ donor / acceptor"]}
+    ]
+  },
+  10: {
+    tag: "الذوبانية والأسموزية",
+    boxes: [
+      {cls:"blue", title:"Solubility & Salts", items:["Strong+Strong: neutral | Strong acid+Weak base: acidic", "Strong base+Weak acid: basic"]},
+      {cls:"green", title:"T & P Effects", items:["Endothermic solid: ↑T → ↑solubility", "Gas: ↑T → ↓solubility | Henry: P = Kh·C", "Like dissolves like"]},
+      {cls:"red", title:"Osmosis & Tonicity", items:["Hypertonic → cell shrinks", "Hypotonic → cell swells", "Isotonic → no net change"]},
+      {cls:"purple", title:"ΔH Energy", items:["Endothermic: ΔH +ve (reactants < products)", "Exothermic: ΔH -ve (reactants > products)"]}
+    ]
+  }
+};
 
 const SUMMARIES = {
   "1": {
@@ -377,7 +524,10 @@ function showHome() {
         const ok = qs.filter(x => (S.hits[x.id] || 0) >= 2).length;
         return `<div class="lec-card" onclick="startLecture(${l.id})">
           <div><b>محاضرة ${l.id}: ${l.ar}</b><br><small style="color:var(--muted)">${escapeHtml(l.title)} • ${qs.length} سؤال</small></div>
-          <b style="color:var(--accent)">${ok} / ${qs.length}</b>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" onclick="event.stopPropagation();showHandwritten(${l.id})" style="padding:4px 8px;font-size:.78rem">✍️ خط اليد</button>
+            <b style="color:var(--accent)">${ok} / ${qs.length}</b>
+          </div>
         </div>`;
       }).join('')}
       <div class="lec-card" style="border-color:var(--accent)" onclick="startQuiz(QUESTIONS,'كل الأسئلة ملخبطة')">
@@ -385,6 +535,34 @@ function showHome() {
         <b style="color:var(--accent)">${QUESTIONS.length}</b>
       </div>
     </div>`;
+}
+
+function showHandwritten(lecId) {
+  stopTimer();
+  setBanner('');
+  setNav('hw');
+  const list = lecId === 'all' ? LECTURES : LECTURES.filter(l => l.id === lecId);
+  const tabs = `<div class="tabs">
+    <button type="button" class="${lecId === 'all' ? 'active' : ''}" onclick="showHandwritten('all')">الكل (1–10)</button>
+    ${LECTURES.map(l => `<button type="button" class="${lecId === l.id ? 'active' : ''}" onclick="showHandwritten(${l.id})">محاضرة ${l.id}</button>`).join('')}
+  </div>`;
+  const sheets = list.map(l => {
+    const note = HANDWRITTEN_NOTES[l.id];
+    if (!note) return '';
+    return `<div class="hw-sheet">
+      <div class="hw-title">
+        <span>✍️ محاضرة ${l.id}: ${escapeHtml(l.ar)} — <span class="ltr-code">${escapeHtml(l.title)}</span></span>
+        <span class="badge" style="color:#1e293b;background:#fef08a;border-color:#eab308">${escapeHtml(note.tag)}</span>
+      </div>
+      <div class="hw-grid">
+        ${note.boxes.map(b => `<div class="hw-box ${b.cls}">
+          <h4>${escapeHtml(b.title)}</h4>
+          <ul>${b.items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('view').innerHTML = tabs + sheets;
 }
 
 function makeItem(q) {
@@ -586,15 +764,25 @@ function showByType(type, origin) {
   document.getElementById('view').innerHTML = `
     <div class="tabs">${types.map(([k, lbl]) => `<button type="button" class="${type === k ? 'active' : ''}" onclick="showByType('${k}','${origin}')">${lbl}</button>`).join('')}</div>
     <div class="tabs">${origins.map(([k, lbl]) => `<button type="button" class="${origin === k ? 'active' : ''}" onclick="showByType('${type}','${k}')">${lbl}</button>`).join('')}</div>
-    ${list.map(q => `<div class="card">
-      <div class="q-head">
-        <span><span class="badge">محاضرة ${q.lec}</span> <span class="badge">${q.type}</span></span>
-        <span class="${q.origin === 'end' ? 'badge badge-end' : 'badge badge-lec'}">${q.origin === 'end' ? 'آخر المحاضرة' : 'مستنبط من الشرح'} • ${escapeHtml(q.src)}</span>
-      </div>
-      <div class="q-text">${escapeHtml(q.q)}</div>
-      <div style="color:var(--ok);direction:ltr;text-align:left">الإجابة النموذجية: ${escapeHtml(q.options[q.ans] ?? q.options[0] ?? '')}</div>
-      <div style="color:var(--muted);font-size:.86rem;margin-top:4px">${escapeHtml(q.exp)}</div>
-    </div>`).join('')}`;
+    <div style="color:var(--muted);font-size:.86rem;margin-bottom:8px">عدد الأسئلة المعروضة: <b>${list.length}</b> (محاضرات 1 إلى 10)</div>
+    ${list.map(q => {
+      const showOpts = (q.type === 'mcq' || q.type === 'tf') && Array.isArray(q.options) && q.options.length > 1;
+      const optsHtml = showOpts
+        ? `<div class="opt-list">${q.options.map((opt, idx) => {
+            const isAns = idx === q.ans;
+            return `<div class="opt-item ${isAns ? 'ok-item' : ''}"><b>${String.fromCharCode(65 + idx)})</b> ${escapeHtml(opt)} ${isAns ? '✔' : ''}</div>`;
+          }).join('')}</div>`
+        : `<div style="color:var(--ok);direction:ltr;text-align:left">الإجابة النموذجية: ${escapeHtml(q.options[q.ans] ?? q.options[0] ?? '')}</div>`;
+      return `<div class="card">
+        <div class="q-head">
+          <span><span class="badge">محاضرة ${q.lec}</span> <span class="badge">${q.type}</span></span>
+          <span class="${q.origin === 'end' ? 'badge badge-end' : 'badge badge-lec'}">${q.origin === 'end' ? 'آخر المحاضرة' : 'مستنبط من الشرح'} • ${escapeHtml(q.src)}</span>
+        </div>
+        <div class="q-text">${escapeHtml(q.q)}</div>
+        ${optsHtml}
+        <div style="color:var(--muted);font-size:.86rem;margin-top:6px">${escapeHtml(q.exp)}</div>
+      </div>`;
+    }).join('')}`;
 }
 
 function startOral() {
