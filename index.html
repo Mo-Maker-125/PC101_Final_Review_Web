@@ -1123,6 +1123,18 @@ function shuffle(a) {
   return r;
 }
 
+function seededShuffle(arr, seed) {
+  const r = arr.slice();
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  for (let i = r.length - 1; i > 0; i--) {
+    s = (s * 16807) % 2147483647;
+    const j = s % (i + 1);
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
 function speak(t) {
   if (!('speechSynthesis' in window)) return;
   try {
@@ -1468,19 +1480,56 @@ function startMistakes() {
   startQuiz(QUESTIONS.filter(q => S.wrongs[q.id] > 0), 'أغلاطي');
 }
 
+// تقسيم صارم بدون أي تكرار بين النماذج الخمسة (Disjoint Partition)
+function buildDisjointFinalModels() {
+  const models = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  const buckets = {
+    mcq: seededShuffle(QUESTIONS.filter(q => q.type === 'mcq'), 101),
+    tf: seededShuffle(QUESTIONS.filter(q => q.type === 'tf'), 202),
+    essay: seededShuffle(QUESTIONS.filter(q => ['term', 'complete', 'gr'].includes(q.type)), 303)
+  };
+  ['mcq', 'tf', 'essay'].forEach(cat => {
+    buckets[cat].forEach((q, idx) => {
+      const modelNum = (idx % 5) + 1;
+      models[modelNum].push(q);
+    });
+  });
+  [1, 2, 3, 4, 5].forEach(n => {
+    models[n] = seededShuffle(models[n], 500 + n * 19);
+  });
+  return models;
+}
+
+const FINAL_MODELS = buildDisjointFinalModels();
+
 function showFinals() {
   stopTimer();
   setBanner('');
   setNav('finals');
-  document.getElementById('view').innerHTML = `<div class="card"><h3>نماذج الفاينال المقترحة (50 درجة • 90 دقيقة)</h3><br><div class="grid2">` +
-    [1, 2, 3, 4, 5].map(n => `<button type="button" class="btn-primary" onclick="startFinal(${n})">نموذج فاينال ${n}</button>`).join('') + `</div></div>`;
+  const flatIds = Object.values(FINAL_MODELS).flat().map(q => q.id);
+  const uniqueCount = new Set(flatIds).size;
+  const zeroOverlap = uniqueCount === flatIds.length;
+  document.getElementById('view').innerHTML = `
+    <div class="card">
+      <h3>نماذج الفاينال الـ 5 (منفصلة تمامًا بلا تكرار • 90 دقيقة)</h3>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:4px">
+        إجمالي الأسئلة الموزعة: <b>${uniqueCount}</b> / ${QUESTIONS.length} • حالة التداخل: <b>${zeroOverlap ? 'صفر تكرار بين النماذج' : 'يوجد تكرار'}</b>
+      </p>
+      <br>
+      <div class="grid2">` +
+    [1, 2, 3, 4, 5].map(n => {
+      const list = FINAL_MODELS[n] || [];
+      return `<button type="button" class="btn-primary" onclick="startFinal(${n})">نموذج فاينال ${n} (${list.length} سؤال)</button>`;
+    }).join('') + `</div></div>`;
 }
 
 function startFinal(n) {
-  const mcqs = shuffle(QUESTIONS.filter(q => q.type === 'mcq')).slice(0, 20);
-  const tfs = shuffle(QUESTIONS.filter(q => q.type === 'tf')).slice(0, 15);
-  const essays = shuffle(QUESTIONS.filter(q => ['term', 'complete', 'gr'].includes(q.type))).slice(0, 15);
-  startQuiz([...mcqs, ...tfs, ...essays], `نموذج فاينال #${n}`, 90);
+  const list = FINAL_MODELS[n];
+  if (!list || !list.length) {
+    setBanner('النموذج غير متاح.');
+    return;
+  }
+  startQuiz(list, `نموذج فاينال #${n} (منفصل)`, 90);
 }
 
 showHome();
