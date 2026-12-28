@@ -133,6 +133,7 @@ pre.sum{white-space:pre-wrap;font-family:inherit;line-height:1.75;font-size:.94r
     <button type="button" id="nav-types" onclick="showByType('all','all','all')">الأسئلة بالنوع</button>
     <button type="button" id="nav-oral" onclick="startOral()">Oral Sheet</button>
     <button type="button" id="nav-finals" onclick="showFinals()">نماذج الفاينال (5)</button>
+    <button type="button" id="nav-quizes" onclick="showQuizes()">Quizes</button>
     <button type="button" id="nav-mistakes" onclick="startMistakes()">أغلاطي</button>
   </div>
 
@@ -1106,6 +1107,110 @@ const QUESTIONS = [
   {id:93,lec:10,type:"complete",q:"Henry's law formula is _____.",options:["P = Kh C"],ans:0,exp:"قانون هنري.",origin:"lecture",src:"من الشرح - ص 9"}
 ];
 
+const QUIZZES = [
+  {
+    id: "q1_g1",
+    title: "Quiz No.1 [Group 1]",
+    date: "30/10/2022",
+    mins: 15,
+    questions: [
+      {id:"q1g1_1",lec:1,type:"complete",q:"Examples of physical properties are _____.",options:["Mass, volume, color, melting point, boiling point, density (any three answers)"],ans:0,exp:"خواص فيزيائية لا تغير هوية المادة.",src:"Quiz No.1 [Group 1]"},
+      {id:"q1g1_2",lec:2,type:"complete",q:"_____ is the mass in grams of one mole of the substance.",options:["Molar mass"],ans:0,exp:"الكتلة المولية بوحدة g/mol.",src:"Quiz No.1 [Group 1]"},
+      {id:"q1g1_3",lec:3,type:"complete",q:"_____ is the hydrogen bond formed within the same molecule.",options:["Intramolecular hydrogen bond"],ans:0,exp:"رابطة هيدروجينية داخلية.",src:"Quiz No.1 [Group 1]"},
+      {id:"q1g1_4",lec:1,type:"complete",q:"_____ is the unit of primary dimension named amount of light.",options:["Candela"],ans:0,exp:"وحدة شدة الإضاءة في النظام الدولي.",src:"Quiz No.1 [Group 1]"},
+      {id:"q1g1_5",lec:3,type:"tf",q:"The triple covalent bond is longer than the hydrogen bond.",options:["True","False"],ans:1,exp:"التصحيح: shorter (الرابطة التساهمية الثلاثية أقصر من الهيدروجينية).",src:"Quiz No.1 [Group 1]"},
+      {id:"q1g1_6",lec:3,type:"tf",q:"The molecular formula is the simplest ratio of atoms in the molecule.",options:["True","False"],ans:1,exp:"التصحيح: empirical formula (الصيغة الأولية هي أبسط نسبة).",src:"Quiz No.1 [Group 1]"}
+    ]
+  },
+  {
+    id: "q1_g2",
+    title: "Quiz No.1 [Group 2]",
+    date: "1/11/2022",
+    mins: 15,
+    questions: [
+      {id:"q1g2_1",lec:1,type:"complete",q:"Examples of plasma are _____.",options:["Lightning, Aurora, solar wind, nuclear fireball, fluorescent light (any three answers)"],ans:0,exp:"أمثلة الحالة الرابعة للمادة (البلازما).",src:"Quiz No.1 [Group 2]"},
+      {id:"q1g2_2",lec:3,type:"complete",q:"A bond forms between Lewis acid and Lewis base is _____.",options:["Co-ordinate bond"],ans:0,exp:"الرابطة التناسقية.",src:"Quiz No.1 [Group 2]"},
+      {id:"q1g2_3",lec:3,type:"complete",q:"_____ is the hydrogen bond formed between two molecules.",options:["Intermolecular hydrogen bond"],ans:0,exp:"رابطة هيدروجينية بينية.",src:"Quiz No.1 [Group 2]"},
+      {id:"q1g2_4",lec:2,type:"complete",q:"Molecules with the same molecular formula but different orientation are called _____.",options:["Isomers"],ans:0,exp:"الأيزوميرات.",src:"Quiz No.1 [Group 2]"},
+      {id:"q1g2_5",lec:2,type:"tf",q:"Water is a mixture containing different elements.",options:["True","False"],ans:1,exp:"التصحيح: compound (الماء مركب وليس مخلوطًا).",src:"Quiz No.1 [Group 2]"},
+      {id:"q1g2_6",lec:1,type:"tf",q:"Matter of liquid state has a fixed shape but no fixed volume.",options:["True","False"],ans:1,exp:"التصحيح: no fixed shape, fixed volume (السائل حجمه ثابت وشكله متغير).",src:"Quiz No.1 [Group 2]"}
+    ]
+  },
+  {
+    id: "midterm_2022",
+    title: "Mid-Term Exam",
+    date: "14/11/2022",
+    mins: 15,
+    questions: [
+      {id:"mt_a",lec:3,type:"term",q:"A mixture of two metals different in their atomic size.",options:["Interstitial alloy"],ans:0,exp:"سبيكة بينية.",src:"Mid-Term Exam"},
+      {id:"mt_b",lec:3,type:"term",q:"A formula describes the position of atoms in the space.",options:["Structural formula"],ans:0,exp:"الصيغة البنائية.",src:"Mid-Term Exam"},
+      {id:"mt_c",lec:2,type:"term",q:"The time that taken by half concentration of isotope to decay to more stable form.",options:["Half-life of isotope"],ans:0,exp:"عمر النصف للنظير.",src:"Mid-Term Exam"},
+      {id:"mt_d",lec:6,type:"term",q:"A substance that partially dissociated when dispersed in water.",options:["Weak electrolyte"],ans:0,exp:"إلكتروليت ضعيف.",src:"Mid-Term Exam"},
+      {id:"mt_e",lec:6,type:"term",q:"Reactions which occur due to transfer of electrons from substance to another.",options:["Redox reactions"],ans:0,exp:"تفاعلات الأكسدة والاختزال.",src:"Mid-Term Exam"},
+      {id:"mt_ii",lec:5,type:"complete",q:"What is the photon energy in eV of UV-radiation with a wavelength of 230 nm?",options:["E = hc/λ = 8.65×10⁻¹⁹ J ≈ 5.4 eV (model answer: 5.4 eV / 1.6×10⁻¹⁹ J)"],ans:0,exp:"E = (6.63×10⁻³⁴ × 3×10⁸) / (230×10⁻⁹) = 8.65×10⁻¹⁹ J ≈ 5.4 eV.",src:"Mid-Term Exam"},
+      {id:"mt_gr1",lec:3,type:"gr",q:"Give reason: Metals are good conductors of electricity.",options:["Because of the delocalized nature of electrons (sea of electrons) that move freely around positive metal ions."],ans:0,exp:"بحر الإلكترونات الحرة.",src:"Mid-Term Exam"},
+      {id:"mt_gr2",lec:5,type:"gr",q:"Give reason: Radio waves have the lowest energy over the electromagnetic radiations.",options:["By E = hν = hc/λ, energy is inversely proportional to wavelength, and radio waves have the longest wavelength."],ans:0,exp:"علاقة عكسية بين الطاقة والطول الموجي.",src:"Mid-Term Exam"},
+      {id:"mt_gr3",lec:1,type:"gr",q:"Give reason: Liquid matter has fixed volume and no fixed shape.",options:["Fixed volume is due to intermolecular attraction forces, while no fixed shape is due to spaces allowing particles to move."],ans:0,exp:"قوى التجاذب وحركة الجسيمات.",src:"Mid-Term Exam"}
+    ]
+  },
+  {
+    id: "q3_g1",
+    title: "Quiz No.3 [Group 1]",
+    date: "18/11/2022",
+    mins: 15,
+    questions: [
+      {id:"q3g1_1",lec:9,type:"term",q:"A substance capable of producing hydrogen ions in water solution.",options:["Acid"],ans:0,exp:"الحمض.",src:"Quiz No.3 [Group 1]"},
+      {id:"q3g1_2",lec:9,type:"term",q:"Reactions that represented by a double arrow.",options:["Reversible reactions"],ans:0,exp:"التفاعلات العكسية.",src:"Quiz No.3 [Group 1]"},
+      {id:"q3g1_3",lec:9,type:"term",q:"The reaction in which a water molecule donates one of its protons to a neighboring water molecule.",options:["Self ionization"],ans:0,exp:"التأين الذاتي للماء.",src:"Quiz No.3 [Group 1]"},
+      {id:"q3g1_4",lec:9,type:"term",q:"An effect that decreases the ionization of the weak electrolyte.",options:["Common ion effect"],ans:0,exp:"تأثير الأيون المشترك.",src:"Quiz No.3 [Group 1]"},
+      {id:"q3g1_5",lec:7,type:"tf",q:"By decreasing the surface area of the reactants, the reaction rate is increased.",options:["True","False"],ans:1,exp:"التصحيح: decreased (تقليل مساحة السطح يقلل سرعة التفاعل).",src:"Quiz No.3 [Group 1]"},
+      {id:"q3g1_6",lec:7,type:"tf",q:"The equilibrium constant increases with increasing the original concentrations of the reactants.",options:["True","False"],ans:1,exp:"التصحيح: independent (ثابت الاتزان لا يعتمد على التركيز الابتدائي).",src:"Quiz No.3 [Group 1]"}
+    ]
+  },
+  {
+    id: "q3_g2",
+    title: "Quiz No.3 [Group 2]",
+    date: "20/11/2022",
+    mins: 15,
+    questions: [
+      {id:"q3g2_1",lec:9,type:"term",q:"An effect that tends to increase the ionization of the weak electrolyte.",options:["Salt effect"],ans:0,exp:"تأثير الملح.",src:"Quiz No.3 [Group 2]"},
+      {id:"q3g2_2",lec:9,type:"term",q:"A solution contains weak base and its salt.",options:["Basic buffer"],ans:0,exp:"محلول منظم قاعدي.",src:"Quiz No.3 [Group 2]"},
+      {id:"q3g2_3",lec:2,type:"term",q:"A type of amino acids contains monoamino and dicarboxylic groups.",options:["Acidic amino acid"],ans:0,exp:"حمض أميني حامضي.",src:"Quiz No.3 [Group 2]"},
+      {id:"q3g2_4",lec:7,type:"term",q:"A species that speeds up a chemical reaction without being chemically changed.",options:["Catalyst"],ans:0,exp:"العامل الحفاز.",src:"Quiz No.3 [Group 2]"},
+      {id:"q3g2_5",lec:7,type:"tf",q:"When a reaction is conducted under high pressure, the rate of reaction will be slower.",options:["True","False"],ans:1,exp:"التصحيح: faster (الضغط العالي يزيد التصادمات ويسرّع التفاعل).",src:"Quiz No.3 [Group 2]"},
+      {id:"q3g2_6",lec:7,type:"tf",q:"The equilibrium constant is increased by the presence of a catalyst.",options:["True","False"],ans:1,exp:"التصحيح: not changed (الحفاز لا يغير ثابت الاتزان).",src:"Quiz No.3 [Group 2]"}
+    ]
+  },
+  {
+    id: "q2_g1",
+    title: "Quiz No.2 [Group 1]",
+    date: "4/12/2022",
+    mins: 15,
+    questions: [
+      {id:"q2g1_1",lec:4,type:"mcq",q:"Gases are most ideal at...",options:["low temperature and high pressure","high temperature and low pressure","high temperature and high pressure","low temperature and low pressure"],ans:1,exp:"الغازات تكون أقرب للمثالية عند حرارة عالية وضغط منخفض.",src:"Quiz No.2 [Group 1]"},
+      {id:"q2g1_2",lec:4,type:"mcq",q:"The gas law that studies the relationship between volume and temperature is:",options:["Amonton's Law","Avogadro's law","Charle's Law","Boyle's law"],ans:2,exp:"قانون شارل (V ∝ T).",src:"Quiz No.2 [Group 1]"},
+      {id:"q2g1_3",lec:8,type:"mcq",q:"In the electrochemical cell, if the position of equilibrium is shifted in the forwards reaction this means that:",options:["oxidation reaction is occurred","it's strong reducing agent","reduction reaction is occurred","no current will pass in the cell"],ans:2,exp:"الإزاحة للأمام تمثل حدوث اختزال.",src:"Quiz No.2 [Group 1]"},
+      {id:"q2g1_4",lec:8,type:"mcq",q:"The tendency of an electrode to lose or gain electrons is called:",options:["equilibrium","electrolyte","electrode potential","half-cell electrode"],ans:2,exp:"جهد القطب.",src:"Quiz No.2 [Group 1]"},
+      {id:"q2g1_5",lec:8,type:"gr",q:"Give reason: The electrochemical half cells are connected by a salt bridge.",options:["Salt bridge completes the circuit and prevents charge accumulation; without it, the cell stops producing electricity."],ans:0,exp:"دور القنطرة الملحية.",src:"Quiz No.2 [Group 1]"},
+      {id:"q2g1_6",lec:4,type:"complete",q:"What is the density of 25 g/mol O₂(g) at 100°C and 1.5 atm?",options:["d = (P × M.wt) / (R × T) = (1.5 × 25) / (0.0821 × 373) = 1.22 g/L"],ans:0,exp:"T = 100 + 273 = 373 K.",src:"Quiz No.2 [Group 1]"}
+    ]
+  },
+  {
+    id: "q2_g2",
+    title: "Quiz No.2 [Group 2]",
+    date: "6/12/2022",
+    mins: 15,
+    questions: [
+      {id:"q2g2_1",lec:8,type:"mcq",q:"Which is the stronger reducing agent in a cell containing Cl₂/Cl⁻ (E° = +1.36 V) and Al/Al³⁺ (E° = -1.66 V)?",options:["Cl₂/Cl⁻","both with the same reducing power","Al/Al³⁺","both with the same oxidizing power"],ans:2,exp:"الأقل جهد اختزال (-1.66 V) أقوى كعامل مختزل.",src:"Quiz No.2 [Group 2]"},
+      {id:"q2g2_2",lec:4,type:"mcq",q:"STP conditions means:",options:["273°C & 1 atm pressure","0°C & 1 atm pressure","273°C & 1 mole","0°C & 22.4 ml volume"],ans:1,exp:"0°C (273 K) و 1 atm.",src:"Quiz No.2 [Group 2]"},
+      {id:"q2g2_3",lec:8,type:"mcq",q:"In the electrochemical cell, the position of equilibrium of the more negative electrode potential is shifted in the _____ reaction and _____ is occurred.",options:["forward, reduction","backward, reduction","forward, oxidation","backward, oxidation"],ans:3,exp:"الجهد الأكثر سلبية يميل للأكسدة (إزاحة خلفية للاختزال).",src:"Quiz No.2 [Group 2]"},
+      {id:"q2g2_4",lec:4,type:"mcq",q:"The gas law that states the relationship between pressure and number of gas moles is:",options:["Amonton's Law","Dalton's law","Avogadro's law","Charle's Law"],ans:2,exp:"قانون أفوجادرو.",src:"Quiz No.2 [Group 2]"},
+      {id:"q2g2_5",lec:8,type:"gr",q:"Give reason: Primary cells stop producing an electric current after time.",options:["Their reactions are irreversible, so reactants are consumed completely and cannot be recharged."],ans:0,exp:"تفاعلات غير عكسية.",src:"Quiz No.2 [Group 2]"},
+      {id:"q2g2_6",lec:4,type:"complete",q:"How many moles of N₂ are present in 500 ml sample of N₂(gas) stored at 87°C and 2 atm?",options:["PV = nRT → 2 × 0.5 = n × 0.0821 × 360 → n = 0.0338 mole"],ans:0,exp:"V = 0.5 L ، T = 87 + 273 = 360 K.",src:"Quiz No.2 [Group 2]"}
+    ]
+  }
+];
+
 const KEY = 'pc101_v5_state';
 let S = { hits:{}, wrongs:{} };
 try {
@@ -1177,7 +1282,7 @@ function speak(t) {
   } catch (err) {}
 }
 
-let Q = { queue: [], idx: 0, title: '', timer: null, sec: 0, answered: false, extraQuestions: [] };
+let Q = { queue: [], idx: 0, title: '', timer: null, sec: 0, answered: false, extraQuestions: [], repeatWrongTwice: false };
 function stopTimer() { if (Q.timer) { clearInterval(Q.timer); Q.timer = null; } }
 function fmt(s) {
   const safe = Math.max(0, s);
@@ -1283,12 +1388,16 @@ function showHandwritten(lecId = 1, pageIdx = 0, showAllPages = false) {
   document.getElementById('view').innerHTML = langBar + lecTabs + toolbar + sheets;
 }
 
-function makeItem(q) {
-  const isObj = (q.type === 'mcq' || q.type === 'tf');
+function buildOpts(q) {
   const rawOpts = Array.isArray(q.options) && q.options.length ? q.options : ['—'];
   let opts = rawOpts.map((t, i) => ({ text: t, orig: i }));
   if (q.type === 'mcq') opts = shuffle(opts);
-  return { q, opts, isObj, isRetry: false };
+  return opts;
+}
+
+function makeItem(q) {
+  const isObj = (q.type === 'mcq' || q.type === 'tf');
+  return { q, opts: buildOpts(q), isObj, isRetry: false };
 }
 
 function startLecture(id) {
@@ -1297,14 +1406,23 @@ function startLecture(id) {
   startQuiz(qs, `محاضرة ${id}`, 0, extra);
 }
 
-function startQuiz(list, title, mins = 0, extraQuestions = []) {
+function startQuiz(list, title, mins = 0, extraQuestions = [], optsCfg = {}) {
   if (!Array.isArray(list) || !list.length) {
     setBanner('لا توجد أسئلة في هذا القسم حالياً.');
     return;
   }
   setBanner('');
   stopTimer();
-  Q = { queue: shuffle(list).map(makeItem), idx: 0, title, sec: mins * 60, answered: false, extraQuestions };
+  const ordered = optsCfg.preserveOrder ? list.slice() : shuffle(list);
+  Q = {
+    queue: ordered.map(makeItem),
+    idx: 0,
+    title,
+    sec: mins * 60,
+    answered: false,
+    extraQuestions,
+    repeatWrongTwice: Boolean(optsCfg.repeatWrongTwice)
+  };
   if (mins > 0) {
     Q.timer = setInterval(() => {
       Q.sec--;
@@ -1344,12 +1462,14 @@ function renderQ() {
   const typeMap = { mcq: 'اختيار من متعدد', tf: 'صح / خطأ', term: 'مصطلح علمي', complete: 'أكمل', gr: 'علل' };
   const originBadge = q.origin === 'end'
     ? `<span class="badge badge-end">من أسئلة آخر المحاضرة</span>`
-    : `<span class="badge badge-lec">مستنبط من الشرح (${escapeHtml(q.src)})</span>`;
+    : q.origin === 'lecture'
+      ? `<span class="badge badge-lec">مستنبط من الشرح (${escapeHtml(q.src)})</span>`
+      : `<span class="badge badge-lec">${escapeHtml(q.src || 'Quiz')}</span>`;
   let html = `
     <div class="q-head">
       <span>${escapeHtml(Q.title)} • ${Q.idx + 1} / ${Q.queue.length}</span>
       <span>${Q.sec > 0 ? `<span class="timer" id="tmr">${fmt(Q.sec)}</span>` : ''}
-        <button type="button" onclick="speak(QUESTIONS.find(x=>x.id===${q.id})?.q || '')" style="padding:3px 8px">🔊</button>
+        <button type="button" onclick="speak(Q.queue[Q.idx]?.q?.q || '')" style="padding:3px 8px">🔊</button>
       </span>
     </div>
     <div class="card">
@@ -1367,7 +1487,7 @@ function renderQ() {
     html += `<button type="button" class="btn-primary" style="width:100%" onclick="this.style.display='none';document.getElementById('ea').style.display='block'">إظهار الإجابة النموذجية</button>
       <div id="ea" style="display:none">
         <div class="exp" style="direction:ltr;text-align:left;background:rgba(34,197,94,.16);border-color:var(--ok)"><b>الإجابة:</b> ${escapeHtml(modelAns)}</div>
-        <div class="exp">${escapeHtml(q.exp)}</div>
+        <div class="exp">${escapeHtml(q.exp || '')}</div>
         <div class="grid2" style="margin-top:10px">
           <button type="button" class="btn-bad" onclick="markSelf(false)">لسه، رجّعها بعد شوية</button>
           <button type="button" class="btn-ok" onclick="markSelf(true)">كنت فاكرها</button>
@@ -1378,11 +1498,13 @@ function renderQ() {
   document.getElementById('view').innerHTML = html;
 }
 
-function requeue(item) {
-  const copy = makeItem(item.q);
-  copy.isRetry = true;
-  const pos = Math.min(Q.queue.length, Q.idx + 3 + Math.floor(Math.random() * 2));
-  Q.queue.splice(pos, 0, copy);
+function requeue(item, times = 1) {
+  for (let t = 0; t < times; t++) {
+    const copy = makeItem(item.q);
+    copy.isRetry = true;
+    const pos = Math.min(Q.queue.length, Q.idx + 2 + t * 2 + Math.floor(Math.random() * 2));
+    Q.queue.splice(pos, 0, copy);
+  }
 }
 
 function pickOpt(i) {
@@ -1397,19 +1519,21 @@ function pickOpt(i) {
     if (o.orig === q.ans) b.classList.add('correct');
     else if (idx === i) b.classList.add('wrong');
   });
+  const repeatCount = Q.repeatWrongTwice ? 2 : 1;
   if (ok) {
     S.hits[q.id] = (S.hits[q.id] || 0) + 1;
     if (S.hits[q.id] >= 2) delete S.wrongs[q.id];
   } else {
     S.wrongs[q.id] = (S.wrongs[q.id] || 0) + 1;
     S.hits[q.id] = 0;
-    requeue(item);
+    requeue(item, repeatCount);
   }
   save();
   const fb = document.getElementById('fb');
   if (fb) {
+    const retryMsg = repeatCount === 2 ? 'سيتكرر السؤال مرتين بترتيب مختلف للاختيارات' : 'سيتكرر السؤال بعد قليل بتوزيع مختلف للاختيارات';
     fb.innerHTML = `
-      <div class="exp"><b>${ok ? 'إجابة صحيحة' : 'إجابة خاطئة — سيتكرر السؤال بعد قليل بتوزيع مختلف للاختيارات'}</b><br>${escapeHtml(q.exp)}<br><small style="color:var(--muted)">${escapeHtml(q.src)}</small></div>
+      <div class="exp"><b>${ok ? 'إجابة صحيحة' : `إجابة خاطئة — ${retryMsg}`}</b><br>${escapeHtml(q.exp || '')}<br><small style="color:var(--muted)">${escapeHtml(q.src || '')}</small></div>
       <button type="button" class="btn-primary" style="width:100%;margin-top:10px" onclick="Q.idx++;renderQ()">التالي</button>`;
   }
 }
@@ -1418,12 +1542,13 @@ function markSelf(ok) {
   const item = Q.queue[Q.idx];
   if (!item) return;
   const q = item.q;
+  const repeatCount = Q.repeatWrongTwice ? 2 : 1;
   if (ok) {
     S.hits[q.id] = (S.hits[q.id] || 0) + 1;
     if (S.hits[q.id] >= 2) delete S.wrongs[q.id];
   } else {
     S.wrongs[q.id] = (S.wrongs[q.id] || 0) + 1;
-    requeue(item);
+    requeue(item, repeatCount);
   }
   save();
   Q.idx++;
@@ -1588,6 +1713,35 @@ function startFinal(n) {
     return;
   }
   startQuiz(list, `نموذج فاينال #${n} (منفصل)`, 90);
+}
+
+function showQuizes() {
+  stopTimer();
+  setBanner('');
+  setNav('quizes');
+  document.getElementById('view').innerHTML = `
+    <div class="card" style="margin-bottom:12px">
+      <h3>Quizes — امتحانات سابقة (15 دقيقة لكل كويز)</h3>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:4px">نفس ترتيب الأسئلة والأنواع المرفوعة، وفي حال الخطأ يتكرر السؤال مرتين بترتيب مختلف للاختيارات.</p>
+    </div>
+    <div class="lec-list">
+      ${QUIZZES.map(qz => `
+        <div class="lec-card" onclick="startQuizItem('${qz.id}')">
+          <div>
+            <b>${escapeHtml(qz.title)} — ${escapeHtml(qz.date)}</b><br>
+            <small style="color:var(--muted)">${qz.questions.length} أسئلة • وقت الامتحان: ${qz.mins} دقيقة</small>
+          </div>
+          <button type="button" class="btn-primary" onclick="event.stopPropagation();startQuizItem('${qz.id}')" style="white-space:nowrap">فتح الإمتحان</button>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+function startQuizItem(quizId) {
+  const qz = QUIZZES.find(x => x.id === quizId);
+  if (!qz) return;
+  setNav('quizes');
+  startQuiz(qz.questions, `${qz.title} (${qz.date})`, qz.mins || 15, [], { preserveOrder: true, repeatWrongTwice: true });
 }
 
 showHome();
